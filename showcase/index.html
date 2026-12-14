@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menuva — Menu Styles for Restaurants</title>
+<meta name="description" content="Five elegant QR menu styles by Menuva, plus a live client menu.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#fffaf0;color:#2b2118}
+.wrap{max-width:1080px;margin:auto;padding:28px 18px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;font-family:Arial,sans-serif}
+.logo{font-size:28px;font-weight:800;letter-spacing:.04em}.logo span{color:#b8862b}
+.live{font-size:13px;color:#5c4a33}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2e9e62;margin-right:6px;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.35}}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.02;margin:54px 0 14px;font-weight:500}
+h1 em{color:#b8862b}
+.sub{font-family:Arial,sans-serif;font-size:18px;line-height:1.6;color:#66553f;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;margin-top:38px}
+.card{background:#fff;border:1px solid #eadfc8;border-radius:22px;overflow:hidden;box-shadow:0 14px 36px rgba(90,64,20,.10);transition:.35s}
+.card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(90,64,20,.16)}
+.card img{width:100%;height:210px;object-fit:cover;display:block}
+.body{padding:22px}.tag{font-family:Arial,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#b8862b;font-weight:700}
+h2{margin:8px 0;font-size:29px;font-weight:500}.body p{font-family:Arial,sans-serif;color:#66553f;line-height:1.55}
+a.btn{display:inline-block;margin-top:8px;background:#2b2118;color:#fff;text-decoration:none;font-family:Arial,sans-serif;font-weight:700;padding:13px 20px;border-radius:999px}
+a.btn:hover{background:#b8862b}
+.price{margin-top:42px;background:#fff;border:1px solid #eadfc8;border-radius:24px;padding:30px;text-align:center}
+.price b{font-size:34px}.price p{font-family:Arial,sans-serif;color:#66553f;line-height:1.6}
+footer{text-align:center;font-family:Arial,sans-serif;color:#8a775c;margin-top:34px;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+<div class="top"><div class="logo">Menu<span>va</span></div><div class="live"><span class="dot"></span>Menus live now</div></div>
+<h1>One menu.<br><em>Every table.</em></h1>
+<p class="sub">Choose a style for your restaurant. Guests scan the QR code and open a beautiful menu on their phone — photos, prices, chef recommendations and dietary filters included.</p>
+<div class="grid">
+<article class="card"><img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=1000&q=85&auto=format&fit=crop" alt="Italian pasta"><div class="body"><div class="tag">Premium Italian</div><h2>Casa Bellora</h2><p>Italian villa elegance, gold details and handmade pasta.</p><a class="btn" href="/casa-bellora/">Open menu →</a></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1000&q=85&auto=format&fit=crop" alt="Italian pizza"><div class="body"><div class="tag">Premium Italian</div><h2>Osteria Romano</h2><p>Warm Roman trattoria style with classic dishes.</p><a class="btn" href="/osteria-romano/">Open menu →</a></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=1000&q=85&auto=format&fit=crop" alt="Seafood dish"><div class="body"><div class="tag">Luxury Seafood</div><h2>Marevento</h2><p>Fresh catch, sea colours and elegant seafood plates.</p><a class="btn" href="/marevento/">Open menu →</a></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000&q=85&auto=format&fit=crop" alt="Fine dining restaurant"><div class="body"><div class="tag">Fine Dining</div><h2>Artelier 27</h2><p>A gallery-style tasting menu for special occasions.</p><a class="btn" href="/artelier-27/">Open menu →</a></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1000&q=85&auto=format&fit=crop" alt="Mediterranean restaurant"><div class="body"><div class="tag">Fine Dining</div><h2>Noir &amp; Olive</h2><p>Modern Mediterranean style with olive and gold tones.</p><a class="btn" href="/noir-olive/">Open menu →</a></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=1000&q=85&auto=format&fit=crop" alt="Pescebuono seafood"><div class="body"><div class="tag">Live Client Menu</div><h2>Pescebuono</h2><p>See a real Menuva menu working for a seafood restaurant.</p><a class="btn" href="/pescebuono/">Open menu →</a></div></article>
+</div>
+<section class="price"><div class="tag">Simple pricing</div><p><b>€129 setup + €19/month</b><br>First month free. We build your menu, you approve it, guests scan and order with confidence.</p>
+<a class="btn" href="mailto:getmenuva@gmail.com?subject=I%20want%20a%20Menuva%20menu">Ask Menuva to build yours</a></section>
+<footer>Menu by Menuva · getmenuva.com</footer>
+</div></body></html>
