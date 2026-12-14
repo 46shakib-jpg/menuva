@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Menuva Owner</title>
+<style>body{font-family:-apple-system,system-ui,sans-serif;margin:0;background:#fffaf0;color:#17302a}header{background:#0b4f45;color:#fff;padding:20px}header h1{margin:0;font-family:Georgia,serif}main{max-width:720px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px #0001}input,textarea{width:100%;padding:15px;margin:7px 0;border:1.5px solid #cfd8d2;border-radius:12px;font-size:17px;box-sizing:border-box}button{background:#0b4f45;color:#fff;border:0;padding:15px 20px;border-radius:13px;font-size:17px;font-weight:700;margin:6px 4px 6px 0;min-height:52px;cursor:pointer}.gold{background:#c9972f}.red{background:#b30d1d}.grey{background:#e8eeea;color:#17302a}.muted{color:#667}.dish{border-top:1px solid #eee;padding:14px 0}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chip{background:#eef4f1;color:#0b4f45;border:2px solid #cfe0d9;padding:13px 17px;border-radius:999px;font-size:16px;min-height:50px;margin:0}.chip.sel{background:#0b4f45;color:#fff}.photobtn{display:block;background:#c9972f;color:#fff;padding:18px;border-radius:14px;font-size:18px;font-weight:700;text-align:center;margin:8px 0;cursor:pointer}.thumb{width:64px;height:64px;object-fit:cover;border-radius:12px}.sold{color:#b30d1d;font-weight:800}.toggle{min-width:150px}</style></head>
+<body><header><h1>Menuva Owner</h1><p>Your menu — changes go live immediately.</p></header><main>
+<div class="card" id="login"><h2>Login</h2><input id="email" type="email" placeholder="Your email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="msg" class="muted"></p></div>
+<div id="app" style="display:none">
+<div class="card"><div class="row"><h2 id="rname">Your restaurant</h2><button class="grey" onclick="logout()">Logout</button></div>
+<input id="search" placeholder="Search your dishes…" oninput="render()"><p id="status" class="muted"></p></div>
+<div class="card"><h2>Add new item</h2><p><b>1. Choose category</b></p><div id="catchips" class="chips"></div>
+<input id="dcatnew" placeholder="New category name" style="display:none">
+<input id="dname" placeholder="Dish name"><input id="dprice" type="number" step="0.01" placeholder="Price €">
+<textarea id="ddesc" placeholder="Description"></textarea>
+<label class="photobtn">Add photo — tap to choose<input id="dphoto" type="file" accept="image/*" style="display:none"></label>
+<button class="gold" onclick="addDish()">Add item — live now</button></div>
+<div class="card" id="editcard" style="display:none"><h2>Edit item</h2><p><b>Category</b></p><div id="ecatchips" class="chips"></div>
+<input id="ecatnew" placeholder="New category name" style="display:none">
+<input id="ename" placeholder="Dish name"><input id="eprice" type="number" step="0.01" placeholder="Price €">
+<textarea id="edesc" placeholder="Description"></textarea>
+<label class="photobtn">Change photo — tap to choose<input id="ephoto" type="file" accept="image/*" style="display:none"></label>
+<button class="gold" onclick="saveEdit()">Save — live now</button><button class="grey" onclick="editcard.style.display='none'">Cancel</button></div>
+<div class="card"><h2>Your items</h2><div id="menu"></div></div>
+</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb=supabase.createClient("https://heaeoopnoouhtwyjnmhz.supabase.co","sb_publishable_RE0iaEY5sUKPG59hBQ7PZA_AoqoE60a");
+let rest=null,dishes=[],selCat='',editCat='',editId=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function login(){const{error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+ if(error){$('msg').textContent=error.message;return}show()}
+async function logout(){await sb.auth.signOut();location.reload()}
+async function show(){const{data:{user}}=await sb.auth.getUser();if(!user)return;
+ const{data:links,error}=await sb.from('owners').select('restaurant_id').eq('email',user.email.toLowerCase());
+ if(error||!links||!links.length){$('msg').textContent='This login is not linked to a restaurant yet. Ask Menuva.';return}
+ const{data:r}=await sb.from('restaurants').select('id,name,slug').eq('id',links[0].restaurant_id).single();
+ rest=r;$('rname').textContent=r.name;$('login').style.display='none';$('app').style.display='block';await load()}
+async function load(){const{data,error}=await sb.from('dishes').select('*').eq('restaurant_id',rest.id).eq('deleted',false).order('category').order('name');
+ if(error){$('status').textContent=error.message;return}dishes=data||[];chips();render()}
+function cats(){return[...new Set(dishes.map(d=>d.category))]}
+function chips(){const mk=(el,sel,fn)=>{el.innerHTML=cats().map(c=>`<button type="button" class="chip ${c===sel?'sel':''}" onclick="${fn}('${esc(c).replace(/'/g,"\\'")}')">${esc(c)}</button>`).join('')
+ +`<button type="button" class="chip ${sel==='__new'?'sel':''}" onclick="${fn}('__new')">＋ New category</button>`};
+ mk($('catchips'),selCat,'pickCat');mk($('ecatchips'),editCat,'pickECat');
+ $('dcatnew').style.display=selCat==='__new'?'block':'none';$('ecatnew').style.display=editCat==='__new'?'block':'none'}
+function pickCat(c){selCat=c;chips()} function pickECat(c){editCat=c;chips()}
+function render(){const q=$('search').value.toLowerCase();
+ $('menu').innerHTML=dishes.filter(d=>!q||(d.name+' '+d.category).toLowerCase().includes(q)).map(d=>`
+ <div class="dish"><div class="row"><div style="display:flex;gap:12px;align-items:center">
+ ${d.photo_url?`<img class="thumb" src="${esc(d.photo_url)}">`:''}
+ <div><b>${esc(d.name)}</b> ${d.sold_out?'<span class="sold">SOLD OUT</span>':''}<br>
+ <span class="muted">${esc(d.category)} · €${(+d.price).toFixed(2)}</span></div></div></div>
+ <button class="toggle ${d.sold_out?'gold':''}" onclick="toggleSold('${d.id}',${!d.sold_out})">${d.sold_out?'Back in stock':'Mark sold out'}</button>
+ <button class="grey" onclick="startEdit('${d.id}')">Edit</button>
+ <button class="red" onclick="delDish('${d.id}')">Delete</button></div>`).join('')||'<p class="muted">No items.</p>'}
+async function uploadPhoto(file){if(!file)return null;
+ const path=rest.id+'/'+Date.now()+'-'+file.name.replace(/[^\w.]+/g,'_');
+ const{error}=await sb.storage.from('dish-photos').upload(path,file,{upsert:true});
+ if(error)throw error;return sb.storage.from('dish-photos').getPublicUrl(path).data.publicUrl}
+async function addDish(){try{const cat=selCat==='__new'?$('dcatnew').value.trim():selCat;
+ if(!cat||!$('dname').value.trim()){alert('Choose category and write dish name.');return}
+ const photo=await uploadPhoto($('dphoto').files[0]);
+ const{error}=await sb.from('dishes').insert({restaurant_id:rest.id,category:cat,name:$('dname').value.trim(),
+  price:+$('dprice').value||0,description:$('ddesc').value.trim(),photo_url:photo,
+  menu_key:'owner:'+crypto.randomUUID()});
+ if(error)throw error;$('dname').value=$('dprice').value=$('ddesc').value='';$('dphoto').value='';
+ $('status').textContent='Added — live on your menu now.';await load()}catch(e){alert(e.message)}}
+function startEdit(id){const d=dishes.find(x=>x.id===id);editId=id;editCat=d.category;
+ $('ename').value=d.name;$('eprice').value=d.price;$('edesc').value=d.description||'';
+ $('editcard').style.display='block';chips();$('editcard').scrollIntoView({behavior:'smooth'})}
+async function saveEdit(){try{const cat=editCat==='__new'?$('ecatnew').value.trim():editCat;
+ const patch={category:cat,name:$('ename').value.trim(),price:+$('eprice').value||0,description:$('edesc').value.trim()};
+ const photo=await uploadPhoto($('ephoto').files[0]);if(photo)patch.photo_url=photo;
+ const{error}=await sb.from('dishes').update(patch).eq('id',editId);if(error)throw error;
+ $('editcard').style.display='none';$('status').textContent='Saved — live now.';await load()}catch(e){alert(e.message)}}
+async function toggleSold(id,val){const{error}=await sb.from('dishes').update({sold_out:val}).eq('id',id);
+ if(error)alert(error.message);else{$('status').textContent=val?'Sold out — live now.':'Back in stock — live now.';await load()}}
+async function delDish(id){if(!confirm('Delete this item from your menu?'))return;
+ const{error}=await sb.from('dishes').update({deleted:true}).eq('id',id);
+ if(error)alert(error.message);else{$('status').textContent='Deleted — live now.';await load()}}
+sb.auth.getSession().then(({data})=>{if(data.session)show()});
+</script></body></html>

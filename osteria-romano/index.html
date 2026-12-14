@@ -179,6 +179,83 @@ defaults();update();
 </script>
 <!-- /Menuva reservation modal -->
 <script>
+/* Menuva live owner overlay */
+(function(){
+var SLUG="osteria-romano",URL="https://heaeoopnoouhtwyjnmhz.supabase.co",KEY="sb_publishable_RE0iaEY5sUKPG59hBQ7PZA_AoqoE60a";
+var SOLD={en:"Sold out",it:"Esaurito",mt:"Spiċċa",fr:"Épuisé",de:"Ausverkauft",es:"Agotado",zh:"售罄",ja:"売り切れ",ru:"Закончилось",pl:"Wyprzedane"};
+function norm(s){return String(s||"").toLowerCase().replace(/\s+/g," ").trim()}
+function lang(){try{return localStorage.getItem("mvLang")||localStorage.getItem("menuva-lang")||"en"}catch(e){return "en"}}
+var css=document.createElement("style");
+css.textContent=".mv-soldout{display:inline-block;background:#b30d1d;color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin:4px 0}.mv-is-soldout img{filter:grayscale(.85);opacity:.55}.mv-is-soldout{opacity:.82}";
+document.head.appendChild(css);
+function priceEl(card){var els=card.querySelectorAll("b,span,strong,div");for(var i=0;i<els.length;i++){if(/^€\s*[\d.,]+$/.test(els[i].textContent.trim())&&els[i].children.length===0)return els[i]}return null}
+function nameEl(card){return card.querySelector("h3,h4,b,strong")}
+function cards(){var out=[],seen=new Set();
+ document.querySelectorAll("article,li,.dish,.chalk-row,.row-item,.menu-item").forEach(function(c){
+  var n=nameEl(c);if(!n||!priceEl(c)||seen.has(c))return;seen.add(c);
+  if(!c.dataset.mvKey)c.dataset.mvKey=norm(n.textContent);
+  out.push(c)});return out}
+function headings(){var map={};document.querySelectorAll("h2").forEach(function(h){
+ if(!h.dataset.mvCat)h.dataset.mvCat=norm(h.textContent);map[h.dataset.mvCat]=h});return map}
+function sectionBox(h){var p=h.parentElement;
+ var grid=p.querySelector(".grid,.list,.items,ul")||h.nextElementSibling;
+ return grid&&grid!==h?grid:p}
+function apply(rows){
+ var byKey={};rows.forEach(function(r){byKey[r.menu_key||norm(r.name)]=r});
+ var hs=headings(),used=new Set();
+ cards().forEach(function(c){var r=byKey[c.dataset.mvKey];if(!r)return;used.add(r.id);
+  if(r.deleted){c.style.display="none";return}c.style.display="";
+  var n=nameEl(c);if(n&&norm(n.textContent)!==norm(r.name)&&!c.dataset.mvRenamed){n.textContent=r.name;c.dataset.mvRenamed="1"}
+  var p=priceEl(c);if(p)p.textContent="€"+(+r.price).toFixed(2);
+  var d=c.querySelector("p");if(d&&r.description)d.textContent=r.description;
+  if(r.photo_url){var img=c.querySelector("img");
+   if(img){if(img.src!==r.photo_url)img.src=r.photo_url}
+   else{img=document.createElement("img");img.src=r.photo_url;img.alt=r.name;img.loading="lazy";c.insertBefore(img,c.firstChild)}}
+  c.classList.toggle("mv-is-soldout",!!r.sold_out);
+  var badge=c.querySelector(".mv-soldout");
+  if(r.sold_out&&!badge){badge=document.createElement("span");badge.className="mv-soldout";
+   badge.textContent=SOLD[lang()]||SOLD.en;(n?n.parentNode:c).appendChild(badge)}
+  if(!r.sold_out&&badge)badge.remove();
+  var h=hs[norm(r.category)];
+  if(h){var box=sectionBox(h);if(box&&c.parentNode!==box)box.appendChild(c)}
+ });
+ /* owner-added items not in static menu */
+ rows.forEach(function(r){if(used.has(r.id)||r.deleted)return;
+  if(document.querySelector('[data-mv-key="'+CSS.escape(r.menu_key||"")+'"]'))return;
+  var h=hs[norm(r.category)],box=h?sectionBox(h):null;
+  var tpl=box?box.querySelector("article,li,.dish,.chalk-row"):document.querySelector("article.dish,article,li");
+  var card;
+  if(tpl){card=tpl.cloneNode(true);card.querySelectorAll(".badge,.mv-soldout").forEach(function(x){x.remove()})}
+  else{card=document.createElement("article");card.className="dish";card.innerHTML="<div><h3></h3><b></b><p></p></div>"}
+  card.dataset.mvKey=r.menu_key;card.style.display="";
+  var n=nameEl(card);if(n)n.textContent=r.name;
+  var p=priceEl(card);if(p)p.textContent="€"+(+r.price).toFixed(2);
+  var d=card.querySelector("p");if(d)d.textContent=r.description||"";
+  var img=card.querySelector("img");
+  if(r.photo_url){if(!img){img=document.createElement("img");card.insertBefore(img,card.firstChild)}img.src=r.photo_url;img.alt=r.name}
+  else if(img)img.remove();
+  if(r.sold_out){card.classList.add("mv-is-soldout");
+   var b=document.createElement("span");b.className="mv-soldout";b.textContent=SOLD[lang()]||SOLD.en;
+   (n?n.parentNode:card).appendChild(b)}
+  if(box)box.appendChild(card);
+  else{var sec=document.createElement("section");var hh=document.createElement("h2");
+   hh.textContent=r.category;hh.dataset.mvCat=norm(r.category);sec.appendChild(hh);sec.appendChild(card);
+   (document.querySelector("main")||document.body).appendChild(sec)}
+ });
+}
+var rows=null,busy=false;
+function run(){if(!rows||busy)return;busy=true;try{apply(rows)}catch(e){}busy=false}
+fetch(URL+"/rest/v1/restaurants?slug=eq."+SLUG+"&select=id",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}})
+ .then(function(r){return r.json()}).then(function(a){
+  if(!a||!a[0])return;
+  return fetch(URL+"/rest/v1/dishes?restaurant_id=eq."+a[0].id+"&select=id,category,name,description,price,photo_url,sold_out,deleted,menu_key",
+   {headers:{apikey:KEY,Authorization:"Bearer "+KEY}}).then(function(r){return r.json()});
+ }).then(function(d){if(Array.isArray(d)){rows=d;run();
+   new MutationObserver(function(){run()}).observe(document.body,{childList:true,subtree:true});
+ }}).catch(function(){/* static menu stays as fallback */});
+})();
+</script>
+<script>
 /* Menuva category navigation — sticky scroll-spy bar */
 (function(){
 "use strict";
