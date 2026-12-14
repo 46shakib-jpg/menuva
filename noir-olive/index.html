@@ -127,7 +127,7 @@ css.textContent=[
 ".mv-langwrap.mv-fits::after{display:none}",
 ".mv-langwrap.mv-static .mv-clone{display:none}",
 ".mv-lang::-webkit-scrollbar{display:none}",
-".mv-langwrap::after{content:'›';position:absolute;right:7px;top:50%;transform:translateY(-50%);font:700 20px system-ui;color:#14532d;pointer-events:none;opacity:.85;transition:opacity .45s cubic-bezier(.22,1,.36,1);animation:mvHint 1.7s cubic-bezier(.45,0,.55,1) infinite}",
+".mv-langwrap::after{content:'‹';position:absolute;left:7px;top:50%;transform:translateY(-50%);font:700 20px system-ui;color:#14532d;pointer-events:none;opacity:.85;transition:opacity .45s cubic-bezier(.22,1,.36,1);animation:mvHint 1.7s cubic-bezier(.45,0,.55,1) infinite}",
 ".mv-langwrap.scrolled::after{opacity:0}",
 ".mv-lang button{flex:0 0 auto;border:1px solid rgba(0,0,0,.14);background:#fff;color:#333;border-radius:999px;padding:7px 12px;font:600 13px system-ui;cursor:pointer;min-height:36px;will-change:transform;transition:transform .38s cubic-bezier(.22,1,.36,1),background-color .38s cubic-bezier(.22,1,.36,1),color .38s cubic-bezier(.22,1,.36,1),border-color .38s cubic-bezier(.22,1,.36,1),box-shadow .38s cubic-bezier(.22,1,.36,1);animation:mvBtnIn .6s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*45ms)}",
 ".mv-lang button span{display:inline-block;animation:mvFloat 3.4s cubic-bezier(.45,0,.55,1) infinite alternate;animation-delay:calc(.75s + var(--i,0)*.22s)}",
@@ -140,15 +140,15 @@ css.textContent=[
 "@keyframes mvBtnIn{from{opacity:0;transform:translateY(10px) scale(.92)}to{opacity:1;transform:none}}",
 "@keyframes mvFloat{from{transform:translateY(0)}to{transform:translateY(-1.6px)}}",
 "@keyframes mvGlow{from{box-shadow:0 0 0 2px rgba(20,83,45,.13),0 6px 16px rgba(20,83,45,.22)}to{box-shadow:0 0 0 5px rgba(20,83,45,.2),0 10px 24px rgba(20,83,45,.34)}}",
-"@keyframes mvHint{0%,100%{transform:translate(0,-50%);opacity:.45}50%{transform:translate(4px,-50%);opacity:.95}}",
+"@keyframes mvHint{0%,100%{transform:translate(0,-50%);opacity:.45}50%{transform:translate(-4px,-50%);opacity:.95}}",
 "@media(prefers-reduced-motion:reduce){.mv-langwrap,.mv-lang button,.mv-lang button span,.mv-langwrap::after{animation:none!important}.mv-lang{scroll-behavior:auto}.mv-lang button,body>*:not(.mv-langwrap){transition:none!important}html.mv-switching body>*:not(.mv-langwrap){opacity:1}}"
 ].join("");
 document.head.appendChild(css);
 var wrap=document.createElement('div');wrap.className='mv-langwrap';
 var bar=document.createElement('nav');bar.className='mv-lang';bar.setAttribute('aria-label','Language');
 var reduced=false;try{reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
-/* Slow auto-scrolling marquee: the list drifts by itself when the menu opens
-   so guests spot their language. Buttons are duplicated once for a seamless
+/* Slow auto-scrolling marquee, LEFT TO RIGHT: buttons travel rightward
+   (scrollLeft decreases) when the menu opens so guests spot their language. Buttons are duplicated once for a seamless
    loop (clones hidden from screen readers / keyboard). Pauses on touch,
    hover, wheel, focus or tap; resumes after a few idle seconds. */
 function makeBtn(l,idx,clone){
@@ -164,20 +164,21 @@ LANGS.forEach(function(l,idx){bar.appendChild(makeBtn(l,idx,true))});
 wrap.appendChild(bar);
 document.body.insertBefore(wrap,document.body.firstChild);
 var SPEED=24; /* px per second — slow drift, full list passes in ~45s */
-var autoPaused=false,autoTimer=null,lastT=null,startT=null,setW=0,fits=false;
+var autoPaused=false,autoTimer=null,lastT=null,startT=null,setW=0,fits=false,driftStarted=false;
 function measure(){
   var first=bar.children[0],clone=bar.children[LANGS.length];
   if(first&&clone)setW=clone.offsetLeft-first.offsetLeft;
   fits=!setW||setW<=bar.clientWidth;
   wrap.classList.toggle('mv-fits',fits);
   if(fits&&bar.scrollLeft)bar.scrollLeft=0;
+  if(!fits&&!driftStarted&&setW)bar.scrollLeft=setW; /* start on identical clone set */
 }
 function pauseAuto(ms){
   autoPaused=true;lastT=null;
   if(autoTimer)clearTimeout(autoTimer);
   if(ms)autoTimer=setTimeout(function(){autoPaused=false;startT=null},ms);
 }
-function holdAuto(){autoPaused=true;lastT=null;if(autoTimer)clearTimeout(autoTimer)}
+function holdAuto(){autoPaused=true;lastT=null;wrap.classList.add('scrolled');if(autoTimer)clearTimeout(autoTimer)}
 function releaseAuto(){pauseAuto(3000)}
 ['pointerdown','touchstart','wheel','focusin'].forEach(function(ev){
   bar.addEventListener(ev,holdAuto,{passive:true});
@@ -187,7 +188,6 @@ function releaseAuto(){pauseAuto(3000)}
 });
 bar.addEventListener('mouseenter',holdAuto);
 bar.addEventListener('mouseleave',releaseAuto);
-bar.addEventListener('scroll',function(){wrap.classList.toggle('scrolled',bar.scrollLeft>10)},{passive:true});
 window.addEventListener('resize',measure);
 function tick(t){
   requestAnimationFrame(tick);
@@ -195,8 +195,9 @@ function tick(t){
   if(lastT===null){lastT=t;if(startT===null)startT=t;return}
   var dt=Math.min(t-lastT,100)/1000;lastT=t;
   var ramp=Math.min((t-startT)/1500,1); /* gentle ease-in, no jump */
-  bar.scrollLeft+=SPEED*ramp*dt;
-  if(setW&&bar.scrollLeft>=setW)bar.scrollLeft-=setW; /* seamless loop */
+  driftStarted=true;
+  bar.scrollLeft-=SPEED*ramp*dt; /* left-to-right: buttons travel rightward */
+  if(setW&&bar.scrollLeft<=0)bar.scrollLeft+=setW; /* seamless loop */
 }
 if(reduced)wrap.classList.add('mv-static'); /* no auto-move, single list */
 measure();
