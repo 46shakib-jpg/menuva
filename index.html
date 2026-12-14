@@ -362,40 +362,86 @@
     font-size:1.45rem;color:var(--ink-soft);white-space:nowrap;padding:0 24px;display:flex;align-items:center;gap:16px}
   @keyframes marquee{to{transform:translateX(-50%)}}
 
-  /* ---------- every cuisine, everywhere ---------- */
-  .world-panel{position:relative;overflow:hidden;background:var(--teal-deep);color:#eef5f1;
-    border-radius:32px;padding:52px 44px;box-shadow:var(--shadow)}
-  .world-panel::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
-    background-image:radial-gradient(rgba(201,154,60,.22) 1px,transparent 1.6px);
-    background-size:26px 26px;
-    -webkit-mask-image:linear-gradient(180deg,#000,transparent 72%);
-    mask-image:linear-gradient(180deg,#000,transparent 72%)}
-  .world-panel::after{content:"";position:absolute;inset:14px;border:1px solid rgba(201,154,60,.4);
-    border-radius:22px;pointer-events:none}
+  /* ---------- every cuisine, everywhere — editorial index ---------- */
+  .world-panel{position:relative;overflow:hidden;color:#f2f6f2;border-radius:36px;
+    padding:58px 52px 46px;box-shadow:var(--shadow);
+    background:
+      radial-gradient(560px 320px at 88% -8%,rgba(201,154,60,.20),transparent 62%),
+      radial-gradient(520px 380px at -12% 108%,rgba(74,222,128,.10),transparent 60%),
+      linear-gradient(145deg,#0a3831 0%,var(--teal-deep) 52%,#06231f 100%)}
+  .world-panel::before{content:"MENU";position:absolute;right:-.08em;top:.18em;pointer-events:none;
+    font-family:"Marcellus",Georgia,serif;font-size:clamp(7rem,18vw,13rem);line-height:1;letter-spacing:.04em;
+    color:transparent;-webkit-text-stroke:1px rgba(201,154,60,.14)}
+  .world-panel::after{content:"";position:absolute;inset:14px;border:1px solid rgba(201,154,60,.34);
+    border-radius:26px;pointer-events:none}
   .world-panel>*{position:relative;z-index:1}
-  .world-head{max-width:40rem;margin-bottom:36px}
-  .world-head .kicker{color:var(--gold)}
-  .world-head h2{font-size:clamp(1.9rem,4.5vw,2.6rem);margin-bottom:12px}
+  .world-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(220px,.75fr);
+    gap:28px 56px;align-items:end;margin-bottom:30px}
+  .world-head .kicker{color:var(--gold);margin-bottom:16px}
+  .world-head h2{font-size:clamp(2.15rem,4.8vw,3.35rem);line-height:1.04;letter-spacing:.01em}
   .world-head h2 em{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;color:var(--gold)}
-  .world-head p{color:#c3d5cd;font-size:1.08rem}
-  .venue-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
-  .venue{padding:18px 2px;border-top:1px solid rgba(238,245,241,.16);
-    transition:transform .35s cubic-bezier(.22,1,.36,1)}
-  .venue:hover{transform:translateX(6px)}
-  .venue h3{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;
-    font-size:1.5rem;display:flex;align-items:center;gap:12px;margin-bottom:3px}
-  .venue p{color:#a9c2b7;font-size:.96rem;padding-left:20px}
-  .world-cities{margin-top:34px;padding-top:26px;border-top:1px solid rgba(201,154,60,.35);
-    text-align:center}
-  .world-cities .where{font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+  .world-intro{border-left:1px solid rgba(201,154,60,.45);padding-left:22px}
+  .world-intro p{color:#c7d8d0;font-size:1.02rem;line-height:1.65}
+  .world-intro .live-line{display:flex;align-items:center;gap:9px;margin-top:16px;
+    color:#e9d9ae;font-size:.76rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+  .venue-index{display:grid;grid-template-columns:1fr 1fr;column-gap:58px;counter-reset:venue}
+  .venue{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) 72px;
+    gap:18px;align-items:center;padding:20px 0 19px;
+    border-top:1px solid rgba(238,245,241,.15)}
+  .venue::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:52px;
+    background:linear-gradient(90deg,var(--gold),transparent);
+    transform:scaleX(.45);transform-origin:left;transition:transform .65s cubic-bezier(.22,1,.36,1)}
+  .venue:hover::before,.venue:focus-within::before{transform:scaleX(2.4)}
+  .venue:nth-child(even){transform:translateY(18px)}
+  .venue-no{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;
+    font-size:1.55rem;line-height:1;color:var(--gold);text-align:center}
+  .venue-no::after{content:"";display:block;width:5px;height:5px;border-radius:50%;
+    background:#4ade80;margin:10px auto 0;opacity:.75;animation:pulse 2.6s ease-in-out infinite}
+  .venue:nth-child(even) .venue-no::after{background:var(--gold);animation-name:pulseGold}
+  .venue-copy{min-width:0}
+  .venue h3{font-size:clamp(1.28rem,2.2vw,1.58rem);letter-spacing:.015em;margin-bottom:4px}
+  .venue p{color:#aec6bb;font-size:.94rem;line-height:1.45;max-width:24rem}
+  .venue-photo{width:72px;height:92px;object-fit:cover;border-radius:999px 999px 14px 14px;
+    border:1px solid rgba(201,154,60,.55);box-shadow:0 16px 34px rgba(0,0,0,.28);
+    filter:saturate(.92) contrast(1.04);
+    transition:transform .7s cubic-bezier(.22,1,.36,1),filter .7s ease}
+  .venue:hover .venue-photo{transform:translateY(-4px) scale(1.035);filter:saturate(1.08) contrast(1.06)}
+  .world-cities{margin-top:58px;padding-top:24px;border-top:1px solid rgba(201,154,60,.32);text-align:center}
+  .world-cities .where{font-size:.74rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;
     color:var(--gold);margin-bottom:12px}
   .world-cities .cities{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px;
-    font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.3rem;color:#e6efe9}
-  @media (max-width:900px){.venue-grid{grid-template-columns:1fr 1fr}}
+    font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.28rem;color:#e6efe9}
+  html.anim .venue[data-reveal]{transform:translateY(24px)}
+  html.anim .venue:nth-child(even)[data-reveal]{transform:translateY(42px)}
+  html.anim .venue[data-reveal].in{transform:translateY(0)}
+  html.anim .venue:nth-child(even)[data-reveal].in{transform:translateY(18px)}
+  @media (max-width:900px){
+    .world-head{grid-template-columns:1fr;gap:20px}
+    .venue-index{column-gap:34px}
+    .venue{grid-template-columns:40px minmax(0,1fr) 62px;gap:14px}
+    .venue-photo{width:62px;height:80px}
+  }
   @media (max-width:640px){
-    .world-panel{padding:38px 24px}
-    .venue-grid{grid-template-columns:1fr}
-    .venue{padding:14px 2px}
+    .world-panel{padding:42px 26px 34px;border-radius:30px}
+    .world-panel::after{inset:10px;border-radius:22px}
+    .world-panel::before{font-size:6.4rem;top:.42em}
+    .world-head{margin-bottom:18px}
+    .world-head h2{font-size:2.25rem}
+    .world-intro{padding-left:16px}
+    .venue-index{grid-template-columns:1fr}
+    .venue,.venue:nth-child(even){transform:none;padding:17px 0 16px;
+      grid-template-columns:38px minmax(0,1fr) 58px;gap:13px}
+    html.anim .venue[data-reveal],html.anim .venue:nth-child(even)[data-reveal]{transform:translateY(22px)}
+    html.anim .venue[data-reveal].in,html.anim .venue:nth-child(even)[data-reveal].in{transform:none}
+    .venue-no{font-size:1.35rem}
+    .venue h3{font-size:1.3rem}
+    .venue p{font-size:.91rem}
+    .venue-photo{width:58px;height:74px}
+    .world-cities{margin-top:30px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .venue::before,.venue-photo{transition:none}
+    .venue:hover .venue-photo{transform:none}
   }
 
   /* scroll reveal */
@@ -574,47 +620,46 @@
     <div class="wrap">
       <div class="world-panel" data-reveal>
         <div class="world-head">
-          <p class="kicker">Every cuisine · Everywhere</p>
-          <h2>One menu for every table, <em>all over the world</em></h2>
-          <p>From a family trattoria to a grand hotel restaurant — whatever you serve, and wherever your guests sit down, Menuva puts your menu live on their phones.</p>
+          <div>
+            <p class="kicker">Every cuisine · Everywhere</p>
+            <h2>One menu for every table, <em>all over the world</em></h2>
+          </div>
+          <div class="world-intro">
+            <p>Whatever you serve, and wherever your guests sit down, your menu opens beautifully on their phones.</p>
+            <p class="live-line"><i class="live-dot sm" aria-hidden="true"></i>Live at every table</p>
+          </div>
         </div>
-        <div class="venue-grid">
-          <div class="venue" data-reveal>
-            <h3><i class="live-dot" style="--d:0.0s" aria-hidden="true"></i>Fine Dining</h3>
-            <p>Tasting menus and chef's tables, presented beautifully.</p>
-          </div>
-          <div class="venue" data-reveal>
-            <h3><i class="live-dot gold" style="--d:0.3s" aria-hidden="true"></i>Hotels & Resorts</h3>
-            <p>Room service, lobby bars and hotel restaurants.</p>
-          </div>
-          <div class="venue" data-reveal>
-            <h3><i class="live-dot" style="--d:0.6s" aria-hidden="true"></i>Seafood Houses</h3>
-            <p>The catch of the day, updated in seconds.</p>
-          </div>
-          <div class="venue" data-reveal>
-            <h3><i class="live-dot gold" style="--d:0.9s" aria-hidden="true"></i>Italian Trattorias</h3>
-            <p>Handmade pasta and family recipes, with photos.</p>
-          </div>
-          <div class="venue" data-reveal>
-            <h3><i class="live-dot" style="--d:1.2s" aria-hidden="true"></i>Sushi & Japanese</h3>
-            <p>Delicate dishes shown exactly as they are served.</p>
-          </div>
-          <div class="venue" data-reveal>
-            <h3><i class="live-dot gold" style="--d:1.5s" aria-hidden="true"></i>Cafés & Bakeries</h3>
-            <p>Coffee, cakes and all-day menus guests can search.</p>
-          </div>
-          <div class="venue" data-reveal>
-            <h3><i class="live-dot" style="--d:1.8s" aria-hidden="true"></i>Wine Bars</h3>
-            <p>Long wine lists that stay easy to browse.</p>
-          </div>
-          <div class="venue" data-reveal>
-            <h3><i class="live-dot gold" style="--d:2.1s" aria-hidden="true"></i>Steakhouses</h3>
-            <p>Cuts, weights and prices, always current.</p>
-          </div>
-          <div class="venue" data-reveal>
-            <h3><i class="live-dot" style="--d:2.4s" aria-hidden="true"></i>Beach Clubs & Rooftops</h3>
-            <p>Sunset menus guests open from their table.</p>
-          </div>
+        <div class="venue-index">
+          <article class="venue" data-reveal>
+            <span class="venue-no" aria-hidden="true">I</span>
+            <div class="venue-copy"><h3>Fine Dining</h3><p>Tasting menus, presented like a keepsake.</p></div>
+            <img class="venue-photo" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=85&auto=format&fit=crop" alt="Elegant fine-dining table with plated dishes and wine glasses" loading="lazy">
+          </article>
+          <article class="venue" data-reveal>
+            <span class="venue-no" aria-hidden="true">II</span>
+            <div class="venue-copy"><h3>Hotels &amp; Resorts</h3><p>Room service to lobby bar — one link.</p></div>
+            <img class="venue-photo" src="https://res.klook.com/klook-hotel/image/upload/travelapi/1000000/30000/20500/20409/d0bf034c_z.jpg" alt="Luxury hotel private dining room set for formal service" loading="lazy">
+          </article>
+          <article class="venue" data-reveal>
+            <span class="venue-no" aria-hidden="true">III</span>
+            <div class="venue-copy"><h3>Seafood Houses</h3><p>The catch of the day, updated in seconds.</p></div>
+            <img class="venue-photo" src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=800&q=85&auto=format&fit=crop" alt="Fresh fish, lobster and shellfish on ice" loading="lazy">
+          </article>
+          <article class="venue" data-reveal>
+            <span class="venue-no" aria-hidden="true">IV</span>
+            <div class="venue-copy"><h3>Italian Trattorias</h3><p>Handmade pasta and family recipes.</p></div>
+            <img class="venue-photo" src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=800&q=85&auto=format&fit=crop" alt="Tagliatelle with king prawns at an Italian seafood trattoria" loading="lazy">
+          </article>
+          <article class="venue" data-reveal>
+            <span class="venue-no" aria-hidden="true">V</span>
+            <div class="venue-copy"><h3>Sushi &amp; Japanese</h3><p>Each piece shown exactly as served.</p></div>
+            <img class="venue-photo" src="https://www.thedineandwine.com/blog-data/uploads/2022/03/riccardo-bergamini-O2yNzXdqOu0-unsplash.jpg" alt="Assorted sushi arranged in an elegant wooden boat" loading="lazy">
+          </article>
+          <article class="venue" data-reveal>
+            <span class="venue-no" aria-hidden="true">VI</span>
+            <div class="venue-copy"><h3>Cafés &amp; Bakeries</h3><p>Coffee, cakes and all-day menus.</p></div>
+            <img class="venue-photo" src="https://i.pinimg.com/736x/93/e4/58/93e458a77ed07b31e3e580b46b1fcb8d.jpg" alt="Coffee and elegant pastries on a marble café table" loading="lazy">
+          </article>
         </div>
         <div class="world-cities">
           <p class="where">Wherever your tables are</p>
