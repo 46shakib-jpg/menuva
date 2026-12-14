@@ -106,16 +106,23 @@ css.textContent=[
 ".mv-cat-pic{width:24px;height:24px;flex:0 0 auto;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 7px rgba(0,0,0,.28);display:inline-flex;align-items:center;justify-content:center;font-size:13px;background:#fff7e6;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}",
 ".mv-catnav button.mv-on .mv-cat-pic,.mv-catnav-modes button.mv-on .mv-cat-pic{transform:scale(1.18);box-shadow:0 0 0 2px #E3C078,0 4px 10px rgba(0,0,0,.35)}",
 ".mv-modes button .mv-mode-pic{width:46px;height:46px;flex:0 0 auto;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.30);animation:mvModeFloat 2.8s cubic-bezier(.45,0,.55,1) infinite alternate}",
-/* Traditional trattoria red-white gingham tablecloth (Da Pablo) */
-"body>nav.mv-catnav.mv-gingham{background-color:#fff;background-image:linear-gradient(rgba(255,255,255,.58),rgba(255,255,255,.58)),linear-gradient(90deg,rgba(227,30,36,.42) 50%,transparent 50%),linear-gradient(rgba(227,30,36,.42) 50%,transparent 50%);background-size:auto,26px 26px,26px 26px;border-bottom:2px solid #E3C078}",
-".mv-gingham .mv-catnav-modes{background-color:rgba(255,255,255,.72);background-image:linear-gradient(90deg,rgba(227,30,36,.30) 50%,transparent 50%),linear-gradient(rgba(227,30,36,.30) 50%,transparent 50%);background-size:18px 18px;border:1px solid rgba(227,30,36,.45)}",
-".mv-gingham .mv-catnav-modes button{color:#8a1c20}",
-".mv-gingham .mv-catnav-pill,.mv-gingham .mv-catnav-modes button.mv-on{background-color:#c8102e;background-image:linear-gradient(rgba(140,5,12,.38),rgba(140,5,12,.38)),linear-gradient(90deg,rgba(255,255,255,.34) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.34) 50%,transparent 50%);background-size:auto,18px 18px,18px 18px;box-shadow:0 6px 18px rgba(227,30,36,.45),0 0 0 2px #E3C078}",
-".mv-gingham .mv-catnav button.mv-on,.mv-gingham .mv-catnav-modes button.mv-on{color:#fff;text-shadow:0 1px 3px rgba(90,0,6,.65)}",
-".mv-modes.mv-gingham{padding:14px;border-radius:28px;border:2px solid #E3C078;background-color:#fff;background-image:linear-gradient(rgba(255,255,255,.50),rgba(255,255,255,.50)),linear-gradient(90deg,rgba(227,30,36,.40) 50%,transparent 50%),linear-gradient(rgba(227,30,36,.40) 50%,transparent 50%);background-size:auto,30px 30px,30px 30px;box-shadow:0 14px 34px rgba(227,30,36,.16)}",
-".mv-modes.mv-gingham .mv-mode-food{background:rgba(255,255,255,.92);border-color:#E3C078}",
-".mv-modes.mv-gingham .mv-mode-bar{background-color:#c8102e;background-image:linear-gradient(rgba(140,5,12,.34),rgba(140,5,12,.34)),linear-gradient(90deg,rgba(255,255,255,.32) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.32) 50%,transparent 50%);background-size:auto,22px 22px,22px 22px;border-color:#E3C078;text-shadow:0 1px 3px rgba(90,0,6,.65)}",
-".mv-modes.mv-gingham button.mv-on{box-shadow:0 0 0 3px #E3C078,0 16px 34px rgba(227,30,36,.38)}",
+/* Da Pablo trattoria tablecloth, readability-first: gingham lives only on
+   thin edges/frames, never behind text. Bar is clean white/cream blur,
+   labels dark charcoal/red, active highlight solid deep red + gold ring. */
+"body>nav.mv-catnav.mv-gingham{background:rgba(255,252,246,.93);backdrop-filter:blur(14px) saturate(1.15);-webkit-backdrop-filter:blur(14px) saturate(1.15);border-bottom:1px solid rgba(179,13,29,.16);box-shadow:0 10px 28px rgba(120,20,20,.12);padding:6px 0}",
+"body>nav.mv-catnav.mv-gingham::before,body>nav.mv-catnav.mv-gingham::after{content:'';position:absolute;left:0;right:0;height:6px;pointer-events:none;background-color:#fff;background-image:linear-gradient(90deg,rgba(217,35,46,.62) 50%,transparent 50%),linear-gradient(rgba(217,35,46,.62) 50%,transparent 50%);background-size:12px 12px}",
+"body>nav.mv-catnav.mv-gingham::before{top:0}",
+"body>nav.mv-catnav.mv-gingham::after{bottom:0}",
+".mv-gingham .mv-catnav button{color:#3d2422;font-weight:700}",
+"@media(hover:hover){.mv-gingham .mv-catnav button:not(.mv-on):hover{color:#b30d1d}}",
+".mv-gingham .mv-catnav-modes{background:rgba(255,255,255,.88);border:1px solid rgba(179,13,29,.28);box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(120,20,20,.08)}",
+".mv-gingham .mv-catnav-modes button{color:#7a1218}",
+".mv-gingham .mv-catnav-pill,.mv-gingham .mv-catnav-modes button.mv-on{background-color:#b30d1d;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.92) 0 6px,rgba(255,255,255,0) 6px 12px);background-size:12px 4px;background-position:bottom;background-repeat:repeat-x;box-shadow:0 6px 18px rgba(179,13,29,.42),0 0 0 2px #E3C078}",
+".mv-gingham .mv-catnav button.mv-on,.mv-gingham .mv-catnav-modes button.mv-on{color:#fff;font-weight:800;text-shadow:none}",
+".mv-modes.mv-gingham{padding:14px;border-radius:28px;border:7px solid transparent;background-color:#fffdf8;background-image:linear-gradient(#fffdf8,#fffdf8),linear-gradient(90deg,rgba(217,35,46,.58) 50%,transparent 50%),linear-gradient(rgba(217,35,46,.58) 50%,transparent 50%);background-origin:padding-box,border-box,border-box;background-clip:padding-box,border-box,border-box;background-size:auto,18px 18px,18px 18px;box-shadow:0 14px 34px rgba(179,13,29,.15)}",
+".mv-modes.mv-gingham .mv-mode-food{background:#fff;color:#b30d1d;border:2px solid #d9232e;box-shadow:0 10px 26px rgba(120,20,20,.10)}",
+".mv-modes.mv-gingham .mv-mode-bar{background-color:#b30d1d;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.92) 0 7px,rgba(255,255,255,0) 7px 14px);background-size:14px 5px;background-position:bottom;background-repeat:repeat-x;color:#fff;border:2px solid #8f0a17;text-shadow:none}",
+".mv-modes.mv-gingham button.mv-on{box-shadow:0 0 0 3px #E3C078,0 16px 34px rgba(179,13,29,.34)}",
 "@media(prefers-reduced-motion:reduce){body>nav.mv-catnav,body>nav.mv-catnav.mv-show,.mv-catnav-pill,.mv-catnav button,.mv-modes button,.mv-modes button .mv-mode-ico,.mv-cat-pic,.mv-modes button .mv-mode-pic{transition:none!important;animation:none!important}}"
 ].join("");
 document.head.appendChild(css);
