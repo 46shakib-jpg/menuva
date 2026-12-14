@@ -65,6 +65,36 @@ footer{text-align:center;padding:26px;color:#999;font-size:13px}
 <script>
 document.getElementById('q').addEventListener('input',function(){var q=this.value.toLowerCase();document.querySelectorAll('.dish').forEach(function(d){d.style.display=(d.dataset.search.includes(q)||d.textContent.toLowerCase().includes(q))?'':'none'})});
 </script>
+<!-- Menuva external reserve instruction -->
+<style>
+.mv-ext{position:fixed;inset:0;z-index:200;background:rgba(90,4,10,.72);display:none;align-items:center;justify-content:center;padding:20px}
+.mv-ext.open{display:flex}
+.mv-ext-card{background:#E31E24;color:#fff;max-width:420px;width:100%;border-radius:22px;padding:30px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35);font-family:inherit}
+.mv-ext-card h2{margin:0 0 12px;font-size:22px;letter-spacing:.04em}
+.mv-ext-card p{margin:0 0 22px;line-height:1.55;font-size:16px}
+.mv-ext-go{display:block;background:#fff;color:#b30d1d;font-weight:800;text-decoration:none;padding:15px 18px;border-radius:999px;margin-bottom:12px}
+.mv-ext-cancel{background:transparent;border:1px solid rgba(255,255,255,.7);color:#fff;padding:11px 22px;border-radius:999px;font:inherit;cursor:pointer}
+</style>
+<div class="mv-ext" id="mvExt" role="dialog" aria-modal="true" aria-labelledby="mvExtTitle">
+ <div class="mv-ext-card">
+  <h2 id="mvExtTitle">Reservations open on Da Pablo's website</h2>
+  <p>Tap the red RESERVE A TABLE button at the bottom right there to book.</p>
+  <a class="mv-ext-go" href="https://www.dapablotrattoriadimare.com/" target="_blank" rel="noopener noreferrer">Continue to Da Pablo reservations</a>
+  <button class="mv-ext-cancel" type="button">Cancel</button>
+ </div>
+</div>
+<script>
+(function(){
+ var ov=document.getElementById('mvExt'); if(!ov) return;
+ var btn=document.querySelector('a.reserve');
+ if(btn){btn.addEventListener('click',function(e){e.preventDefault();ov.classList.add('open');});}
+ ov.querySelector('.mv-ext-cancel').addEventListener('click',function(){ov.classList.remove('open');});
+ ov.querySelector('.mv-ext-go').addEventListener('click',function(){ov.classList.remove('open');});
+ ov.addEventListener('click',function(e){if(e.target===ov)ov.classList.remove('open');});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')ov.classList.remove('open');});
+})();
+</script>
+<!-- /Menuva external reserve instruction -->
 <script>
 /* Menuva category navigation — sticky scroll-spy bar */
 (function(){
@@ -73,7 +103,7 @@ var CFG={"cats": [["Starters", "#starters"], ["Fresh Pasta", "#fresh-pasta"], ["
 var reduced=false;try{reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 var css=document.createElement('style');
 css.textContent=[
-"body>nav.mv-catnav{position:fixed;left:0;right:0;top:52px;z-index:9998;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #E31E2433;box-shadow:0 10px 28px rgba(0,0,0,.10);transform:translateY(calc(-100% - 14px));opacity:0;visibility:hidden;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .42s cubic-bezier(.22,1,.36,1),visibility 0s linear .55s}",
+"body>nav.mv-catnav{position:fixed;left:0;right:0;top:35px;z-index:9998;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #E31E2433;box-shadow:0 10px 28px rgba(0,0,0,.10);transform:translateY(calc(-100% - 14px));opacity:0;visibility:hidden;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .42s cubic-bezier(.22,1,.36,1),visibility 0s linear .55s}",
 "body>nav.mv-catnav.mv-show{transform:translateY(0);opacity:1;visibility:visible;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .42s cubic-bezier(.22,1,.36,1)}",
 "body>nav.mv-catnav{display:flex;align-items:center}",
 ".mv-catnav-modes{flex:0 0 auto;display:flex;gap:2px;margin-left:10px;padding:3px;border-radius:999px;background:#E31E241a;border:1px solid #E31E2433}",
@@ -193,7 +223,7 @@ if(langWrap&&langWrap.parentNode===document.body){
 }
 
 var active=-1,shown=false,lockUntil=0,holdCentreUntil=0,ticking=false;
-function langH(){var w=document.querySelector('.mv-langwrap');return w?w.offsetHeight:52}
+function langH(){var w=document.querySelector('.mv-langwrap');return (w&&!w.classList.contains('mv-mini'))?w.offsetHeight:0}
 function offset(){return langH()+nav.offsetHeight+10}
 function place(){
   nav.style.top=langH()+'px';
@@ -294,6 +324,8 @@ function onScroll(){
   scroller.addEventListener(ev,function(){holdCentreUntil=Date.now()+2500},{passive:true});
 });
 window.addEventListener('scroll',onScroll,{passive:true});
+/* Language strip shrank away / reopened: category bar takes its place. */
+window.addEventListener('mv-lang-mini',function(){place();if(shown&&active>=0)centre(active,false)});
 window.addEventListener('resize',function(){place();onScroll()});
 window.addEventListener('orientationchange',function(){setTimeout(function(){place();spy()},250)});
 /* Label widths change when the language changes: keep the pill glued. */
@@ -308,36 +340,6 @@ place();spy();
 setTimeout(function(){place();spy()},450);
 })();
 </script>
-<!-- Menuva external reserve instruction -->
-<style>
-.mv-ext{position:fixed;inset:0;z-index:200;background:rgba(90,4,10,.72);display:none;align-items:center;justify-content:center;padding:20px}
-.mv-ext.open{display:flex}
-.mv-ext-card{background:#E31E24;color:#fff;max-width:420px;width:100%;border-radius:22px;padding:30px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35);font-family:inherit}
-.mv-ext-card h2{margin:0 0 12px;font-size:22px;letter-spacing:.04em}
-.mv-ext-card p{margin:0 0 22px;line-height:1.55;font-size:16px}
-.mv-ext-go{display:block;background:#fff;color:#b30d1d;font-weight:800;text-decoration:none;padding:15px 18px;border-radius:999px;margin-bottom:12px}
-.mv-ext-cancel{background:transparent;border:1px solid rgba(255,255,255,.7);color:#fff;padding:11px 22px;border-radius:999px;font:inherit;cursor:pointer}
-</style>
-<div class="mv-ext" id="mvExt" role="dialog" aria-modal="true" aria-labelledby="mvExtTitle">
- <div class="mv-ext-card">
-  <h2 id="mvExtTitle">Reservations open on Da Pablo's website</h2>
-  <p>Tap the red RESERVE A TABLE button at the bottom right there to book.</p>
-  <a class="mv-ext-go" href="https://www.dapablotrattoriadimare.com/" target="_blank" rel="noopener noreferrer">Continue to Da Pablo reservations</a>
-  <button class="mv-ext-cancel" type="button">Cancel</button>
- </div>
-</div>
-<script>
-(function(){
- var ov=document.getElementById('mvExt'); if(!ov) return;
- var btn=document.querySelector('a.reserve');
- if(btn){btn.addEventListener('click',function(e){e.preventDefault();ov.classList.add('open');});}
- ov.querySelector('.mv-ext-cancel').addEventListener('click',function(){ov.classList.remove('open');});
- ov.querySelector('.mv-ext-go').addEventListener('click',function(){ov.classList.remove('open');});
- ov.addEventListener('click',function(e){if(e.target===ov)ov.classList.remove('open');});
- document.addEventListener('keydown',function(e){if(e.key==='Escape')ov.classList.remove('open');});
-})();
-</script>
-<!-- /Menuva external reserve instruction -->
 <script>
 /* Menuva language switcher — 10 languages */
 (function(){
@@ -348,19 +350,23 @@ var cur='en'; try{cur=localStorage.getItem('menuva-lang')||'en'}catch(e){}
 if(codes.indexOf(cur)<0)cur='en';
 var css=document.createElement('style');
 css.textContent=[
-".mv-langwrap{position:sticky;top:0;z-index:9999;animation:mvLangIn .75s cubic-bezier(.22,1,.36,1) both}",
-".mv-lang{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:rgba(255,250,240,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,0,0,.08);scrollbar-width:none;scroll-behavior:auto;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 93%,transparent)}",
+".mv-langwrap{position:sticky;top:0;z-index:9999;height:35px;overflow:hidden;transition:height .5s cubic-bezier(.22,1,.36,1),opacity .4s ease;animation:mvLangIn .75s cubic-bezier(.22,1,.36,1) both}",
+".mv-langwrap.mv-mini{height:0;opacity:0;pointer-events:none}",
+".mv-globe{position:fixed;top:7px;right:10px;z-index:10000;display:flex;align-items:center;gap:4px;border:1px solid rgba(0,0,0,.13);background:rgba(255,252,246,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#333;border-radius:999px;padding:5px 10px;font:700 12px system-ui,-apple-system,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15);opacity:0;transform:translateY(-8px) scale(.92);pointer-events:none;transition:opacity .42s cubic-bezier(.22,1,.36,1),transform .42s cubic-bezier(.22,1,.36,1)}",
+"body.mv-lang-mini .mv-globe{opacity:1;transform:none;pointer-events:auto}",
+"body.mv-lang-mini nav.mv-catnav{padding-right:68px}",
+".mv-lang{display:flex;gap:5px;overflow-x:auto;padding:4px 8px;background:rgba(255,252,246,.93);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,0,0,.07);scrollbar-width:none;scroll-behavior:auto;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 93%,transparent)}",
 ".mv-langwrap.mv-fits .mv-lang{-webkit-mask-image:none;mask-image:none;justify-content:center}",
 ".mv-langwrap.mv-fits .mv-clone{display:none}",
 ".mv-langwrap.mv-fits::after{display:none}",
 ".mv-langwrap.mv-static .mv-clone{display:none}",
 ".mv-lang::-webkit-scrollbar{display:none}",
-".mv-langwrap::after{content:'›';position:absolute;right:7px;top:50%;transform:translateY(-50%);font:700 20px system-ui;color:#14532d;pointer-events:none;opacity:.85;transition:opacity .45s cubic-bezier(.22,1,.36,1);animation:mvHint 1.7s cubic-bezier(.45,0,.55,1) infinite}",
+".mv-langwrap::after{content:'›';position:absolute;right:7px;top:50%;transform:translateY(-50%);font:700 16px system-ui;color:#14532d;pointer-events:none;opacity:.85;transition:opacity .45s cubic-bezier(.22,1,.36,1);animation:mvHint 1.7s cubic-bezier(.45,0,.55,1) infinite}",
 ".mv-langwrap.scrolled::after{opacity:0}",
-".mv-lang button{flex:0 0 auto;border:1px solid rgba(0,0,0,.14);background:#fff;color:#333;border-radius:999px;padding:7px 12px;font:600 13px system-ui;cursor:pointer;min-height:36px;will-change:transform;transition:transform .38s cubic-bezier(.22,1,.36,1),background-color .38s cubic-bezier(.22,1,.36,1),color .38s cubic-bezier(.22,1,.36,1),border-color .38s cubic-bezier(.22,1,.36,1),box-shadow .38s cubic-bezier(.22,1,.36,1);animation:mvBtnIn .6s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*45ms)}",
+".mv-lang button{flex:0 0 auto;border:1px solid rgba(0,0,0,.10);background:rgba(255,255,255,.82);color:#444;border-radius:999px;padding:3px 10px;font:600 12px system-ui;cursor:pointer;min-height:27px;will-change:transform;transition:transform .38s cubic-bezier(.22,1,.36,1),background-color .38s cubic-bezier(.22,1,.36,1),color .38s cubic-bezier(.22,1,.36,1),border-color .38s cubic-bezier(.22,1,.36,1),box-shadow .38s cubic-bezier(.22,1,.36,1);animation:mvBtnIn .6s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*45ms)}",
 ".mv-lang button span{display:inline-block;animation:mvFloat 3.4s cubic-bezier(.45,0,.55,1) infinite alternate;animation-delay:calc(.75s + var(--i,0)*.22s)}",
-"@media(hover:hover){.mv-lang button:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(20,83,45,.16)}}",
-".mv-lang button.on{background:#14532d;color:#fff;border-color:#14532d;transform:translateY(-1px) scale(1.045);box-shadow:0 0 0 3px rgba(20,83,45,.16),0 8px 20px rgba(20,83,45,.28);animation:mvBtnIn .6s cubic-bezier(.22,1,.36,1) both,mvGlow 2.4s cubic-bezier(.45,0,.55,1) infinite alternate;animation-delay:calc(var(--i,0)*45ms),.65s}",
+"@media(hover:hover){.mv-lang button:hover{transform:translateY(-1px);border-color:rgba(20,83,45,.35)}}",
+".mv-lang button.on{background:#e8f2e9;color:#14532d;border-color:#9dbfa6;font-weight:700;transform:scale(1.02);box-shadow:inset 0 0 0 1px rgba(20,83,45,.16)}",
 ".mv-lang button:active{transform:scale(.95);transition-duration:.14s}",
 "body>*:not(.mv-langwrap){transition:opacity .42s cubic-bezier(.22,1,.36,1)}",
 "html.mv-switching body>*:not(.mv-langwrap){opacity:.18}",
@@ -369,7 +375,7 @@ css.textContent=[
 "@keyframes mvFloat{from{transform:translateY(0)}to{transform:translateY(-1.6px)}}",
 "@keyframes mvGlow{from{box-shadow:0 0 0 2px rgba(20,83,45,.13),0 6px 16px rgba(20,83,45,.22)}to{box-shadow:0 0 0 5px rgba(20,83,45,.2),0 10px 24px rgba(20,83,45,.34)}}",
 "@keyframes mvHint{0%,100%{transform:translate(0,-50%);opacity:.45}50%{transform:translate(4px,-50%);opacity:.95}}",
-"@media(prefers-reduced-motion:reduce){.mv-langwrap,.mv-lang button,.mv-lang button span,.mv-langwrap::after{animation:none!important}.mv-lang{scroll-behavior:auto}.mv-lang button,body>*:not(.mv-langwrap){transition:none!important}html.mv-switching body>*:not(.mv-langwrap){opacity:1}}"
+"@media(prefers-reduced-motion:reduce){.mv-langwrap,.mv-lang button,.mv-lang button span,.mv-langwrap::after{animation:none!important}.mv-langwrap,.mv-globe{transition:none!important}.mv-lang{scroll-behavior:auto}.mv-lang button,body>*:not(.mv-langwrap){transition:none!important}html.mv-switching body>*:not(.mv-langwrap){opacity:1}}"
 ].join("");
 document.head.appendChild(css);
 var wrap=document.createElement('div');wrap.className='mv-langwrap';
@@ -387,13 +393,45 @@ function makeBtn(l,idx,clone){
   b.style.setProperty('--i',idx);
   if(clone){b.className='mv-clone';b.setAttribute('aria-hidden','true');b.tabIndex=-1}
   var sp=document.createElement('span');sp.textContent=l[1]+' '+l[2];b.appendChild(sp);
-  b.onclick=function(){stopAutoForever();setLang(l[0],true,b)};
+  b.onclick=function(){stopAutoForever();setLang(l[0],true,b);manualOpen=false;setTimeout(function(){setMini(true)},reduced?0:450)};
   return b;
 }
 LANGS.forEach(function(l,idx){bar.appendChild(makeBtn(l,idx,false))});
 LANGS.forEach(function(l,idx){bar.appendChild(makeBtn(l,idx,true))});
 wrap.appendChild(bar);
 document.body.insertBefore(wrap,document.body.firstChild);
+/* Slim strip: noticeable at the very top (flags drift right-to-left), then
+   shrinks away smoothly once the guest selects a language or scrolls down,
+   so the category bar takes its place. A small globe button remains to
+   reopen / change language. */
+var globe=document.createElement('button');
+globe.type='button';globe.className='mv-globe';
+globe.setAttribute('aria-label','Change language');
+document.body.appendChild(globe);
+var mini=false,manualOpen=false,reopenY=0;
+function setMini(v){
+  if(v===mini)return;mini=v;
+  wrap.classList.toggle('mv-mini',v);
+  document.body.classList.toggle('mv-lang-mini',v);
+  wrap.setAttribute('aria-hidden',v?'true':'false');
+  try{wrap.inert=v}catch(e){}
+  try{window.dispatchEvent(new CustomEvent('mv-lang-mini',{detail:{mini:v}}))}catch(e){}
+}
+globe.onclick=function(){
+  manualOpen=true;reopenY=window.scrollY||0;setMini(false);
+  lastT=null;startT=null;
+};
+function onLangScroll(){
+  var y=window.scrollY||window.pageYOffset||0;
+  if(manualOpen){
+    if(y>reopenY+90){manualOpen=false;setMini(true)}
+    return;
+  }
+  if(selected){if(y>60)setMini(true);return}
+  if(y>140)setMini(true);
+  else if(y<40)setMini(false);
+}
+window.addEventListener('scroll',onLangScroll,{passive:true});
 var SPEED=24; /* px per second — slow drift, full list passes in ~45s */
 var autoPaused=false,autoTimer=null,lastT=null,startT=null,setW=0,fits=false,selected=false;
 function measure(){
@@ -425,7 +463,7 @@ bar.addEventListener('mouseleave',releaseAuto);
 window.addEventListener('resize',measure);
 function tick(t){
   requestAnimationFrame(tick);
-  if(reduced||selected||autoPaused||fits||document.hidden){lastT=null;return}
+  if(reduced||selected||autoPaused||fits||mini||document.hidden){lastT=null;return}
   if(lastT===null){lastT=t;if(startT===null)startT=t;return}
   var dt=Math.min(t-lastT,100)/1000;lastT=t;
   var ramp=Math.min((t-startT)/1500,1); /* gentle ease-in, no jump */
@@ -458,7 +496,7 @@ function tr(text,lang){
 }
 function skip(node){
   var el=node.parentElement; if(!el)return true;
-  if(el.closest('.mv-lang,script,style,h1'))return true;
+  if(el.closest('.mv-lang,.mv-globe,script,style,h1'))return true;
   return false; /* dish names (h3 / b) translate too — Shakib 14 Dec */
 }
 function apply(root){
@@ -483,6 +521,7 @@ function setLang(lang,animate,tapped){
   var changed=lang!==cur;
   cur=lang; try{localStorage.setItem('menuva-lang',lang)}catch(e){}
   document.documentElement.lang=lang;
+  var li=LANGS[codes.indexOf(lang)];if(li)globe.textContent='🌐 '+li[1]+' '+lang.toUpperCase();
   var active=tapped||null;
   bar.querySelectorAll('button').forEach(function(b){var on=b.dataset.lang===lang;b.classList.toggle('on',on);if(on&&!active)active=b});
   if(animate&&active&&active.scrollIntoView){
@@ -509,6 +548,7 @@ var mo=new MutationObserver(function(muts){
 });
 mo.observe(document.body,{childList:true,subtree:true});
 setLang(cur);
+onLangScroll();
 })();
 </script>
 </body></html>
