@@ -69,7 +69,7 @@ document.getElementById('q').addEventListener('input',function(){var q=this.valu
 /* Menuva category navigation — sticky scroll-spy bar */
 (function(){
 "use strict";
-var CFG={"cats": [["Starters", "#starters"], ["Fresh Pasta", "#fresh-pasta"], ["Main Dishes", "#main-dishes"], ["Desserts", "#desserts"], ["Wine", "#wine"], ["Beer", "#beer"], ["Water & Soft Drinks", "#water-soft-drinks"], ["Cocktails", "#cocktails"]], "bar": 4, "anchor": "nav.cats"};
+var CFG={"cats": [["Starters", "#starters"], ["Fresh Pasta", "#fresh-pasta"], ["Main Dishes", "#main-dishes"], ["Desserts", "#desserts"], ["Wine", "#wine"], ["Beer", "#beer"], ["Water & Soft Drinks", "#water-soft-drinks"], ["Cocktails", "#cocktails"]], "bar": 4, "anchor": "nav.cats", "theme": "gingham", "pics": ["https://dapablotrattoriadimare.vinipad.net/local/images/ct99/0259.jpg", "https://dapablotrattoriadimare.vinipad.net/local/images/ct99/0415.jpg", "https://dapablotrattoriadimare.vinipad.net/local/images/ct99/0263.jpg", "https://dapablotrattoriadimare.vinipad.net/local/images/ct99/0227.jpg", "https://dapablotrattoriadimare.vinipad.net/local/images/ct1/imagen_principal/15237.jpg", "https://dapablotrattoriadimare.vinipad.net/local/images/ct3/imagen_principal/15414.jpg", "💧", "https://dapablotrattoriadimare.vinipad.net/local/images/ct5/imagen_principal/15409.jpg"], "foodPic": "https://dapablotrattoriadimare.vinipad.net/local/images/ct99/0415.jpg", "barPic": "https://dapablotrattoriadimare.vinipad.net/local/images/ct5/imagen_principal/15409.jpg"};
 var reduced=false;try{reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 var css=document.createElement('style');
 css.textContent=[
@@ -102,41 +102,72 @@ css.textContent=[
 "@media(hover:hover){.mv-catnav button:not(.mv-on):hover{color:#E31E24;transform:translateY(-1px)}}",
 ".mv-catnav button:active{transform:scale(.95);transition-duration:.14s}",
 ".mv-catnav button:focus-visible{outline:2px solid #E31E24;outline-offset:2px}",
-"@media(prefers-reduced-motion:reduce){body>nav.mv-catnav,body>nav.mv-catnav.mv-show,.mv-catnav-pill,.mv-catnav button,.mv-modes button,.mv-modes button .mv-mode-ico{transition:none!important;animation:none!important}}"
+".mv-catnav button,.mv-catnav-modes button{display:inline-flex;align-items:center;gap:7px}",
+".mv-cat-pic{width:24px;height:24px;flex:0 0 auto;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 7px rgba(0,0,0,.28);display:inline-flex;align-items:center;justify-content:center;font-size:13px;background:#fff7e6;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}",
+".mv-catnav button.mv-on .mv-cat-pic,.mv-catnav-modes button.mv-on .mv-cat-pic{transform:scale(1.18);box-shadow:0 0 0 2px #E3C078,0 4px 10px rgba(0,0,0,.35)}",
+".mv-modes button .mv-mode-pic{width:46px;height:46px;flex:0 0 auto;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.30);animation:mvModeFloat 2.8s cubic-bezier(.45,0,.55,1) infinite alternate}",
+/* Traditional trattoria red-white gingham tablecloth (Da Pablo) */
+"body>nav.mv-catnav.mv-gingham{background-color:#fff;background-image:linear-gradient(rgba(255,255,255,.58),rgba(255,255,255,.58)),linear-gradient(90deg,rgba(227,30,36,.42) 50%,transparent 50%),linear-gradient(rgba(227,30,36,.42) 50%,transparent 50%);background-size:auto,26px 26px,26px 26px;border-bottom:2px solid #E3C078}",
+".mv-gingham .mv-catnav-modes{background-color:rgba(255,255,255,.72);background-image:linear-gradient(90deg,rgba(227,30,36,.30) 50%,transparent 50%),linear-gradient(rgba(227,30,36,.30) 50%,transparent 50%);background-size:18px 18px;border:1px solid rgba(227,30,36,.45)}",
+".mv-gingham .mv-catnav-modes button{color:#8a1c20}",
+".mv-gingham .mv-catnav-pill,.mv-gingham .mv-catnav-modes button.mv-on{background-color:#c8102e;background-image:linear-gradient(rgba(140,5,12,.38),rgba(140,5,12,.38)),linear-gradient(90deg,rgba(255,255,255,.34) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.34) 50%,transparent 50%);background-size:auto,18px 18px,18px 18px;box-shadow:0 6px 18px rgba(227,30,36,.45),0 0 0 2px #E3C078}",
+".mv-gingham .mv-catnav button.mv-on,.mv-gingham .mv-catnav-modes button.mv-on{color:#fff;text-shadow:0 1px 3px rgba(90,0,6,.65)}",
+".mv-modes.mv-gingham{padding:14px;border-radius:28px;border:2px solid #E3C078;background-color:#fff;background-image:linear-gradient(rgba(255,255,255,.50),rgba(255,255,255,.50)),linear-gradient(90deg,rgba(227,30,36,.40) 50%,transparent 50%),linear-gradient(rgba(227,30,36,.40) 50%,transparent 50%);background-size:auto,30px 30px,30px 30px;box-shadow:0 14px 34px rgba(227,30,36,.16)}",
+".mv-modes.mv-gingham .mv-mode-food{background:rgba(255,255,255,.92);border-color:#E3C078}",
+".mv-modes.mv-gingham .mv-mode-bar{background-color:#c8102e;background-image:linear-gradient(rgba(140,5,12,.34),rgba(140,5,12,.34)),linear-gradient(90deg,rgba(255,255,255,.32) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.32) 50%,transparent 50%);background-size:auto,22px 22px,22px 22px;border-color:#E3C078;text-shadow:0 1px 3px rgba(90,0,6,.65)}",
+".mv-modes.mv-gingham button.mv-on{box-shadow:0 0 0 3px #E3C078,0 16px 34px rgba(227,30,36,.38)}",
+"@media(prefers-reduced-motion:reduce){body>nav.mv-catnav,body>nav.mv-catnav.mv-show,.mv-catnav-pill,.mv-catnav button,.mv-modes button,.mv-modes button .mv-mode-ico,.mv-cat-pic,.mv-modes button .mv-mode-pic{transition:none!important;animation:none!important}}"
 ].join("");
 document.head.appendChild(css);
 
 var nav=document.createElement('nav');
-nav.className='mv-catnav';nav.setAttribute('aria-label','Menu categories');
+nav.className='mv-catnav'+(CFG.theme?' mv-'+CFG.theme:'');nav.setAttribute('aria-label','Menu categories');
+function picEl(src,cls){
+  if(!src)return null;
+  if(/^https?:/.test(src)){
+    var im=document.createElement('img');im.className=cls;im.src=src;im.alt='';
+    im.loading='lazy';im.setAttribute('aria-hidden','true');
+    im.onerror=function(){im.remove()};return im;
+  }
+  var sp=document.createElement('span');sp.className=cls;sp.setAttribute('aria-hidden','true');
+  sp.textContent=src;return sp;
+}
+function labelEl(text){var s=document.createElement('span');s.textContent=text;return s}
 var scroller=document.createElement('div');scroller.className='mv-catnav-scroll';
 var track=document.createElement('div');track.className='mv-catnav-track';
 var pill=document.createElement('span');pill.className='mv-catnav-pill';pill.setAttribute('aria-hidden','true');
 track.appendChild(pill);
 var btns=CFG.cats.map(function(c,i){
-  var b=document.createElement('button');b.type='button';b.textContent=c[0];
+  var b=document.createElement('button');b.type='button';
+  var p=picEl(CFG.pics&&CFG.pics[i],'mv-cat-pic');if(p)b.appendChild(p);
+  b.appendChild(labelEl(c[0]));
   b.dataset.i=i;b.onclick=function(){go(i)};
   track.appendChild(b);return b;
 });
 scroller.appendChild(track);
 /* Two big options: FOOD MENU / BAR — in the sticky bar and near the top. */
-function modeBtn(cls,label,idx){
+function modeBtn(cls,label,idx,pic){
   var b=document.createElement('button');b.type='button';b.className=cls;
-  b.textContent=label;b.onclick=function(){go(idx)};return b;
+  var p=picEl(pic,'mv-cat-pic');if(p)b.appendChild(p);
+  b.appendChild(labelEl(label));b.onclick=function(){go(idx)};return b;
 }
 var stickyModes=document.createElement('div');stickyModes.className='mv-catnav-modes';
-var stickyFood=modeBtn('mv-mode-food','Food menu',0);
-var stickyBar=modeBtn('mv-mode-bar','Bar',CFG.bar);
+var stickyFood=modeBtn('mv-mode-food','Food menu',0,CFG.foodPic);
+var stickyBar=modeBtn('mv-mode-bar','Bar',CFG.bar,CFG.barPic);
 stickyModes.appendChild(stickyFood);stickyModes.appendChild(stickyBar);
 nav.appendChild(stickyModes);nav.appendChild(scroller);
-var bigModes=document.createElement('div');bigModes.className='mv-modes';
-function bigBtn(cls,ico,label,idx){
+var bigModes=document.createElement('div');bigModes.className='mv-modes'+(CFG.theme?' mv-'+CFG.theme:'');
+function bigBtn(cls,ico,label,idx,pic){
   var b=document.createElement('button');b.type='button';b.className=cls;
-  var s=document.createElement('span');s.className='mv-mode-ico';s.setAttribute('aria-hidden','true');s.textContent=ico;
-  var t=document.createElement('span');t.textContent=label;
-  b.appendChild(s);b.appendChild(t);b.onclick=function(){go(idx)};return b;
+  var p=picEl(pic,'mv-mode-pic');
+  if(p){b.appendChild(p)}else{
+    var s=document.createElement('span');s.className='mv-mode-ico';s.setAttribute('aria-hidden','true');s.textContent=ico;
+    b.appendChild(s);
+  }
+  b.appendChild(labelEl(label));b.onclick=function(){go(idx)};return b;
 }
-var bigFood=bigBtn('mv-mode-food','🍽️','Food menu',0);
-var bigBar=bigBtn('mv-mode-bar','🍸','Bar',CFG.bar);
+var bigFood=bigBtn('mv-mode-food','🍽️','Food menu',0,CFG.foodPic);
+var bigBar=bigBtn('mv-mode-bar','🍸','Bar',CFG.bar,CFG.barPic);
 bigModes.appendChild(bigFood);bigModes.appendChild(bigBar);
 var anchor=CFG.anchor?document.querySelector(CFG.anchor):null;
 if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(bigModes,anchor);
