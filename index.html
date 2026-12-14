@@ -467,17 +467,11 @@
     .marquee-track{animation:none!important;flex-wrap:wrap;width:auto;justify-content:center}
   }
 
-  /* MENU STYLES SHOWCASE */
-  .styles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .style-card{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent,var(--gold));border-radius:24px;padding:28px 26px;text-decoration:none;color:var(--ink);box-shadow:0 14px 36px rgba(8,46,41,.08);transition:transform .35s ease,box-shadow .35s ease}
-  .style-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
-  .style-card .style-tag{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:var(--chip);color:var(--teal);padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
-  .style-card h3{font-size:1.55rem;line-height:1.15}
-  .style-card p{color:var(--ink-soft);flex:1}
-  .style-card .style-open{font-weight:800;color:var(--teal)}
-  .style-card .style-open::after{content:" \2192";color:var(--gold)}
-  @media(max-width:900px){.styles-grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:600px){.styles-grid{grid-template-columns:1fr}}
+  /* MENU STYLES SHOWCASE — big cards like Pescebuono, line by line */
+  .styles-list{display:flex;flex-direction:column;gap:30px}
+  .style-sample{grid-template-columns:1fr}
+  .style-sample img{height:380px;min-height:0}
+  @media(max-width:820px){.style-sample img{height:260px;min-height:0}}
 </style>
 <script>if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.className+=" anim";}</script>
 </head>
@@ -721,43 +715,52 @@
         <h2>Choose the style that <em>fits your restaurant</em></h2>
         <p>Every Menuva menu is designed around your restaurant — your logo, your colours, your dishes. Tap a style to open it and see how yours could look.</p>
       </div>
-      <div class="styles-grid">
-        <a class="style-card" style="--accent:#4a86bd" href="/pescebuono/" data-reveal>
-          <span class="style-tag"><i class="live-dot sm" aria-hidden="true"></i>Live client menu</span>
-          <h3>Pescebuono</h3>
-          <p>Seafood deli restaurant. Softer blue-and-white design with dish photos, categories and search — the live menu guests use today.</p>
-          <span class="style-open">Open Pescebuono</span>
-        </a>
-        <a class="style-card" style="--accent:#c99a3c" href="/casa-bellora/" data-reveal>
-          <span class="style-tag"><i class="live-dot sm" aria-hidden="true"></i>Premium Italian</span>
-          <h3>Casa Bellora</h3>
-          <p>Classic printed-menu pattern: one elegant column, course chapters and dotted price leaders, like a fine Italian villa.</p>
-          <span class="style-open">Open Casa Bellora</span>
-        </a>
-        <a class="style-card" style="--accent:#b5533c" href="/osteria-romano/" data-reveal>
-          <span class="style-tag"><i class="live-dot sm" aria-hidden="true"></i>Roman trattoria</span>
-          <h3>Osteria Romano</h3>
-          <p>Chalkboard specials first, handwritten touches and a wall of paper-ticket dishes. Warm, rustic and full of character.</p>
-          <span class="style-open">Open Osteria Romano</span>
-        </a>
-        <a class="style-card" style="--accent:#2a9aa6" href="/marevento/" data-reveal>
-          <span class="style-tag"><i class="live-dot sm" aria-hidden="true"></i>Luxury seafood</span>
-          <h3>Marevento</h3>
-          <p>Full-screen pattern with animated waves, a tide board and horizontal scrolling dish rails. Fresh catch, beautifully shown.</p>
-          <span class="style-open">Open Marevento</span>
-        </a>
-        <a class="style-card" style="--accent:#a8894f" href="/artelier-27/" data-reveal>
-          <span class="style-tag"><i class="live-dot sm" aria-hidden="true"></i>Fine dining</span>
-          <h3>Artelier 27</h3>
-          <p>Gallery editorial pattern: numbered courses, a tasting-menu timeline and lots of elegant space. Menu as art.</p>
-          <span class="style-open">Open Artelier 27</span>
-        </a>
-        <a class="style-card" style="--accent:#6b7c4a" href="/noir-olive/" data-reveal>
-          <span class="style-tag"><i class="live-dot sm" aria-hidden="true"></i>Modern Mediterranean</span>
-          <h3>Noir &amp; Olive</h3>
-          <p>Modern app pattern: chef's-picks carousel, two-column dish grid and a bottom category bar guests tap like an app.</p>
-          <span class="style-open">Open Noir &amp; Olive</span>
-        </a>
+      <div class="styles-list">
+        <div class="sample style-sample" data-reveal>
+          <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=1600&q=85&auto=format&fit=crop" alt="Penne pasta in a rich Italian ragù sauce" loading="lazy" onerror="this.style.display='none'">
+          <div class="sample-body">
+            <span class="live"><span class="dot"></span> Premium Italian</span>
+            <h3>Casa Bellora</h3>
+            <p>Premium Italian restaurant menu in a classic printed-menu pattern: one elegant column, course chapters and dotted price leaders, like a fine Italian villa.</p>
+            <a class="btn btn-gold" href="/casa-bellora/">Open the Casa Bellora menu</a>
+          </div>
+        </div>
+        <div class="sample style-sample" data-reveal>
+          <img src="https://images.unsplash.com/photo-1612874742237-6526221588e3?w=1600&q=85&auto=format&fit=crop" alt="Roman carbonara pasta with guanciale" loading="lazy" onerror="this.style.display='none'">
+          <div class="sample-body">
+            <span class="live"><span class="dot"></span> Roman trattoria</span>
+            <h3>Osteria Romano</h3>
+            <p>Roman trattoria menu with chalkboard specials first, handwritten touches and a wall of paper-ticket dishes. Warm, rustic and full of character.</p>
+            <a class="btn btn-gold" href="/osteria-romano/">Open the Osteria Romano menu</a>
+          </div>
+        </div>
+        <div class="sample style-sample" data-reveal>
+          <img src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=1600&q=85&auto=format&fit=crop" alt="Fresh fish, lobster and shellfish on ice" loading="lazy" onerror="this.style.display='none'">
+          <div class="sample-body">
+            <span class="live"><span class="dot"></span> Luxury seafood</span>
+            <h3>Marevento</h3>
+            <p>Luxury seafood menu in a full-screen pattern with animated waves, a tide board and horizontal scrolling dish rails. Fresh catch, beautifully shown.</p>
+            <a class="btn btn-gold" href="/marevento/">Open the Marevento menu</a>
+          </div>
+        </div>
+        <div class="sample style-sample" data-reveal>
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=85&auto=format&fit=crop" alt="Elegant fine-dining table with plated dishes and wine glasses" loading="lazy" onerror="this.style.display='none'">
+          <div class="sample-body">
+            <span class="live"><span class="dot"></span> Fine dining</span>
+            <h3>Artelier 27</h3>
+            <p>Fine-dining menu in a gallery editorial pattern: numbered courses, a tasting-menu timeline and lots of elegant space. Menu as art.</p>
+            <a class="btn btn-gold" href="/artelier-27/">Open the Artelier 27 menu</a>
+          </div>
+        </div>
+        <div class="sample style-sample" data-reveal>
+          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1600&q=85&auto=format&fit=crop" alt="Mediterranean grilled skewers and vegetables with sauces" loading="lazy" onerror="this.style.display='none'">
+          <div class="sample-body">
+            <span class="live"><span class="dot"></span> Modern Mediterranean</span>
+            <h3>Noir &amp; Olive</h3>
+            <p>Modern Mediterranean menu in an app pattern: chef's-picks carousel, two-column dish grid and a bottom category bar guests tap like an app.</p>
+            <a class="btn btn-gold" href="/noir-olive/">Open the Noir & Olive menu</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
