@@ -191,11 +191,16 @@ var css=document.createElement('style');
 css.textContent=[
 "body>nav.mv-catnav{position:fixed;left:0;right:0;top:35px;z-index:9998;background:rgba(244,250,252,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #1d6f9e33;box-shadow:0 10px 28px rgba(0,0,0,.10);transform:translateY(calc(-100% - 14px));opacity:0;visibility:hidden;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .42s cubic-bezier(.22,1,.36,1),visibility 0s linear .55s}",
 "body>nav.mv-catnav.mv-show{transform:translateY(0);opacity:1;visibility:visible;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .42s cubic-bezier(.22,1,.36,1)}",
-"body>nav.mv-catnav{display:flex;align-items:center}",
+"body>nav.mv-catnav{display:flex;align-items:center;box-sizing:border-box}",
+/* When the language strip has shrunk away, the globe button occupies a
+   fixed 88px slot at the right (8px offset + 8px gap). Reserve the full
+   104px here too — after every theme rule — so the category scroll area
+   ends before the globe and pills never slide underneath it. */
+"body.mv-lang-mini>nav.mv-catnav.mv-catnav{padding-right:104px}",
 ".mv-catnav-modes{flex:0 0 auto;display:flex;gap:2px;margin-left:10px;padding:3px;border-radius:999px;background:#1d6f9e1a;border:1px solid #1d6f9e33}",
 ".mv-catnav-modes button{height:34px;padding:0 13px;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}",
 ".mv-catnav-modes button.mv-on{background:#1d6f9e;color:#fff;box-shadow:0 5px 14px #1d6f9e55}",
-".mv-catnav-scroll{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 94%,transparent)}",
+".mv-catnav-scroll{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 100%);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 100%)}",
 ".mv-modes{display:flex;gap:12px;width:min(760px,calc(100% - 32px));margin:20px auto;box-sizing:border-box}",
 ".mv-modes button{position:relative;overflow:hidden;flex:1 1 0;min-height:72px;border-radius:22px;cursor:pointer;font:800 19px system-ui,-apple-system,sans-serif;letter-spacing:.07em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1),border-color .45s ease;animation:mvModeIn .7s cubic-bezier(.22,1,.36,1) both}",
 ".mv-modes button:nth-child(2){animation-delay:.12s}",
@@ -225,19 +230,19 @@ css.textContent=[
 /* Da Pablo trattoria tablecloth, readability-first: gingham lives only on
    thin edges/frames, never behind text. Bar is clean white/cream blur,
    labels dark charcoal/red, active highlight solid deep red + gold ring. */
-"body>nav.mv-catnav.mv-gingham{background:rgba(255,252,246,.93);backdrop-filter:blur(14px) saturate(1.15);-webkit-backdrop-filter:blur(14px) saturate(1.15);border-bottom:1px solid rgba(179,13,29,.16);box-shadow:0 10px 28px rgba(120,20,20,.12);padding:6px 0}",
-"body>nav.mv-catnav.mv-gingham::before,body>nav.mv-catnav.mv-gingham::after{content:'';position:absolute;left:0;right:0;height:6px;pointer-events:none;background-color:#fff;background-image:linear-gradient(90deg,rgba(217,35,46,.62) 50%,transparent 50%),linear-gradient(rgba(217,35,46,.62) 50%,transparent 50%);background-size:12px 12px}",
+"body>nav.mv-catnav.mv-gingham{background:rgba(255,252,246,.93);backdrop-filter:blur(14px) saturate(1.15);-webkit-backdrop-filter:blur(14px) saturate(1.15);border-bottom:1px solid rgba(179,13,29,.16);box-shadow:0 10px 28px rgba(120,20,20,.12);padding:3px 0}",
+"body>nav.mv-catnav.mv-gingham::before,body>nav.mv-catnav.mv-gingham::after{content:'';position:absolute;left:0;right:0;height:3px;pointer-events:none;background-color:#fff;background-image:linear-gradient(90deg,rgba(217,35,46,.45) 50%,transparent 50%),linear-gradient(rgba(217,35,46,.45) 50%,transparent 50%);background-size:8px 8px}",
 "body>nav.mv-catnav.mv-gingham::before{top:0}",
 "body>nav.mv-catnav.mv-gingham::after{bottom:0}",
 ".mv-gingham .mv-catnav button{color:#3d2422;font-weight:700}",
 "@media(hover:hover){.mv-gingham .mv-catnav button:not(.mv-on):hover{color:#b30d1d}}",
 ".mv-gingham .mv-catnav-modes{background:rgba(255,255,255,.88);border:1px solid rgba(179,13,29,.28);box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(120,20,20,.08)}",
 ".mv-gingham .mv-catnav-modes button{color:#7a1218}",
-".mv-gingham .mv-catnav-pill,.mv-gingham .mv-catnav-modes button.mv-on{background-color:#b30d1d;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.92) 0 6px,rgba(255,255,255,0) 6px 12px);background-size:12px 4px;background-position:bottom;background-repeat:repeat-x;box-shadow:0 6px 18px rgba(179,13,29,.42),0 0 0 2px #E3C078}",
+".mv-gingham .mv-catnav-pill,.mv-gingham .mv-catnav-modes button.mv-on{background-color:#b30d1d;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.85) 0 4px,rgba(255,255,255,0) 4px 8px);background-size:8px 2px;background-position:bottom;background-repeat:repeat-x;box-shadow:0 6px 18px rgba(179,13,29,.42),0 0 0 2px #E3C078}",
 ".mv-gingham .mv-catnav button.mv-on,.mv-gingham .mv-catnav-modes button.mv-on{color:#fff;font-weight:800;text-shadow:none}",
-".mv-modes.mv-gingham{padding:14px;border-radius:28px;border:7px solid transparent;background-color:#fffdf8;background-image:linear-gradient(#fffdf8,#fffdf8),linear-gradient(90deg,rgba(217,35,46,.58) 50%,transparent 50%),linear-gradient(rgba(217,35,46,.58) 50%,transparent 50%);background-origin:padding-box,border-box,border-box;background-clip:padding-box,border-box,border-box;background-size:auto,18px 18px,18px 18px;box-shadow:0 14px 34px rgba(179,13,29,.15)}",
+".mv-modes.mv-gingham{padding:12px;border-radius:28px;border:4px solid transparent;background-color:#fffdf8;background-image:linear-gradient(#fffdf8,#fffdf8),linear-gradient(90deg,rgba(217,35,46,.45) 50%,transparent 50%),linear-gradient(rgba(217,35,46,.45) 50%,transparent 50%);background-origin:padding-box,border-box,border-box;background-clip:padding-box,border-box,border-box;background-size:auto,12px 12px,12px 12px;box-shadow:0 14px 34px rgba(179,13,29,.15)}",
 ".mv-modes.mv-gingham .mv-mode-food{background:#fff;color:#b30d1d;border:2px solid #d9232e;box-shadow:0 10px 26px rgba(120,20,20,.10)}",
-".mv-modes.mv-gingham .mv-mode-bar{background-color:#b30d1d;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.92) 0 7px,rgba(255,255,255,0) 7px 14px);background-size:14px 5px;background-position:bottom;background-repeat:repeat-x;color:#fff;border:2px solid #8f0a17;text-shadow:none}",
+".mv-modes.mv-gingham .mv-mode-bar{background-color:#b30d1d;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.85) 0 5px,rgba(255,255,255,0) 5px 10px);background-size:10px 3px;background-position:bottom;background-repeat:repeat-x;color:#fff;border:2px solid #8f0a17;text-shadow:none}",
 ".mv-modes.mv-gingham button.mv-on{box-shadow:0 0 0 3px #E3C078,0 16px 34px rgba(179,13,29,.34)}",
 "nav.cats .cat img{width:72px;height:72px;border-width:2px;margin-bottom:6px}",
 "nav.cats .cat span[style]{width:72px!important;height:72px!important;border-width:2px!important;font-size:26px!important;margin-bottom:6px!important}",
@@ -322,7 +327,17 @@ function place(){
 }
 function centre(i,smooth){
   var b=btns[i];if(!b)return;
-  var left=b.offsetLeft-(scroller.clientWidth-b.offsetWidth)/2;
+  /* Centre within the VISIBLE scroll area only: the nav reserves a 104px
+     slot for the globe button, and this overlap check is a second guard
+     so the active pill can never centre underneath the globe. */
+  var vis=scroller.clientWidth;
+  var g=document.querySelector('.mv-globe');
+  if(g&&document.body.classList.contains('mv-lang-mini')){
+    var sr=scroller.getBoundingClientRect(),gr=g.getBoundingClientRect();
+    var overlap=Math.max(0,sr.right-gr.left+8);
+    vis=Math.max(120,vis-overlap);
+  }
+  var left=b.offsetLeft-(vis-b.offsetWidth)/2;
   try{scroller.scrollTo({left:Math.max(0,left),behavior:(smooth&&!reduced)?'smooth':'auto'})}
   catch(e){scroller.scrollLeft=Math.max(0,left)}
 }
@@ -411,7 +426,12 @@ function onScroll(){
 });
 window.addEventListener('scroll',onScroll,{passive:true});
 /* Language strip shrank away / reopened: category bar takes its place. */
-window.addEventListener('mv-lang-mini',function(){place();if(shown&&active>=0)centre(active,false)});
+window.addEventListener('mv-lang-mini',function(){
+  place();if(shown&&active>=0)centre(active,false);
+  /* Again once the strip-shrink transition has settled, so the pill ends
+     centred in the final visible area (globe slot already reserved). */
+  setTimeout(function(){place();if(shown&&active>=0)centre(active,true)},540);
+});
 window.addEventListener('resize',function(){place();onScroll()});
 window.addEventListener('orientationchange',function(){setTimeout(function(){place();spy()},250)});
 /* Label widths change when the language changes: keep the pill glued. */
@@ -438,9 +458,12 @@ var css=document.createElement('style');
 css.textContent=[
 ".mv-langwrap{position:sticky;top:0;z-index:9999;height:35px;overflow:hidden;transition:height .5s cubic-bezier(.22,1,.36,1),opacity .4s ease;animation:mvLangIn .75s cubic-bezier(.22,1,.36,1) both}",
 ".mv-langwrap.mv-mini{height:0;opacity:0;pointer-events:none}",
-".mv-globe{position:fixed;top:7px;right:10px;z-index:10000;display:flex;align-items:center;gap:4px;border:1px solid rgba(0,0,0,.13);background:rgba(255,252,246,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#333;border-radius:999px;padding:5px 10px;font:700 12px system-ui,-apple-system,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15);opacity:0;transform:translateY(-8px) scale(.92);pointer-events:none;transition:opacity .42s cubic-bezier(.22,1,.36,1),transform .42s cubic-bezier(.22,1,.36,1)}",
+".mv-globe{position:fixed;top:7px;right:8px;z-index:10000;box-sizing:border-box;width:88px;height:30px;display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid rgba(0,0,0,.13);background:rgba(255,252,246,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#333;border-radius:999px;padding:5px 6px;font:700 12px system-ui,-apple-system,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15);opacity:0;transform:translateY(-8px) scale(.92);pointer-events:none;transition:opacity .42s cubic-bezier(.22,1,.36,1),transform .42s cubic-bezier(.22,1,.36,1)}",
 "body.mv-lang-mini .mv-globe{opacity:1;transform:none;pointer-events:auto}",
-"body.mv-lang-mini nav.mv-catnav{padding-right:68px}",
+/* Globe sits in its own fixed slot (88px button + 8px right offset +
+   8px breathing gap): the category bar reserves the full 104px, so its
+   scroll area ends before the globe and can never slide underneath it. */
+"body.mv-lang-mini>nav.mv-catnav.mv-catnav{box-sizing:border-box;padding-right:104px}",
 ".mv-lang{display:flex;gap:5px;overflow-x:auto;padding:4px 8px;background:rgba(255,252,246,.93);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,0,0,.07);scrollbar-width:none;scroll-behavior:auto;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 93%,transparent)}",
 ".mv-langwrap.mv-fits .mv-lang{-webkit-mask-image:none;mask-image:none;justify-content:center}",
 ".mv-langwrap.mv-fits .mv-clone{display:none}",
