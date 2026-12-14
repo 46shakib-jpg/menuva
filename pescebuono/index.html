@@ -11,12 +11,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Caveat:wght@600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#eaf4f5; --card:#fff; --ink:#0d3557; --muted:#4c6d7e; --line:#c9e0e4;
-  --blue:#14508c; --blue-deep:#0d3557; --teal:#4e9aa8; --aqua:#a8d3d8; --aqua-soft:#dff0f2;
+  --bg:#eaf4f5; --card:#fff; --ink:#3d6f9e; --muted:#4c6d7e; --line:#c9e0e4;
+  --blue:#4a86bd; --blue-deep:#3d6f9e; --teal:#4e9aa8; --aqua:#a8d3d8; --aqua-soft:#dff0f2;
   --shadow:0 8px 24px rgba(13,53,87,.10);
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#07263f;--card:#0d3557;--ink:#eef6f8;--muted:#a9c6d2;--line:#1d4d73;--blue:#7db8e8;--blue-deep:#eef6f8;--teal:#7fc3cd;--aqua:#2a6b7d;--aqua-soft:#123f5c;--shadow:0 8px 24px rgba(0,0,0,.35)}
+  :root{--bg:#335f88;--card:#3d6f9e;--ink:#eef6f8;--muted:#a9c6d2;--line:#4a7ca8;--blue:#7db8e8;--blue-deep:#eef6f8;--teal:#7fc3cd;--aqua:#2a6b7d;--aqua-soft:#123f5c;--shadow:0 8px 24px rgba(0,0,0,.35)}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -29,7 +29,7 @@ button{min-height:40px;cursor:pointer}
 .sign{text-align:center;padding:34px 20px 26px;background:
   repeating-linear-gradient(90deg,transparent 0 46px,rgba(78,154,168,.10) 46px 47px),
   linear-gradient(180deg,#f4fafa,#e3f0f2)}
-@media (prefers-color-scheme:dark){.sign{background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(127,195,205,.08) 46px 47px),linear-gradient(180deg,#0a2f4d,#07263f)}}
+@media (prefers-color-scheme:dark){.sign{background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(127,195,205,.08) 46px 47px),linear-gradient(180deg,#0a2f4d,#335f88)}}
 .sign .fish{width:104px;height:auto;color:var(--blue);display:block;margin:0 auto 8px}
 .sign h1{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(30px,8.5vw,68px);letter-spacing:.04em;white-space:nowrap;margin:0;line-height:1.05;color:var(--blue)}
 .sign .sub{margin:6px 0 0;font-family:Archivo,sans-serif;font-weight:700;letter-spacing:.34em;text-transform:uppercase;font-size:clamp(10px,2.6vw,15px);color:var(--teal)}
@@ -41,7 +41,7 @@ button{min-height:40px;cursor:pointer}
 .hero{position:relative;overflow:hidden}
 .hero img{width:100%;height:min(52vh,440px);object-fit:cover;display:block}
 .hero .badge{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;white-space:nowrap;background:var(--blue);color:#fff;border-radius:999px;padding:8px 18px;font-family:Archivo,sans-serif;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;box-shadow:var(--shadow)}
-@media (prefers-color-scheme:dark){.hero .badge{background:#14508c}}
+@media (prefers-color-scheme:dark){.hero .badge{background:#4a86bd}}
 
 /* Sticky tools */
 .tools{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -52,7 +52,7 @@ button{min-height:40px;cursor:pointer}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;font-size:14px;font-weight:600}
 .chip.active{background:var(--blue);color:#fff;border-color:var(--blue)}
-@media (prefers-color-scheme:dark){.chip.active{background:#14508c;border-color:#14508c}}
+@media (prefers-color-scheme:dark){.chip.active{background:#4a86bd;border-color:#4a86bd}}
 
 /* Sections */
 section.cat{padding:34px 0 6px;scroll-margin-top:150px}
@@ -81,7 +81,7 @@ section.cat{padding:34px 0 6px;scroll-margin-top:150px}
 .item.featured .gallery figure:nth-child(3) img{height:270px;object-position:center 42%}
 .item.featured .item-body{padding:20px 22px 22px;align-items:center;text-align:center}
 .item.featured .tag{align-self:center;background:var(--blue);color:#fff}
-@media (prefers-color-scheme:dark){.item.featured .tag{background:#14508c}}
+@media (prefers-color-scheme:dark){.item.featured .tag{background:#4a86bd}}
 .item.featured .item-top{flex-direction:column;align-items:center;gap:4px}
 .item.featured h3{font-size:clamp(24px,5vw,32px);letter-spacing:.02em}
 .item.featured .price{font-size:21px}
