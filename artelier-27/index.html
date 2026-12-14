@@ -1,62 +1,164 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Artelier 27 — Menu</title><meta name="description" content="Artelier 27 online menu by Menuva">
-<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}img{object-fit:cover}
-.live{display:inline-flex;gap:8px;align-items:center;font:600 13px system-ui}
+<title>Artelier 27 — Menu</title><meta name="description" content="Artelier 27 — Fine Dining · Gallery of Flavours. View the menu, chef's picks, set menus and opening hours.">
+<style>:root{--bg:#fdfbf5;--card:#ffffff;--ink:#2e2a22;--muted:#7a6f57;--accent:#a8894a;--accent2:#d9c99a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink)}
+img{object-fit:cover}.live{display:inline-flex;gap:8px;align-items:center;font:600 13px system-ui}
 .dot{width:9px;height:9px;border-radius:50%;background:#2e9e5b;animation:pulse 1.6s infinite;flex:none}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #2e9e5b55}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-footer{text-align:center;padding:36px 16px;font:14px system-ui}
-.demo{display:inline-block;margin-top:8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes shimmer{from{background-position:0% 50%}to{background-position:200% 50%}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.marquee{overflow:hidden;white-space:nowrap;padding:13px 0;border-top:1px solid #00000014;border-bottom:1px solid #00000014}
+.marquee div{display:inline-block;animation:marquee 30s linear infinite;font:700 13px system-ui;letter-spacing:3px;text-transform:uppercase}
+.marquee span{margin:0 26px}
+.wrap{max-width:920px;margin:auto;padding:18px}
+.story{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding:44px 0 10px}
+.story img{width:100%;height:340px;border-radius:22px;box-shadow:0 22px 48px #0002;transition:transform .6s}
+.story img:hover{transform:scale(1.02) rotate(-.5deg)}
+.kicker{letter-spacing:5px;text-transform:uppercase;font:700 11px system-ui;color:var(--accent)}
+.story h2,.secTitle{font-family:Georgia,serif;font-weight:500;font-size:34px;margin:10px 0;line-height:1.15}
+.story p{color:var(--muted);line-height:1.75;font:16px/1.75 system-ui}
+.stats{display:flex;gap:12px;margin-top:20px}
+.stats div{flex:1;background:var(--card);border:1px solid #00000010;border-radius:16px;padding:14px;text-align:center}
+.stats b{display:block;font-family:Georgia,serif;font-size:24px;color:var(--accent)}
+.stats span{font:700 10px system-ui;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 6px}
+.pick{background:var(--card);border:1px solid #00000010;border-radius:20px;overflow:hidden;box-shadow:0 12px 30px #0001;transition:transform .35s,box-shadow .35s}
+.pick:hover{transform:translateY(-6px);box-shadow:0 22px 44px #0002}
+.pick img{width:100%;height:150px;transition:transform .6s}.pick:hover img{transform:scale(1.07)}
+.pick div{padding:15px}.pick b{font-family:Georgia,serif;font-size:18px}
+.pick p{color:var(--muted);font:13.5px/1.55 system-ui;margin:6px 0}
+.pick .pp{color:var(--accent);font-weight:800;font-family:Georgia,serif;font-size:18px}
+.special{margin:34px 0;border-radius:24px;padding:26px;background:linear-gradient(120deg,var(--card),#ffffff);border:1px solid #00000012;position:relative;overflow:hidden}
+.special h3{font-family:Georgia,serif;font-weight:500;font-size:27px;margin:6px 0}
+.special .sub{color:var(--muted);font:15px system-ui}
+.specRow{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px dotted #0002}
+.specRow b{font-family:Georgia,serif;font-size:17px}.specRow p{margin:3px 0;color:var(--muted);font:13.5px system-ui}
+.specRow span{color:var(--accent);font-weight:800;font-family:Georgia,serif}
+.setmenu{margin:26px 0;border-radius:24px;padding:28px;color:#fff;background:linear-gradient(120deg,var(--accent),var(--accent2),var(--accent));background-size:200% 200%;animation:shimmer 9s ease infinite alternate;text-align:center}
+.setmenu h3{font-family:Georgia,serif;font-weight:500;font-size:30px;margin:4px 0}
+.setmenu .big{font-family:Georgia,serif;font-size:44px}
+.setmenu p{opacity:.92;line-height:1.65;max-width:620px;margin:8px auto;font:15px/1.65 system-ui}
+.pairing{margin:22px 0;padding:18px 22px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 16px 16px 0;color:var(--muted);font:15px/1.65 system-ui}
+.tools{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:14px 0 4px}
+input{width:100%;padding:15px 18px;border-radius:999px;border:1px solid #0002;font-size:16px;background:#fff}
+#cats,#filters{display:flex;gap:8px;overflow-x:auto;padding:12px 2px;scrollbar-width:none}
+#cats button,#filters button{white-space:nowrap;cursor:pointer;transition:.25s;font-weight:700}
+#filters button{font-size:13px;padding:7px 13px;border-radius:999px;border:1px dashed var(--accent);background:transparent;color:var(--accent)}
+#filters button.on{background:var(--accent);color:#fff;border-style:solid}
+.badge{display:inline-block;font:800 10.5px system-ui;letter-spacing:1px;text-transform:uppercase;background:var(--accent);color:#fff;border-radius:999px;padding:3px 9px;margin:0 4px 5px 0;vertical-align:2px}
+.badge.soft{background:#0000000d;color:var(--muted)}
+.meta{font:11.5px system-ui;color:var(--muted);margin-top:5px;letter-spacing:.4px}
+.pair{font:italic 13px Georgia,serif;color:var(--accent);margin-top:4px}
+.legend{margin:30px 0;padding:20px 22px;background:var(--card);border:1px solid #00000010;border-radius:18px;color:var(--muted);font:13.5px/1.8 system-ui}
+.legend b{color:var(--ink)}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.info div{background:var(--card);border:1px solid #00000010;border-radius:18px;padding:20px;text-align:center}
+.info .ic{font-size:26px}.info b{display:block;font-family:Georgia,serif;font-size:17px;margin:8px 0 4px}
+.info p{color:var(--muted);font:13.5px/1.6 system-ui;margin:0}
+.reserve{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font:800 16px system-ui;padding:17px;border-radius:999px;margin:8px 0 20px;transition:.3s}
+.reserve:hover{transform:translateY(-2px);box-shadow:0 16px 34px #0003}
+footer{text-align:center;padding:38px 16px 46px;font:14px system-ui;color:var(--muted)}
+.dish{animation:fadeUp .55s ease both;transition:transform .3s,box-shadow .3s}
+.dish:hover{transform:translateY(-3px)}
+.dish img{transition:transform .5s}.dish:hover img{transform:scale(1.06)}
+@media(max-width:720px){.story{grid-template-columns:1fr}.picks{grid-template-columns:1fr}.info{grid-template-columns:1fr}.story img{height:240px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
-body{background:#fdfbf5;color:#2e2a22;font-family:system-ui}
-header{max-width:900px;margin:auto;padding:54px 24px 10px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px}
-.kicker{letter-spacing:6px;text-transform:uppercase;font-size:11px;color:#9a8a5f}
-h1{font-family:Georgia,serif;font-weight:400;font-size:64px;margin:10px 0 6px;line-height:.95}
-h1 em{color:#a8894a}
-.live{color:#6d6350}.no{font-family:Georgia,serif;font-size:90px;color:#efe6cf;line-height:.8}
-.hero{max-width:900px;margin:26px auto;padding:0 24px;display:grid;grid-template-columns:2fr 1fr;gap:14px}
-.hero img{width:100%;height:280px}
-.hero .side{background:#f6efdd;padding:22px;display:flex;flex-direction:column;justify-content:center}
-.hero .side b{font-family:Georgia,serif;font-size:24px;font-weight:500}
-.hero .side p{color:#7a6f57;line-height:1.6}
-.timeline{max-width:900px;margin:8px auto;padding:10px 24px}
-.timeline h3{letter-spacing:5px;text-transform:uppercase;font-size:12px;color:#9a8a5f}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:16px;position:relative}
+body{font-family:system-ui}header{max-width:940px;margin:auto;padding:58px 24px 10px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:70px;margin:10px 0 6px;line-height:.95}h1 em{color:#a8894a}
+.live{color:#6d6350}.no{font-family:Georgia,serif;font-size:100px;color:#efe6cf;line-height:.8}
+.heroWrap{max-width:940px;margin:28px auto;padding:0 24px;display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.hero{width:100%;height:330px}
+.heroSide{background:#f6efdd;padding:24px;display:flex;flex-direction:column;justify-content:center}
+.heroSide b{font-family:Georgia,serif;font-size:25px;font-weight:500}.heroSide p{color:#7a6f57;line-height:1.65}
+.timeline{max-width:940px;margin:10px auto;padding:12px 24px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);margin-top:18px;position:relative}
 .steps:before{content:'';position:absolute;left:0;right:0;top:9px;height:1px;background:#d9c99a}
-.step{text-align:center;position:relative;padding-top:26px;font-size:13px;color:#6d6350}
-.step:before{content:'';position:absolute;top:4px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:#fdfbf5;border:2px solid #a8894a}
-.step b{display:block;font-family:Georgia,serif;font-size:17px;color:#2e2a22}
-.wrap{max-width:900px;margin:auto;padding:14px 24px}
-input{width:100%;padding:14px 2px;border:0;border-bottom:1px solid #d9c99a;background:transparent;font-size:17px;font-family:Georgia,serif}
-#cats{display:flex;gap:26px;overflow-x:auto;padding:20px 2px}
-#cats button{background:none;border:0;font:600 13px system-ui;letter-spacing:3px;text-transform:uppercase;color:#9a8a5f;white-space:nowrap;cursor:pointer;padding:4px 0}
+.step{text-align:center;position:relative;padding-top:28px;font-size:13px;color:#6d6350}
+.step:before{content:'';position:absolute;top:4px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:#fdfbf5;border:2px solid #a8894a;animation:pulse 2.4s infinite}
+.step b{display:block;font-family:Georgia,serif;font-size:18px;color:#2e2a22}
+#cats button{background:none;border:0;font:600 13px system-ui;letter-spacing:3px;text-transform:uppercase;color:#9a8a5f;padding:5px 0}
 #cats button.on{color:#2e2a22;border-bottom:2px solid #a8894a}
-h2{font-family:Georgia,serif;font-weight:400;font-size:15px;letter-spacing:6px;text-transform:uppercase;color:#a8894a;margin:40px 0 6px}
-.dish{display:grid;grid-template-columns:64px 84px 1fr auto;gap:18px;align-items:center;padding:20px 0;border-top:1px solid #eee3cb;animation:fadeUp .6s ease both}
-.dish:nth-child(even){margin-left:44px}
-.num{font-family:Georgia,serif;font-size:34px;color:#e0d0a4}
-.dish img{width:84px;height:84px;flex:none}
-.dish b{font-family:Georgia,serif;font-size:21px;font-weight:500}.desc{color:#7a6f57;font-size:14px;line-height:1.55;margin-top:4px;max-width:460px}
-.price{font-family:Georgia,serif;font-size:20px}
-.demo{border:1px solid #d9c99a;color:#9a8a5f}footer{color:#9a8a5f;letter-spacing:2px;text-transform:uppercase;font-size:12px}
-@media(max-width:640px){h1{font-size:46px}.no{display:none}.hero{grid-template-columns:1fr}.dish{grid-template-columns:44px 70px 1fr auto;gap:12px}.dish:nth-child(even){margin-left:0}.num{font-size:24px}.dish img{width:70px;height:70px}}
+.sec{counter-reset:dish}
+.sec h2{font-family:Georgia,serif;font-weight:400;font-size:15px;letter-spacing:6px;text-transform:uppercase;color:#a8894a;margin:44px 0 6px}
+.dish{display:grid;grid-template-columns:64px 88px 1fr auto;gap:18px;align-items:center;padding:21px 0;border-top:1px solid #eee3cb;counter-increment:dish}
+.dish:nth-child(even){margin-left:46px}
+.dish:before{content:counter(dish,decimal-leading-zero);font-family:Georgia,serif;font-size:34px;color:#e0d0a4}
+.dish img{width:88px;height:88px}
+.dish b{font-family:Georgia,serif;font-size:22px;font-weight:500}.desc{color:var(--muted);font-size:14px;line-height:1.55;margin-top:4px;max-width:480px}
+.price{font-family:Georgia,serif;font-size:21px}
+.marquee{color:#a8894a}
+@media(max-width:700px){h1{font-size:48px}.no{display:none}.heroWrap{grid-template-columns:1fr}.dish{grid-template-columns:42px 72px 1fr auto;gap:12px}.dish:nth-child(even){margin-left:0}.dish:before{font-size:23px}.dish img{width:72px;height:72px}}
 </style></head><body><header><div><div class="kicker">Fine Dining · Gallery of Flavours</div><h1>Artelier <em>27</em></h1>
-<span class="live"><span class="dot"></span>&nbsp; Menu live · Seating from 18:30</span></div><div class="no">27</div></header>
-<div class="hero"><img src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=1000&q=80&auto=format&fit=crop">
-<div class="side"><b>An exhibition you can taste.</b><p>Five courses, composed like artworks. Seasonal, precise, quiet luxury.</p><p><b>€95</b> per guest · pairing €65</p></div></div>
-<div class="timeline"><h3>The tasting — course by course</h3><div class="steps">
+<span class="live"><span class="dot"></span>&nbsp; Menu live · Seatings 18:30 &amp; 20:45</span></div><div class="no">27</div></header>
+<div class="heroWrap"><img class="hero" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=85&auto=format&fit=crop" alt="">
+<div class="heroSide"><b>An exhibition you can taste.</b><p>Five courses, composed like artworks. Seasonal, precise, quiet luxury.</p><p><b>€95</b> per guest · pairing €65</p></div></div>
+<div class="timeline"><div class="kicker">The tasting — course by course</div><div class="steps">
 <div class="step"><b>I</b>Garden</div><div class="step"><b>II</b>Sea</div><div class="step"><b>III</b>Fire</div><div class="step"><b>IV</b>Cellar</div><div class="step"><b>V</b>Sweet</div></div></div>
-<div class="wrap"><input id="q" placeholder="Search the collection…" oninput="render()"><div id="cats"></div><div id="menu"></div></div>
-<footer>Menu by Menuva<br><span class="demo">Demo menu by Menuva</span></footer>
-<script>const dishHTML=(d,c,n)=>`<div class="dish"><div class="num">${String(n).padStart(2,'0')}</div><img src="${d[3]}" onerror="this.style.display='none'"><div><b>${d[0]}</b><div class="desc">${d[1]}</div></div><div class="price">€${d[2].toFixed(0)}</div></div>`;
-const DATA={"Beginnings": [["Garden Consomm\u00e9", "Clear tomato essence, basil pearls, garden herbs", 18, "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&q=80&auto=format&fit=crop"], ["Foie Gras Terrine", "Brioche, fig compote, aged balsamic", 26, "https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=400&q=80&auto=format&fit=crop"], ["Hand-Dived Scallop", "Brown butter, sea asparagus, oscietra caviar", 28, "https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=400&q=80&auto=format&fit=crop"]], "Mains": [["Duck \u00e0 l'Orange Reimagined", "Dry-aged duck, orange glaze, endive, jus", 44, "https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=400&q=80&auto=format&fit=crop"], ["Wagyu Striploin", "Charred leek, bone-marrow crumb, bordelaise", 68, "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=400&q=80&auto=format&fit=crop"], ["Turbot Champagne", "Champagne beurre blanc, sea herbs, trout roe", 52, "https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=400&q=80&auto=format&fit=crop"]], "Tasting": [["Chef's Tasting \u2014 5 Courses", "Seasonal journey by our chef, per guest", 95, "https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=400&q=80&auto=format&fit=crop"], ["Vegetal Tasting \u2014 5 Courses", "Garden-led tasting menu, per guest", 80, "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&q=80&auto=format&fit=crop"]], "Desserts": [["Valrhona Chocolate Sphere", "Salted caramel heart, gold leaf", 18, "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&q=80&auto=format&fit=crop"], ["Souffl\u00e9 Grand Marnier", "Orange souffl\u00e9, vanilla anglaise", 17, "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&q=80&auto=format&fit=crop"]], "Cellar": [["Sommelier Pairing", "Five pours matched to your tasting", 65, "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=400&q=80&auto=format&fit=crop"], ["Vintage Champagne", "Grower champagne, brioche and citrus \u2014 glass", 22, "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=400&q=80&auto=format&fit=crop"]]};let cat='All';const cats=['All',...Object.keys(DATA)];
+<div class="marquee"><div><span>✦ Five-Course Tasting</span><span>✦ Chef's Counter — Six Seats</span><span>✦ Seasonal Exhibition Menu</span><span>✦ Sommelier Pairing</span><span>✦ Vegetal Tasting</span><span>✦ Quiet Luxury</span><span>✦ Five-Course Tasting</span><span>✦ Chef's Counter — Six Seats</span><span>✦ Seasonal Exhibition Menu</span><span>✦ Sommelier Pairing</span><span>✦ Vegetal Tasting</span><span>✦ Quiet Luxury</span></div></div>
+<main class="wrap">
+<section class="story reveal"><div><div class="kicker">Our story</div><h2>An exhibition you can taste</h2><p>Artelier 27 treats dinner as a gallery visit: five courses, composed like artworks, served in a calm room of linen, oak and soft light. The menu changes with the seasons and the market — what you read tonight may be a different exhibition next month. Precision is our language; pleasure is the point.</p>
+<div class="stats"><div><b>5</b><span>Courses nightly</span></div><div><b>6</b><span>Counter seats</span></div><div><b>27</b><span>Seats total</span></div></div></div>
+<img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=800&q=85&auto=format&fit=crop" alt="" loading="lazy" onerror="this.style.display='none'"></section>
+<section class="reveal"><div class="kicker">Chef recommendations</div><h2 class="secTitle">Signature plates</h2>
+<div class="picks"><div class="pick reveal"><img src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=800&q=85&auto=format&fit=crop" alt="" loading="lazy" onerror="this.style.display='none'"><div><span class="badge">Chef's pick</span><br><b>Hand-Dived Scallop</b><p>Brown butter, sea asparagus, oscietra caviar</p><span class="pp">€28.00</span></div></div><div class="pick reveal"><img src="https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=800&q=85&auto=format&fit=crop" alt="" loading="lazy" onerror="this.style.display='none'"><div><span class="badge">Chef's pick</span><br><b>Turbot Champagne</b><p>Champagne beurre blanc, sea herbs, trout roe</p><span class="pp">€52.00</span></div></div><div class="pick reveal"><img src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=800&q=85&auto=format&fit=crop" alt="" loading="lazy" onerror="this.style.display='none'"><div><span class="badge">Chef's pick</span><br><b>Duck à l'Orange Reimagined</b><p>Dry-aged duck, orange glaze, endive, duck jus</p><span class="pp">€44.00</span></div></div></div></section>
+<section class="special reveal"><div class="kicker">Seasonal specials</div><h3>The tasting — course by course</h3>
+<p class="sub">Garden · Sea · Fire · Cellar · Sweet</p><div class="specRow"><div><b>Chef's Tasting</b><p>Five courses, per guest</p></div><span>€95</span></div><div class="specRow"><div><b>Vegetal Tasting</b><p>Garden-led, five courses</p></div><span>€80</span></div><div class="specRow"><div><b>Sommelier Pairing</b><p>Five pours, matched pour by pour</p></div><span>€65</span></div></section>
+<section class="setmenu reveal"><div class="kicker" style="color:#fff">Set menu</div><h3>Exhibition Menu</h3>
+<div class="big">€95</div><p>The full tasting experience, per guest</p><p>Snacks from the studio · Five courses · Petit fours & coffee. Pairing €65, prestige pairing €110. Whole table participates.</p></section>
+<div class="pairing reveal">🍷 Sommelier's note — pairings are poured blind at the counter: grower champagne, aged riesling, old-vine grenache. Tell us your comfort zone and we will compose around it.</div>
+<div class="tools"><input id="q" placeholder="Search dishes, wines, ingredients…" oninput="render()">
+<div id="cats"></div><div id="filters"></div></div>
+<div id="menu"></div>
+<div class="legend reveal"><b>Allergens &amp; dietary notes</b><br>
+G gluten · D dairy · E egg · N nuts · S shellfish · F fish. <b>V</b> vegetarian, <b>GF</b> gluten-free option available, 🌶 gentle heat.
+Please tell us about allergies before ordering — many dishes can be adapted, and our kitchen handles nuts, shellfish and gluten.
+Prices include VAT. A discretionary 10% service charge is shared with the whole team.</div>
+<section class="info reveal">
+<div><div class="ic">🕐</div><b>Opening hours</b><p>Tue–Sat · Seatings 18:30 & 20:45</p></div>
+<div><div class="ic">📍</div><b>Find us</b><p>27 Gallery Street, Valletta</p></div>
+<div><div class="ic">✉️</div><b>Reservations</b><p>+356 2122 2700<br>studio@artelier27.com</p></div>
+</section>
+<a class="reserve" href="mailto:studio@artelier27.com?subject=Reservation%20at%20Artelier%2027">Reserve a table</a>
+</main>
+<footer>Menu by Menuva</footer>
+<script>
+const DATA={"Beginnings": [["Garden Consomm\u00e9", "Clear tomato essence, basil pearls, garden herbs", 18, "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=85&auto=format&fit=crop", "V,GF", "", ""], ["Foie Gras Terrine", "Brioche, fig compote, aged balsamic", 26, "https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=800&q=85&auto=format&fit=crop", "", "G,D", ""], ["Hand-Dived Scallop", "Brown butter, sea asparagus, oscietra caviar", 28, "https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=800&q=85&auto=format&fit=crop", "\u2605", "S,D", ""], ["Beetroot Rose", "Whipped goat cheese, honey, rye crisp, dill oil", 19, "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=85&auto=format&fit=crop", "V", "D,G", ""]], "From the Sea": [["Turbot Champagne", "Champagne beurre blanc, sea herbs, trout roe", 52, "https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=800&q=85&auto=format&fit=crop", "\u2605", "F,D", ""], ["Langoustine & Bisque", "Poached langoustine, bisque velout\u00e9, tarragon", 46, "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=800&q=85&auto=format&fit=crop", "", "S,D", ""], ["Oyster & Green Apple", "Gillardeau oyster, apple granita, cucumber", 24, "https://images.unsplash.com/photo-1606850780554-b55ea4dd0b70?w=800&q=85&auto=format&fit=crop", "GF", "S", ""]], "From the Fire": [["Duck \u00e0 l'Orange Reimagined", "Dry-aged duck, orange glaze, endive, duck jus", 44, "https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=800&q=85&auto=format&fit=crop", "Signature", "", ""], ["Wagyu Striploin", "Charred leek, bone-marrow crumb, bordelaise", 68, "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=800&q=85&auto=format&fit=crop", "\u2605", "D", ""], ["Lamb & Aubergine", "Herb-crusted lamb, smoked aubergine, jus", 48, "https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=85&auto=format&fit=crop", "", "N", ""], ["Celeriac Wellington", "Wild mushroom duxelles, truffle jus \u2014 vegetal centrepiece", 36, "https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=800&q=85&auto=format&fit=crop", "V", "G", ""]], "Tasting": [["Chef's Tasting \u2014 5 Courses", "Seasonal journey by our chef, per guest", 95, "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=800&q=85&auto=format&fit=crop", "\u2605", "", ""], ["Vegetal Tasting \u2014 5 Courses", "Garden-led tasting menu, per guest", 80, "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=85&auto=format&fit=crop", "V", "", ""], ["Counter Experience \u2014 7 Courses", "At the chef's counter, six seats only", 130, "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=800&q=85&auto=format&fit=crop", "", "", ""]], "Desserts": [["Valrhona Chocolate Sphere", "Salted caramel heart, gold leaf, cocoa nib", 18, "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800&q=85&auto=format&fit=crop", "\u2605", "D,E", ""], ["Souffl\u00e9 Grand Marnier", "Orange souffl\u00e9, vanilla anglaise, poured tableside", 17, "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800&q=85&auto=format&fit=crop", "V", "D,E", ""], ["Pear & Almond", "Poached pear, almond cream, pear sorbet", 15, "https://images.unsplash.com/photo-1590502593747-42a996133562?w=800&q=85&auto=format&fit=crop", "V,GF", "D,N,E", ""]], "Cellar": [["Sommelier Pairing", "Five pours matched to your tasting", 65, "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=800&q=85&auto=format&fit=crop", "", "", ""], ["Prestige Pairing", "Rare bottles, poured blind", 110, "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=800&q=85&auto=format&fit=crop", "", "", ""], ["Vintage Champagne", "Grower champagne, brioche and citrus, glass", 22, "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=800&q=85&auto=format&fit=crop", "", "", ""], ["Zero-Proof Pairing", "Ferments, teas and verjus, five pours", 35, "https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=800&q=85&auto=format&fit=crop", "V", "", ""]]};let cat='All',filt='All';
+const cats=['All',...Object.keys(DATA)];
 document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c==='All'?'on':''}" onclick="setCat('${c}',this)">${c}</button>`).join('');
+const FILTERS=['All',"Chef's picks",'Vegetarian','Gluten-free','Spicy'];
+document.getElementById('filters').innerHTML=FILTERS.map(f=>`<button class="${f==='All'?'on':''}" onclick="setF('${f}',this)">${f}</button>`).join('');
 function setCat(c,b){cat=c;document.querySelectorAll('#cats button').forEach(x=>x.classList.toggle('on',x===b));render()}
-let num=0;
-function render(){const q=document.getElementById('q').value.toLowerCase();let h='';num=0;
+function setF(f,b){filt=f;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));render()}
+function matchF(d){const t=d[4];if(filt==='All')return true;
+ if(filt==="Chef's picks")return t.includes('★')||t.includes('Signature');
+ if(filt==='Vegetarian')return /(^|,)V(,|$)/.test(t);
+ if(filt==='Gluten-free')return t.includes('GF');
+ if(filt==='Spicy')return t.includes('🌶');return true}
+function badges(t){return t.split(',').filter(Boolean).map(x=>{
+ const label=x==='V'?'Vegetarian':x==='GF'?'Gluten-free option':x;
+ const soft=(x==='V'||x==='GF')?' soft':'';
+ return `<span class="badge${soft}">${label}</span>`}).join('')}
+function render(){const q=document.getElementById('q').value.toLowerCase();let h='';
 for(const[c,items]of Object.entries(DATA)){if(cat!=='All'&&cat!==c)continue;
-const list=items.filter(d=>(d[0]+' '+d[1]+' '+c).toLowerCase().includes(q));if(!list.length)continue;
-h+=`<section class="sec"><h2>${c}</h2>`+list.map(d=>{num++;return dishHTML(d,c,num)}).join('')+'</section>';}
-document.getElementById('menu').innerHTML=h||'<p class="none">No dishes found.</p>';}
+const list=items.filter(d=>(d[0]+' '+d[1]+' '+c).toLowerCase().includes(q)&&matchF(d));if(!list.length)continue;
+h+=`<section class="sec"><h2>${c}</h2>`+list.map(d=>`<article class="dish">
+<img src="${d[3]}" alt="" loading="lazy" onerror="this.style.display='none'">
+<div>${badges(d[4])}<br><b>${d[0]}</b><div class="desc">${d[1]}</div>
+${d[6]?`<div class="pair">Pairs with ${d[6]}</div>`:''}
+${d[5]?`<div class="meta">Allergens: ${d[5]}</div>`:''}</div>
+<div class="price">€${d[2].toFixed(2)}</div></article>`).join('')+'</section>';}
+document.getElementById('menu').innerHTML=h||'<p style="text-align:center;color:var(--muted)">No dishes match — try clearing search or filters.</p>';}
 render();
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// gentle parallax on hero
+const hero=document.querySelector('.hero');
+if(hero&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ addEventListener('scroll',()=>{const y=Math.min(scrollY,600);hero.style.transform=`translateY(${y*.12}px) scale(1.04)`},{passive:true});}
 </script></body></html>

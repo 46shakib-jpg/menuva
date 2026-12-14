@@ -1,58 +1,156 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Noir & Olive — Menu</title><meta name="description" content="Noir & Olive online menu by Menuva">
-<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}img{object-fit:cover}
-.live{display:inline-flex;gap:8px;align-items:center;font:600 13px system-ui}
+<title>Noir & Olive — Menu</title><meta name="description" content="Noir & Olive — Modern Mediterranean · Olive Wood Fire. View the menu, chef's picks, set menus and opening hours.">
+<style>:root{--bg:#fbfaf3;--card:#ffffff;--ink:#2b2b26;--muted:#77745f;--accent:#6b7c3f;--accent2:#2b2b26}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink)}
+img{object-fit:cover}.live{display:inline-flex;gap:8px;align-items:center;font:600 13px system-ui}
 .dot{width:9px;height:9px;border-radius:50%;background:#2e9e5b;animation:pulse 1.6s infinite;flex:none}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #2e9e5b55}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-footer{text-align:center;padding:36px 16px;font:14px system-ui}
-.demo{display:inline-block;margin-top:8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes shimmer{from{background-position:0% 50%}to{background-position:200% 50%}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.marquee{overflow:hidden;white-space:nowrap;padding:13px 0;border-top:1px solid #00000014;border-bottom:1px solid #00000014}
+.marquee div{display:inline-block;animation:marquee 30s linear infinite;font:700 13px system-ui;letter-spacing:3px;text-transform:uppercase}
+.marquee span{margin:0 26px}
+.wrap{max-width:920px;margin:auto;padding:18px}
+.story{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding:44px 0 10px}
+.story img{width:100%;height:340px;border-radius:22px;box-shadow:0 22px 48px #0002;transition:transform .6s}
+.story img:hover{transform:scale(1.02) rotate(-.5deg)}
+.kicker{letter-spacing:5px;text-transform:uppercase;font:700 11px system-ui;color:var(--accent)}
+.story h2,.secTitle{font-family:Georgia,serif;font-weight:500;font-size:34px;margin:10px 0;line-height:1.15}
+.story p{color:var(--muted);line-height:1.75;font:16px/1.75 system-ui}
+.stats{display:flex;gap:12px;margin-top:20px}
+.stats div{flex:1;background:var(--card);border:1px solid #00000010;border-radius:16px;padding:14px;text-align:center}
+.stats b{display:block;font-family:Georgia,serif;font-size:24px;color:var(--accent)}
+.stats span{font:700 10px system-ui;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 6px}
+.pick{background:var(--card);border:1px solid #00000010;border-radius:20px;overflow:hidden;box-shadow:0 12px 30px #0001;transition:transform .35s,box-shadow .35s}
+.pick:hover{transform:translateY(-6px);box-shadow:0 22px 44px #0002}
+.pick img{width:100%;height:150px;transition:transform .6s}.pick:hover img{transform:scale(1.07)}
+.pick div{padding:15px}.pick b{font-family:Georgia,serif;font-size:18px}
+.pick p{color:var(--muted);font:13.5px/1.55 system-ui;margin:6px 0}
+.pick .pp{color:var(--accent);font-weight:800;font-family:Georgia,serif;font-size:18px}
+.special{margin:34px 0;border-radius:24px;padding:26px;background:linear-gradient(120deg,var(--card),#ffffff);border:1px solid #00000012;position:relative;overflow:hidden}
+.special h3{font-family:Georgia,serif;font-weight:500;font-size:27px;margin:6px 0}
+.special .sub{color:var(--muted);font:15px system-ui}
+.specRow{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px dotted #0002}
+.specRow b{font-family:Georgia,serif;font-size:17px}.specRow p{margin:3px 0;color:var(--muted);font:13.5px system-ui}
+.specRow span{color:var(--accent);font-weight:800;font-family:Georgia,serif}
+.setmenu{margin:26px 0;border-radius:24px;padding:28px;color:#fff;background:linear-gradient(120deg,var(--accent),var(--accent2),var(--accent));background-size:200% 200%;animation:shimmer 9s ease infinite alternate;text-align:center}
+.setmenu h3{font-family:Georgia,serif;font-weight:500;font-size:30px;margin:4px 0}
+.setmenu .big{font-family:Georgia,serif;font-size:44px}
+.setmenu p{opacity:.92;line-height:1.65;max-width:620px;margin:8px auto;font:15px/1.65 system-ui}
+.pairing{margin:22px 0;padding:18px 22px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 16px 16px 0;color:var(--muted);font:15px/1.65 system-ui}
+.tools{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:14px 0 4px}
+input{width:100%;padding:15px 18px;border-radius:999px;border:1px solid #0002;font-size:16px;background:#fff}
+#cats,#filters{display:flex;gap:8px;overflow-x:auto;padding:12px 2px;scrollbar-width:none}
+#cats button,#filters button{white-space:nowrap;cursor:pointer;transition:.25s;font-weight:700}
+#filters button{font-size:13px;padding:7px 13px;border-radius:999px;border:1px dashed var(--accent);background:transparent;color:var(--accent)}
+#filters button.on{background:var(--accent);color:#fff;border-style:solid}
+.badge{display:inline-block;font:800 10.5px system-ui;letter-spacing:1px;text-transform:uppercase;background:var(--accent);color:#fff;border-radius:999px;padding:3px 9px;margin:0 4px 5px 0;vertical-align:2px}
+.badge.soft{background:#0000000d;color:var(--muted)}
+.meta{font:11.5px system-ui;color:var(--muted);margin-top:5px;letter-spacing:.4px}
+.pair{font:italic 13px Georgia,serif;color:var(--accent);margin-top:4px}
+.legend{margin:30px 0;padding:20px 22px;background:var(--card);border:1px solid #00000010;border-radius:18px;color:var(--muted);font:13.5px/1.8 system-ui}
+.legend b{color:var(--ink)}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.info div{background:var(--card);border:1px solid #00000010;border-radius:18px;padding:20px;text-align:center}
+.info .ic{font-size:26px}.info b{display:block;font-family:Georgia,serif;font-size:17px;margin:8px 0 4px}
+.info p{color:var(--muted);font:13.5px/1.6 system-ui;margin:0}
+.reserve{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font:800 16px system-ui;padding:17px;border-radius:999px;margin:8px 0 20px;transition:.3s}
+.reserve:hover{transform:translateY(-2px);box-shadow:0 16px 34px #0003}
+footer{text-align:center;padding:38px 16px 46px;font:14px system-ui;color:var(--muted)}
+.dish{animation:fadeUp .55s ease both;transition:transform .3s,box-shadow .3s}
+.dish:hover{transform:translateY(-3px)}
+.dish img{transition:transform .5s}.dish:hover img{transform:scale(1.06)}
+@media(max-width:720px){.story{grid-template-columns:1fr}.picks{grid-template-columns:1fr}.info{grid-template-columns:1fr}.story img{height:240px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
-body{background:#fbfaf3;color:#2b2b26;font-family:system-ui}
-header{max-width:920px;margin:auto;padding:34px 22px 0;display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center}
+body{font-family:system-ui}header{max-width:940px;margin:auto;padding:38px 22px 0;display:grid;grid-template-columns:1.12fr .88fr;gap:28px;align-items:center}
 .branch{font-size:30px;letter-spacing:6px}
-h1{font-family:Georgia,serif;font-size:56px;margin:8px 0;line-height:.95;font-weight:500}
-h1 span{color:#6b7c3f;font-style:italic}
+h1{font-family:Georgia,serif;font-size:60px;margin:8px 0;line-height:.95;font-weight:500}h1 span{color:#6b7c3f;font-style:italic}
 .tag{letter-spacing:4px;text-transform:uppercase;font-size:12px;color:#7d7a68;font-weight:700}
-.live{margin-top:16px;background:#2b2b26;color:#fbfaf3;padding:8px 15px;border-radius:999px}
-.hero{width:100%;height:320px;border-radius:160px 22px 160px 22px;box-shadow:0 20px 44px #2b2b2626;animation:zoom 16s ease-in-out infinite alternate}
-@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.03)}}
-.fire{max-width:920px;margin:28px auto 0;padding:0 22px}
-.fireIn{background:linear-gradient(120deg,#fff4e2,#fdfbf3 60%);border:1px solid #ecd9ae;border-radius:24px;padding:22px;display:flex;gap:18px;align-items:center}
-.flame{font-size:44px;animation:flick 1.1s ease-in-out infinite alternate;transform-origin:50% 90%}
-@keyframes flick{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.14) rotate(3deg)}}
-.fire h3{font-family:Georgia,serif;margin:0 0 5px;font-size:25px}.fire p{margin:0;color:#6d6a58;line-height:1.55}
-.wrap{max-width:920px;margin:auto;padding:20px 22px}
-input{width:100%;padding:15px 18px;border:1px solid #d8d4bd;border-radius:14px;font-size:16px;background:#fff}
-#cats{display:flex;gap:9px;overflow-x:auto;padding:16px 2px}
-#cats button{white-space:nowrap;border:1px solid #2b2b26;background:transparent;color:#2b2b26;padding:10px 17px;border-radius:999px;font-weight:700;cursor:pointer;transition:.25s}
+.live{margin-top:16px;background:#2b2b26;color:#fbfaf3;padding:9px 16px;border-radius:999px}
+.hero{width:100%;height:360px;border-radius:170px 24px 170px 24px;box-shadow:0 24px 50px #2b2b2626}
+.flame{font-size:46px;display:inline-block;animation:flick 1.1s ease-in-out infinite alternate;transform-origin:50% 90%}
+@keyframes flick{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.15) rotate(3deg)}}
+.special{background:linear-gradient(120deg,#fff4e2,#fdfbf3 60%)!important;border:1px solid #ecd9ae!important}
+#cats button{border:1px solid #2b2b26;background:transparent;color:#2b2b26;padding:11px 18px;border-radius:999px}
 #cats button.on{background:#6b7c3f;border-color:#6b7c3f;color:#fff}
-h2{font-family:Georgia,serif;font-weight:500;font-size:30px;margin:32px 0 12px;display:flex;align-items:center;gap:12px}
-h2:after{content:'🫒';font-size:18px}h2:before{content:'';width:34px;height:2px;background:#6b7c3f}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.dish{background:#fff;border:1px solid #e7e3cd;border-radius:18px;padding:15px;display:flex;gap:14px;align-items:center;animation:fadeUp .55s ease both}
-.dish img{width:80px;height:80px;border-radius:60px 14px 60px 14px;flex:none}
-.dish b{font-family:Georgia,serif;font-size:18px}.desc{color:#77745f;font-size:13.5px;line-height:1.5;margin-top:3px}
+.sec{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sec h2{grid-column:1/-1}
+.sec h2{font-family:Georgia,serif;font-weight:500;font-size:31px;margin:34px 0 12px;display:flex;align-items:center;gap:12px}
+.sec h2:before{content:'';width:36px;height:2px;background:#6b7c3f}.sec h2:after{content:'🫒';font-size:18px}
+.dish{background:#fff;border:1px solid #e7e3cd;border-radius:18px;padding:15px;display:flex;gap:14px;align-items:center}
+.dish img{width:84px;height:84px;border-radius:62px 14px 62px 14px;flex:none}
+.dish b{font-family:Georgia,serif;font-size:18px}.desc{color:var(--muted);font-size:13.5px;line-height:1.5;margin-top:3px}
 .price{margin-left:auto;font-weight:800;color:#55652e;white-space:nowrap}
-.demo{border:1px solid #d8d4bd;background:#fff;color:#6b7c3f}footer{color:#7d7a68}
-@media(max-width:700px){header{grid-template-columns:1fr}h1{font-size:44px}.grid{grid-template-columns:1fr}.hero{height:240px}}
-.sec{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sec h2{grid-column:1/-1}@media(max-width:700px){.sec{grid-template-columns:1fr}}</style></head><body><header><div><div class="branch">🌿 🫒 🌿</div><h1>Noir <span>&amp; Olive</span></h1>
-<div class="tag">Modern Mediterranean · Olive Wood Fire</div><br>
-<span class="live"><span class="dot"></span> Menu live · Grill lit at 17:00</span></div>
-<img class="hero" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900&q=80&auto=format&fit=crop"></header>
-<div class="fire"><div class="fireIn"><div class="flame">🔥</div><div>
-<h3>From the olive-wood grill</h3><p>Dry-aged ribeye for two, harissa chicken and charred vegetables — cooked over olive wood, finished with our estate olive oil.</p></div></div></div>
-<div class="wrap"><input id="q" placeholder="Search Mediterranean flavours…" oninput="render()"><div id="cats"></div><div id="menu"></div></div>
-<footer>Menu by Menuva<br><span class="demo">Demo menu by Menuva</span></footer>
-<script>const dishHTML=(d)=>`<div class="dish"><img src="${d[3]}" onerror="this.style.display='none'"><div><b>${d[0]}</b><div class="desc">${d[1]}</div></div><div class="price">€${d[2].toFixed(2)}</div></div>`;
-const DATA={"Starters": [["Black Olive Tapenade", "Whipped feta, grilled sourdough, herb oil", 14, "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&q=80&auto=format&fit=crop"], ["Charred Aubergine", "Tahini, pomegranate, pine nuts, mint", 16, "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&q=80&auto=format&fit=crop"], ["Beef Carpaccio", "Truffle aioli, capers, parmesan crisp", 21, "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=400&q=80&auto=format&fit=crop"]], "Mains": [["Olive Oil Poached Cod", "Saffron broth, fennel, green olives", 34, "https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=400&q=80&auto=format&fit=crop"], ["Lamb Rack", "Pistachio crust, smoked aubergine, jus", 42, "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=400&q=80&auto=format&fit=crop"], ["Wild Mushroom Risotto", "Porcini, aged parmesan, truffle oil", 27, "https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=400&q=80&auto=format&fit=crop"]], "Grill": [["Dry-Aged Ribeye for Two", "45-day aged, olive wood grilled, b\u00e9arnaise", 78, "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=400&q=80&auto=format&fit=crop"], ["Harissa Half Chicken", "Charred lemon, herb salad, garlic toum", 29, "https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=400&q=80&auto=format&fit=crop"]], "Desserts": [["Olive Oil Cake", "Citrus glaze, mascarpone, pistachio", 12, "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&q=80&auto=format&fit=crop"], ["Dark Chocolate & Sea Salt", "Olive oil ganache, cocoa nib tuile", 13, "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&q=80&auto=format&fit=crop"]], "Drinks": [["Assyrtiko Santorini", "Volcanic minerality, citrus \u2014 glass", 14, "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=400&q=80&auto=format&fit=crop"], ["Negroni Noir", "Barrel-rested gin, black olive, orange oils", 16, "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=400&q=80&auto=format&fit=crop"]]};let cat='All';const cats=['All',...Object.keys(DATA)];
+.marquee{color:#6b7c3f}
+@media(max-width:720px){header{grid-template-columns:1fr}h1{font-size:46px}.sec{grid-template-columns:1fr}.hero{height:260px}}
+</style></head><body><header><div><div class="branch">🌿 🫒 🌿</div><h1>Noir <span>&amp; Olive</span></h1>
+<div class="tag">Modern Mediterranean · Olive Wood Fire</div><br><span class="live"><span class="dot"></span> Menu live · Grill lit at 17:00</span></div>
+<img class="hero" src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1600&q=85&auto=format&fit=crop" alt=""></header>
+<div class="marquee"><div><span>✦ Olive Wood Grill</span><span>✦ Estate Olive Oil</span><span>✦ Dry-Aged In House</span><span>✦ Mezze to Share</span><span>✦ Natural Wines</span><span>✦ Charcoal & Citrus</span><span>✦ Olive Wood Grill</span><span>✦ Estate Olive Oil</span><span>✦ Dry-Aged In House</span><span>✦ Mezze to Share</span><span>✦ Natural Wines</span><span>✦ Charcoal & Citrus</span></div></div>
+<main class="wrap">
+<section class="story reveal"><div><div class="kicker">Our story</div><h2>Charcoal, citrus, olive oil</h2><p>Noir & Olive cooks the modern Mediterranean over olive wood: mezze to share, vegetables charred at the edges, fish kissed by smoke, and our own estate olive oil finished over almost everything. Dark, warm, generous — a table that starts with bread and oil and ends, hours later, with dark chocolate and sea salt.</p>
+<div class="stats"><div><b>45</b><span>Days dry-aged</span></div><div><b>1</b><span>Estate olive oil</span></div><div><b>900°C</b><span>Grill heat</span></div></div></div>
+<img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=800&q=85&auto=format&fit=crop" alt="" loading="lazy" onerror="this.style.display='none'"></section>
+<section class="reveal"><div class="kicker">Chef recommendations</div><h2 class="secTitle">Signature plates</h2>
+<div class="picks"><div class="pick reveal"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=85&auto=format&fit=crop" alt="" loading="lazy" onerror="this.style.display='none'"><div><span class="badge">Chef's pick</span><br><b>Lamb Rack</b><p>Pistachio crust, smoked aubergine, jus</p><span class="pp">€42.00</span></div></div><div class="pick reveal"><img src="https://images.unsplash.com/photo-1534080564583-6be75777b70a?w=800&q=85&auto=format&fit=crop" alt="" loading="lazy" onerror="this.style.display='none'"><div><span class="badge">Chef's pick</span><br><b>Seafood Paella Noir</b><p>Squid ink rice, prawns, mussels, aioli — for two</p><span class="pp">€58.00</span></div></div><div class="pick reveal"><img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=800&q=85&auto=format&fit=crop" alt="" loading="lazy" onerror="this.style.display='none'"><div><span class="badge">Chef's pick</span><br><b>Dry-Aged Ribeye for Two</b><p>45-day aged, olive wood grilled, béarnaise, charred lemon</p><span class="pp">€78.00</span></div></div></div></section>
+<section class="special reveal"><div class="kicker">Seasonal specials</div><h3><span class="flame">🔥</span> From the olive-wood grill</h3>
+<p class="sub">Lit at 17:00, every evening</p><div class="specRow"><div><b>Dry-Aged Ribeye for Two</b><p>45-day aged, béarnaise, charred lemon</p></div><span>€78</span></div><div class="specRow"><div><b>Harissa Half Chicken</b><p>Garlic toum, herb salad</p></div><span>€29</span></div><div class="specRow"><div><b>Charred Cauliflower</b><p>Tahini, zhug, almond — whole, to share</p></div><span>€22</span></div></section>
+<section class="setmenu reveal"><div class="kicker" style="color:#fff">Set menu</div><h3>Mezze Feast</h3>
+<div class="big">€38</div><p>To share, per guest (minimum two)</p><p>Whipped feta & flatbread · Three mezze · Grill centrepiece · Charred vegetables · Olive oil cake. Natural wine pairing +€28.</p></section>
+<div class="pairing reveal">🍷 Cellar note — Assyrtiko cuts through smoke and citrus; chilled grenache loves harissa and lamb; our house negroni is rested with black olive for a savoury edge.</div>
+<div class="tools"><input id="q" placeholder="Search dishes, wines, ingredients…" oninput="render()">
+<div id="cats"></div><div id="filters"></div></div>
+<div id="menu"></div>
+<div class="legend reveal"><b>Allergens &amp; dietary notes</b><br>
+G gluten · D dairy · E egg · N nuts · S shellfish · F fish. <b>V</b> vegetarian, <b>GF</b> gluten-free option available, 🌶 gentle heat.
+Please tell us about allergies before ordering — many dishes can be adapted, and our kitchen handles nuts, shellfish and gluten.
+Prices include VAT. A discretionary 10% service charge is shared with the whole team.</div>
+<section class="info reveal">
+<div><div class="ic">🕐</div><b>Opening hours</b><p>Daily · 17:00–23:30 · Weekend lunch 12:00–15:00</p></div>
+<div><div class="ic">📍</div><b>Find us</b><p>3 Olive Grove Court, Sliema</p></div>
+<div><div class="ic">✉️</div><b>Reservations</b><p>+356 2133 0917<br>table@noirandolive.com</p></div>
+</section>
+<a class="reserve" href="mailto:table@noirandolive.com?subject=Reservation%20at%20Noir%20&%20Olive">Reserve a table</a>
+</main>
+<footer>Menu by Menuva</footer>
+<script>
+const DATA={"Mezze & Starters": [["Black Olive Tapenade", "Whipped feta, grilled sourdough, herb oil", 14, "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=85&auto=format&fit=crop", "V", "D,G", ""], ["Charred Aubergine", "Tahini, pomegranate, pine nuts, mint", 16, "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=85&auto=format&fit=crop", "V,GF", "N", ""], ["Beef Carpaccio", "Truffle aioli, capers, parmesan crisp", 21, "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=800&q=85&auto=format&fit=crop", "", "D,E", ""], ["Burrata & Heirloom Tomato", "Basil oil, aged balsamic, grilled bread", 17, "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=800&q=85&auto=format&fit=crop", "V", "D,G", ""], ["Crispy Calamari", "Lemon, smoked paprika aioli", 16, "https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=800&q=85&auto=format&fit=crop", "", "G,S,E", ""]], "Mains": [["Olive Oil Poached Cod", "Saffron broth, fennel, green olives", 34, "https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=800&q=85&auto=format&fit=crop", "GF", "F", ""], ["Lamb Rack", "Pistachio crust, smoked aubergine, jus", 42, "https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=85&auto=format&fit=crop", "\u2605", "N", ""], ["Wild Mushroom Risotto", "Porcini, aged parmesan, truffle oil", 27, "https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=800&q=85&auto=format&fit=crop", "V,GF", "D", ""], ["Seafood Paella Noir", "Squid ink rice, prawns, mussels, aioli \u2014 for two", 58, "https://images.unsplash.com/photo-1534080564583-6be75777b70a?w=800&q=85&auto=format&fit=crop", "Signature", "S,E", ""]], "Olive Wood Grill": [["Dry-Aged Ribeye for Two", "45-day aged, olive wood grilled, b\u00e9arnaise, charred lemon", 78, "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=800&q=85&auto=format&fit=crop", "\u2605 Signature", "D,E", ""], ["Harissa Half Chicken", "Charred lemon, herb salad, garlic toum", 29, "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=85&auto=format&fit=crop", "\ud83c\udf36", "E", ""], ["Charred Cauliflower", "Whole, tahini, zhug, toasted almond", 22, "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=85&auto=format&fit=crop", "V,GF,\ud83c\udf36", "N", ""], ["Lamb Skewers", "Flatbread, onion sumac salad, yoghurt", 26, "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=85&auto=format&fit=crop", "", "G,D", ""]], "Sides": [["Triple-Cooked Potatoes", "Rosemary salt, aioli", 8, "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=85&auto=format&fit=crop", "V", "E", ""], ["Charred Greens", "Chilli, garlic, lemon, olive oil", 8, "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=800&q=85&auto=format&fit=crop", "V,GF,\ud83c\udf36", "", ""], ["Tomato & Herb Salad", "Shallot, sumac, estate olive oil", 9, "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=85&auto=format&fit=crop", "V,GF", "", ""]], "Desserts": [["Olive Oil Cake", "Citrus glaze, mascarpone, pistachio", 12, "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800&q=85&auto=format&fit=crop", "\u2605", "G,D,E,N", ""], ["Dark Chocolate & Sea Salt", "Olive oil ganache, cocoa nib tuile", 13, "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800&q=85&auto=format&fit=crop", "V", "D,E", ""], ["Honey & Yoghurt Panna Cotta", "Thyme honey, bee pollen, almond", 11, "https://images.unsplash.com/photo-1590502593747-42a996133562?w=800&q=85&auto=format&fit=crop", "V,GF", "D,N", ""]], "Drinks": [["Assyrtiko Santorini", "Volcanic minerality, citrus, glass", 14, "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=800&q=85&auto=format&fit=crop", "", "", ""], ["Negroni Noir", "Barrel-rested gin, black olive, orange oils", 16, "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=800&q=85&auto=format&fit=crop", "Signature", "", ""], ["Chilled Grenache", "Red berries, herbs, served cool, glass", 12, "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=800&q=85&auto=format&fit=crop", "", "", ""], ["Olive Leaf Spritz", "Prosecco, olive leaf, lemon, soda", 12, "https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=800&q=85&auto=format&fit=crop", "", "", ""]]};let cat='All',filt='All';
+const cats=['All',...Object.keys(DATA)];
 document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c==='All'?'on':''}" onclick="setCat('${c}',this)">${c}</button>`).join('');
+const FILTERS=['All',"Chef's picks",'Vegetarian','Gluten-free','Spicy'];
+document.getElementById('filters').innerHTML=FILTERS.map(f=>`<button class="${f==='All'?'on':''}" onclick="setF('${f}',this)">${f}</button>`).join('');
 function setCat(c,b){cat=c;document.querySelectorAll('#cats button').forEach(x=>x.classList.toggle('on',x===b));render()}
-let num=0;
-function render(){const q=document.getElementById('q').value.toLowerCase();let h='';num=0;
+function setF(f,b){filt=f;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));render()}
+function matchF(d){const t=d[4];if(filt==='All')return true;
+ if(filt==="Chef's picks")return t.includes('★')||t.includes('Signature');
+ if(filt==='Vegetarian')return /(^|,)V(,|$)/.test(t);
+ if(filt==='Gluten-free')return t.includes('GF');
+ if(filt==='Spicy')return t.includes('🌶');return true}
+function badges(t){return t.split(',').filter(Boolean).map(x=>{
+ const label=x==='V'?'Vegetarian':x==='GF'?'Gluten-free option':x;
+ const soft=(x==='V'||x==='GF')?' soft':'';
+ return `<span class="badge${soft}">${label}</span>`}).join('')}
+function render(){const q=document.getElementById('q').value.toLowerCase();let h='';
 for(const[c,items]of Object.entries(DATA)){if(cat!=='All'&&cat!==c)continue;
-const list=items.filter(d=>(d[0]+' '+d[1]+' '+c).toLowerCase().includes(q));if(!list.length)continue;
-h+=`<section class="sec"><h2>${c}</h2>`+list.map(d=>{num++;return dishHTML(d,c,num)}).join('')+'</section>';}
-document.getElementById('menu').innerHTML=h||'<p class="none">No dishes found.</p>';}
+const list=items.filter(d=>(d[0]+' '+d[1]+' '+c).toLowerCase().includes(q)&&matchF(d));if(!list.length)continue;
+h+=`<section class="sec"><h2>${c}</h2>`+list.map(d=>`<article class="dish">
+<img src="${d[3]}" alt="" loading="lazy" onerror="this.style.display='none'">
+<div>${badges(d[4])}<br><b>${d[0]}</b><div class="desc">${d[1]}</div>
+${d[6]?`<div class="pair">Pairs with ${d[6]}</div>`:''}
+${d[5]?`<div class="meta">Allergens: ${d[5]}</div>`:''}</div>
+<div class="price">€${d[2].toFixed(2)}</div></article>`).join('')+'</section>';}
+document.getElementById('menu').innerHTML=h||'<p style="text-align:center;color:var(--muted)">No dishes match — try clearing search or filters.</p>';}
 render();
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// gentle parallax on hero
+const hero=document.querySelector('.hero');
+if(hero&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ addEventListener('scroll',()=>{const y=Math.min(scrollY,600);hero.style.transform=`translateY(${y*.12}px) scale(1.04)`},{passive:true});}
 </script></body></html>

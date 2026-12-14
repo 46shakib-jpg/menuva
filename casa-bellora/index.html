@@ -1,56 +1,154 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Casa Bellora — Menu</title><meta name="description" content="Casa Bellora online menu by Menuva">
-<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}img{object-fit:cover}
-.live{display:inline-flex;gap:8px;align-items:center;font:600 13px system-ui}
+<title>Casa Bellora — Menu</title><meta name="description" content="Casa Bellora — Premium Italian Kitchen · Villa & Garden. View the menu, chef's picks, set menus and opening hours.">
+<style>:root{--bg:#fffaf0;--card:#fffdf6;--ink:#3d2c17;--muted:#857050;--accent:#9a6a2f;--accent2:#c9a45c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink)}
+img{object-fit:cover}.live{display:inline-flex;gap:8px;align-items:center;font:600 13px system-ui}
 .dot{width:9px;height:9px;border-radius:50%;background:#2e9e5b;animation:pulse 1.6s infinite;flex:none}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #2e9e5b55}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-footer{text-align:center;padding:36px 16px;font:14px system-ui}
-.demo{display:inline-block;margin-top:8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes shimmer{from{background-position:0% 50%}to{background-position:200% 50%}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.marquee{overflow:hidden;white-space:nowrap;padding:13px 0;border-top:1px solid #00000014;border-bottom:1px solid #00000014}
+.marquee div{display:inline-block;animation:marquee 30s linear infinite;font:700 13px system-ui;letter-spacing:3px;text-transform:uppercase}
+.marquee span{margin:0 26px}
+.wrap{max-width:920px;margin:auto;padding:18px}
+.story{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding:44px 0 10px}
+.story img{width:100%;height:340px;border-radius:22px;box-shadow:0 22px 48px #0002;transition:transform .6s}
+.story img:hover{transform:scale(1.02) rotate(-.5deg)}
+.kicker{letter-spacing:5px;text-transform:uppercase;font:700 11px system-ui;color:var(--accent)}
+.story h2,.secTitle{font-family:Georgia,serif;font-weight:500;font-size:34px;margin:10px 0;line-height:1.15}
+.story p{color:var(--muted);line-height:1.75;font:16px/1.75 system-ui}
+.stats{display:flex;gap:12px;margin-top:20px}
+.stats div{flex:1;background:var(--card);border:1px solid #00000010;border-radius:16px;padding:14px;text-align:center}
+.stats b{display:block;font-family:Georgia,serif;font-size:24px;color:var(--accent)}
+.stats span{font:700 10px system-ui;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 6px}
+.pick{background:var(--card);border:1px solid #00000010;border-radius:20px;overflow:hidden;box-shadow:0 12px 30px #0001;transition:transform .35s,box-shadow .35s}
+.pick:hover{transform:translateY(-6px);box-shadow:0 22px 44px #0002}
+.pick img{width:100%;height:150px;transition:transform .6s}.pick:hover img{transform:scale(1.07)}
+.pick div{padding:15px}.pick b{font-family:Georgia,serif;font-size:18px}
+.pick p{color:var(--muted);font:13.5px/1.55 system-ui;margin:6px 0}
+.pick .pp{color:var(--accent);font-weight:800;font-family:Georgia,serif;font-size:18px}
+.special{margin:34px 0;border-radius:24px;padding:26px;background:linear-gradient(120deg,var(--card),#ffffff);border:1px solid #00000012;position:relative;overflow:hidden}
+.special h3{font-family:Georgia,serif;font-weight:500;font-size:27px;margin:6px 0}
+.special .sub{color:var(--muted);font:15px system-ui}
+.specRow{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px dotted #0002}
+.specRow b{font-family:Georgia,serif;font-size:17px}.specRow p{margin:3px 0;color:var(--muted);font:13.5px system-ui}
+.specRow span{color:var(--accent);font-weight:800;font-family:Georgia,serif}
+.setmenu{margin:26px 0;border-radius:24px;padding:28px;color:#fff;background:linear-gradient(120deg,var(--accent),var(--accent2),var(--accent));background-size:200% 200%;animation:shimmer 9s ease infinite alternate;text-align:center}
+.setmenu h3{font-family:Georgia,serif;font-weight:500;font-size:30px;margin:4px 0}
+.setmenu .big{font-family:Georgia,serif;font-size:44px}
+.setmenu p{opacity:.92;line-height:1.65;max-width:620px;margin:8px auto;font:15px/1.65 system-ui}
+.pairing{margin:22px 0;padding:18px 22px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 16px 16px 0;color:var(--muted);font:15px/1.65 system-ui}
+.tools{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:14px 0 4px}
+input{width:100%;padding:15px 18px;border-radius:999px;border:1px solid #0002;font-size:16px;background:#fff}
+#cats,#filters{display:flex;gap:8px;overflow-x:auto;padding:12px 2px;scrollbar-width:none}
+#cats button,#filters button{white-space:nowrap;cursor:pointer;transition:.25s;font-weight:700}
+#filters button{font-size:13px;padding:7px 13px;border-radius:999px;border:1px dashed var(--accent);background:transparent;color:var(--accent)}
+#filters button.on{background:var(--accent);color:#fff;border-style:solid}
+.badge{display:inline-block;font:800 10.5px system-ui;letter-spacing:1px;text-transform:uppercase;background:var(--accent);color:#fff;border-radius:999px;padding:3px 9px;margin:0 4px 5px 0;vertical-align:2px}
+.badge.soft{background:#0000000d;color:var(--muted)}
+.meta{font:11.5px system-ui;color:var(--muted);margin-top:5px;letter-spacing:.4px}
+.pair{font:italic 13px Georgia,serif;color:var(--accent);margin-top:4px}
+.legend{margin:30px 0;padding:20px 22px;background:var(--card);border:1px solid #00000010;border-radius:18px;color:var(--muted);font:13.5px/1.8 system-ui}
+.legend b{color:var(--ink)}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.info div{background:var(--card);border:1px solid #00000010;border-radius:18px;padding:20px;text-align:center}
+.info .ic{font-size:26px}.info b{display:block;font-family:Georgia,serif;font-size:17px;margin:8px 0 4px}
+.info p{color:var(--muted);font:13.5px/1.6 system-ui;margin:0}
+.reserve{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font:800 16px system-ui;padding:17px;border-radius:999px;margin:8px 0 20px;transition:.3s}
+.reserve:hover{transform:translateY(-2px);box-shadow:0 16px 34px #0003}
+footer{text-align:center;padding:38px 16px 46px;font:14px system-ui;color:var(--muted)}
+.dish{animation:fadeUp .55s ease both;transition:transform .3s,box-shadow .3s}
+.dish:hover{transform:translateY(-3px)}
+.dish img{transition:transform .5s}.dish:hover img{transform:scale(1.06)}
+@media(max-width:720px){.story{grid-template-columns:1fr}.picks{grid-template-columns:1fr}.info{grid-template-columns:1fr}.story img{height:240px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
-body{background:#fffaf0;color:#3d2c17;font-family:Georgia,serif}
-.frame{max-width:860px;margin:18px auto;padding:10px;border:1px solid #c9a45c;outline:4px double #e5cf9e;outline-offset:-14px;background:#fffdf6}
-header{text-align:center;padding:34px 20px 10px}
-.crest{font-size:15px;letter-spacing:6px;color:#9a6a2f}
-h1{font-size:52px;margin:8px 0 4px;font-weight:500;letter-spacing:2px;color:#7c541f}
+body{font-family:Georgia,serif}.frame{max-width:940px;margin:16px auto;border:1px solid #c9a45c;outline:4px double #e5cf9e;outline-offset:-14px;background:#fffdf6;padding:8px 8px 0}
+header{text-align:center;padding:40px 20px 8px;position:relative;overflow:hidden}
+.crest{font-size:14px;letter-spacing:6px;color:#9a6a2f}
+h1{font-size:60px;margin:10px 0 4px;font-weight:500;letter-spacing:2px;color:#7c541f;background:linear-gradient(100deg,#7c541f,#c9a45c,#7c541f);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s ease infinite}
 .tag{letter-spacing:4px;text-transform:uppercase;font:12px system-ui;color:#a07c46}
-.orn{color:#c9a45c;font-size:22px;letter-spacing:10px;margin:16px 0}
-.live{background:#fff;border:1px solid #e5cf9e;padding:7px 14px;border-radius:999px;color:#7c541f}
-.hero{width:min(520px,88%);height:300px;margin:22px auto;display:block;border-radius:260px 260px 18px 18px;border:6px solid #f3e3bd;box-shadow:0 18px 40px #7c541f26;animation:zoom 16s ease-in-out infinite alternate}
-@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.025)}}
-.chef{max-width:640px;margin:10px auto 26px;text-align:center;padding:22px;border-top:1px solid #e5cf9e;border-bottom:1px solid #e5cf9e}
-.chef i{font-size:19px;line-height:1.6;color:#6b532f}
-.sig{font-family:'Snell Roundhand','Brush Script MT',cursive;font-size:38px;color:#9a6a2f;transform:rotate(-3deg);margin-top:8px}
-.wrap{max-width:720px;margin:auto;padding:0 22px 10px}
-input{width:100%;padding:14px;border:1px solid #dcc28a;border-radius:4px;background:#fff;font:16px Georgia}
-#cats{display:flex;gap:18px;overflow-x:auto;padding:18px 2px;justify-content:flex-start}
-#cats button{background:none;border:0;border-bottom:2px solid transparent;font:600 15px Georgia;letter-spacing:1px;color:#8a6a35;white-space:nowrap;cursor:pointer;padding:6px 2px}
+.live{background:#fff;border:1px solid #e5cf9e;padding:8px 16px;border-radius:999px;color:#7c541f;margin-top:16px}
+.hero{width:min(560px,90%);height:340px;margin:26px auto 8px;display:block;border-radius:280px 280px 20px 20px;border:7px solid #f3e3bd;box-shadow:0 24px 50px #7c541f2b}
+.sig{font-family:'Snell Roundhand','Brush Script MT',cursive;font-size:38px;color:#9a6a2f;transform:rotate(-3deg)}
+#cats button{background:none;border:0;border-bottom:2px solid transparent;font:600 16px Georgia;letter-spacing:1px;color:#8a6a35;padding:7px 3px}
 #cats button.on{border-color:#c9a45c;color:#5e3f14}
-h2{text-align:center;font-weight:500;letter-spacing:5px;text-transform:uppercase;color:#7c541f;margin:34px 0 4px}
-h2:before,h2:after{content:' ❦ ';color:#c9a45c;font-size:16px}
-.dish{display:flex;gap:16px;align-items:center;padding:16px 4px;border-bottom:1px dotted #dcc28a;animation:fadeUp .55s ease both}
-.dish img{width:74px;height:74px;border-radius:50%;border:3px solid #f3e3bd;flex:none}
-.dish b{font-size:19px;font-weight:600}.desc{color:#857050;font:14px/1.5 system-ui;margin-top:3px}
-.leader{flex:1;border-bottom:2px dotted #c9a45c;margin:0 4px 6px;min-width:20px}
-.price{font-size:20px;color:#9a6a2f;font-weight:700}
-.demo{border:1px solid #dcc28a;background:#fff;color:#8a6a35}footer{color:#8a6a35}
+.sec h2{text-align:center;font-weight:500;letter-spacing:5px;text-transform:uppercase;color:#7c541f;margin:38px 0 8px;font-size:24px}
+.sec h2:before,.sec h2:after{content:' ❦ ';color:#c9a45c;font-size:16px}
+.dish{display:flex;gap:17px;align-items:center;padding:17px 6px;border-bottom:1px dotted #dcc28a}
+.dish img{width:82px;height:82px;border-radius:50%;border:3px solid #f3e3bd;flex:none}
+.dish b{font-size:20px}.desc{color:var(--muted);font:14px/1.55 system-ui;margin-top:3px}
+.price{margin-left:auto;font-size:21px;color:#9a6a2f;font-weight:700;white-space:nowrap}
+.marquee{color:#9a6a2f}
 </style></head><body><div class="frame"><header><div class="crest">✦ VILLA · CUCINA · GIARDINO ✦</div><h1>Casa Bellora</h1>
-<div class="tag">Premium Italian Kitchen</div><div class="orn">— ❦ —</div>
-<span class="live"><span class="dot"></span> Menu live · Kitchen open</span>
-<img class="hero" src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&q=80&auto=format&fit=crop" alt="">
-<div class="chef"><i>“Cooking is memory served warm — recipes from our family villa, pasta rolled by hand every morning.”</i>
-<div class="sig">Chef Alessandro Bellora</div><div class="tag">Chef &amp; Founder</div></div></header>
-<div class="wrap"><input id="q" placeholder="Search the villa menu…" oninput="render()"><div id="cats"></div><div id="menu"></div></div></div>
-<footer>Menu by Menuva<br><span class="demo">Demo menu by Menuva</span></footer>
-<script>const dishHTML=(d)=>`<div class="dish"><img src="${d[3]}" onerror="this.style.display='none'"><div><b>${d[0]}</b><div class="desc">${d[1]}</div></div><span class="leader"></span><div class="price">€${d[2].toFixed(2)}</div></div>`;
-const DATA={"Antipasti": [["Burrata Pugliese", "Creamy burrata, heirloom tomatoes, basil oil, aged balsamic", 16, "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&q=80&auto=format&fit=crop"], ["Vitello Tonnato", "Slow-cooked veal, tuna cream, capers, lemon zest", 18, "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=400&q=80&auto=format&fit=crop"], ["Fritto Misto", "Crispy calamari, prawns, zucchini, lemon aioli", 17, "https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=400&q=80&auto=format&fit=crop"]], "Fresh Pasta": [["Tagliatelle al Tartufo", "Hand-cut pasta, black truffle, parmigiano crema", 26, "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&q=80&auto=format&fit=crop"], ["Ravioli di Ricotta", "Ricotta and spinach ravioli, sage butter, pine nuts", 22, "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&q=80&auto=format&fit=crop"], ["Spaghetti alle Vongole", "Clams, garlic, chilli, parsley, white wine", 24, "https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=400&q=80&auto=format&fit=crop"]], "Secondi": [["Osso Buco alla Milanese", "Braised veal shank, saffron risotto, gremolata", 34, "https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=400&q=80&auto=format&fit=crop"], ["Branzino al Forno", "Baked sea bass, fennel, olives, citrus", 32, "https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=400&q=80&auto=format&fit=crop"], ["Tagliata di Manzo", "Sliced beef, rocket, parmesan, rosemary jus", 36, "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=400&q=80&auto=format&fit=crop"]], "Dolci": [["Tiramis\u00f9 Classico", "Espresso-soaked savoiardi, mascarpone, cocoa", 11, "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&q=80&auto=format&fit=crop"], ["Panna Cotta", "Vanilla bean, amarena cherries", 10, "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&q=80&auto=format&fit=crop"]], "Vini": [["Chianti Classico Riserva", "Tuscany, cherry, herbs, soft tannins \u2014 glass", 12, "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=400&q=80&auto=format&fit=crop"], ["Pinot Grigio Alto Adige", "Crisp pear and white flowers \u2014 glass", 10, "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=400&q=80&auto=format&fit=crop"]]};let cat='All';const cats=['All',...Object.keys(DATA)];
+<div class="tag">Premium Italian Kitchen · Villa & Garden</div><br><span class="live"><span class="dot"></span> Menu live · Kitchen open</span>
+<img class="hero" src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=1600&q=85&auto=format&fit=crop" alt="">
+<div class="sig">Chef Alessandro Bellora</div><div class="tag">Chef &amp; Founder</div></header>
+<div class="marquee"><div><span>✦ Handmade Pasta Daily</span><span>✦ Black Truffle Season</span><span>✦ Wood-Fired Garden Terrace</span><span>✦ Family Recipes Since 1962</span><span>✦ Sommelier Wine Cellar</span><span>✦ Chef's Table for Eight</span><span>✦ Handmade Pasta Daily</span><span>✦ Black Truffle Season</span><span>✦ Wood-Fired Garden Terrace</span><span>✦ Family Recipes Since 1962</span><span>✦ Sommelier Wine Cellar</span><span>✦ Chef's Table for Eight</span></div></div>
+<main class="wrap">
+<section class="story reveal"><div><div class="kicker">Our story</div><h2>A villa table, three generations deep</h2><p>Casa Bellora began as Sunday lunch at our family villa — long tables under the lemon trees, pasta rolled before noon, and a cellar opened only for friends. Today the garden is a dining room, but nothing essential has changed: dough is still made by hand each morning, sauces still simmer slowly, and every plate leaves the kitchen as if it were for family.</p>
+<div class="stats"><div><b>1962</b><span>Family founded</span></div><div><b>14</b><span>Pastas by hand</span></div><div><b>320</b><span>Cellar labels</span></div></div></div>
+<img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800&q=85&auto=format&fit=crop" alt="" loading="lazy" onerror="this.style.display='none'"></section>
+<section class="reveal"><div class="kicker">Chef recommendations</div><h2 class="secTitle">Signature plates</h2>
+<div class="picks"><div class="pick reveal"><img src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=800&q=85&auto=format&fit=crop" alt="" loading="lazy" onerror="this.style.display='none'"><div><span class="badge">Chef's pick</span><br><b>Fritto Misto di Mare</b><p>Crispy calamari, prawns, zucchini flowers, lemon aioli</p><span class="pp">€17.00</span></div></div><div class="pick reveal"><img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800&q=85&auto=format&fit=crop" alt="" loading="lazy" onerror="this.style.display='none'"><div><span class="badge">Chef's pick</span><br><b>Tagliatelle al Tartufo</b><p>Hand-cut pasta, black truffle shaved tableside, parmigiano crema</p><span class="pp">€26.00</span></div></div><div class="pick reveal"><img src="https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=800&q=85&auto=format&fit=crop" alt="" loading="lazy" onerror="this.style.display='none'"><div><span class="badge">Chef's pick</span><br><b>Osso Buco alla Milanese</b><p>Braised veal shank, saffron risotto, gremolata</p><span class="pp">€34.00</span></div></div></div></section>
+<section class="special reveal"><div class="kicker">Seasonal specials</div><h3>Chef Alessandro's signature</h3>
+<p class="sub">“Cooking is memory served warm.” — Chef Alessandro Bellora</p><div class="specRow"><div><b>Tagliatelle al Tartufo</b><p>Our most requested plate, finished tableside</p></div><span>€26</span></div><div class="specRow"><div><b>Osso Buco alla Milanese</b><p>Saffron risotto, gremolata, bone marrow spoon</p></div><span>€34</span></div><div class="specRow"><div><b>Villa Tasting for Two</b><p>Five courses from the garden and cellar</p></div><span>€118</span></div></section>
+<section class="setmenu reveal"><div class="kicker" style="color:#fff">Set menu</div><h3>La Tavola della Villa</h3>
+<div class="big">€59</div><p>Five-course villa tasting, per guest</p><p>Antipasto of the day · Handmade pasta · Garden course · Slow-cooked secondi · Dolce & espresso. Wine pairing from our cellar +€38.</p></section>
+<div class="pairing reveal">🍷 Sommelier's note — Nebbiolo loves truffle and slow veal; a crisp Alto Adige Pinot Grigio lifts burrata, clams and sea bass. Ask us to pour by the glass from the cellar list.</div>
+<div class="tools"><input id="q" placeholder="Search dishes, wines, ingredients…" oninput="render()">
+<div id="cats"></div><div id="filters"></div></div>
+<div id="menu"></div>
+<div class="legend reveal"><b>Allergens &amp; dietary notes</b><br>
+G gluten · D dairy · E egg · N nuts · S shellfish · F fish. <b>V</b> vegetarian, <b>GF</b> gluten-free option available, 🌶 gentle heat.
+Please tell us about allergies before ordering — many dishes can be adapted, and our kitchen handles nuts, shellfish and gluten.
+Prices include VAT. A discretionary 10% service charge is shared with the whole team.</div>
+<section class="info reveal">
+<div><div class="ic">🕐</div><b>Opening hours</b><p>Tue–Sun · 12:00–15:00 & 18:30–23:00</p></div>
+<div><div class="ic">📍</div><b>Find us</b><p>14 Villa Bellora Lane, Mdina</p></div>
+<div><div class="ic">✉️</div><b>Reservations</b><p>+356 2145 2210<br>reservations@casabellora.com</p></div>
+</section>
+<a class="reserve" href="mailto:reservations@casabellora.com?subject=Reservation%20at%20Casa%20Bellora">Reserve a table</a>
+</main></div>
+<footer>Menu by Menuva</footer>
+<script>
+const DATA={"Antipasti": [["Burrata Pugliese", "Creamy burrata, heirloom tomatoes, basil oil, aged balsamic, grilled sourdough", 16, "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=85&auto=format&fit=crop", "V", "D,G", ""], ["Vitello Tonnato", "Slow-cooked veal, tuna cream, capers, lemon zest", 18, "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=800&q=85&auto=format&fit=crop", "", "E,F", ""], ["Fritto Misto di Mare", "Crispy calamari, prawns, zucchini flowers, lemon aioli", 17, "https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=800&q=85&auto=format&fit=crop", "\u2605", "G,S,E", ""], ["Prosciutto e Burrata", "18-month Parma ham, burrata, fig, honey, walnut bread", 19, "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=800&q=85&auto=format&fit=crop", "", "D,N,G", ""], ["Zuppa di Pomodoro Arrosto", "Roasted tomato soup, basil, parmigiano crisp", 12, "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=85&auto=format&fit=crop", "V,GF", "D", ""]], "Fresh Pasta": [["Tagliatelle al Tartufo", "Hand-cut pasta, black truffle shaved tableside, parmigiano crema", 26, "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800&q=85&auto=format&fit=crop", "\u2605 Signature", "G,D,E", "Nebbiolo d'Alba"], ["Ravioli di Ricotta e Spinaci", "Ricotta ravioli, sage butter, toasted pine nuts", 22, "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=800&q=85&auto=format&fit=crop", "V", "G,D,E,N", ""], ["Spaghetti alle Vongole", "Clams, garlic, chilli, parsley, white wine", 24, "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=800&q=85&auto=format&fit=crop", "\ud83c\udf36", "G,S", ""], ["Pappardelle al Cinghiale", "Slow wild-boar rag\u00f9, pecorino, rosemary", 25, "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=800&q=85&auto=format&fit=crop", "", "G,D,E", ""], ["Risotto ai Funghi Porcini", "Carnaroli rice, porcini, taleggio, truffle oil", 24, "https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=800&q=85&auto=format&fit=crop", "V,GF", "D", ""]], "Secondi": [["Osso Buco alla Milanese", "Braised veal shank, saffron risotto, gremolata", 34, "https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=800&q=85&auto=format&fit=crop", "\u2605", "D", ""], ["Branzino al Forno", "Whole baked sea bass, fennel, taggiasca olives, citrus", 32, "https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=800&q=85&auto=format&fit=crop", "GF", "F", ""], ["Tagliata di Manzo", "Sliced dry-aged beef, rocket, parmigiano, rosemary jus", 36, "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=800&q=85&auto=format&fit=crop", "GF", "D", ""], ["Pollo al Mattone", "Brick-pressed chicken, lemon, herbs, roasted potatoes", 27, "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=85&auto=format&fit=crop", "GF", "", ""], ["Melanzane alla Parmigiana", "Layered aubergine, tomato, mozzarella, basil", 21, "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=800&q=85&auto=format&fit=crop", "V", "D", ""]], "Pizza & Forno": [["Margherita D.O.P.", "San Marzano tomato, fior di latte, basil, cold-pressed olive oil", 14, "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=85&auto=format&fit=crop", "V", "G,D", ""], ["Diavola", "Spicy salami, 'nduja, honey, mozzarella", 17, "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=85&auto=format&fit=crop", "\ud83c\udf36", "G,D", ""], ["Focaccia della Villa", "Rosemary, sea salt, burrata, mortadella", 15, "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=85&auto=format&fit=crop", "", "G,D", ""]], "Dolci": [["Tiramis\u00f9 Classico", "Espresso-soaked savoiardi, mascarpone, cocoa", 11, "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800&q=85&auto=format&fit=crop", "\u2605", "G,D,E", ""], ["Panna Cotta", "Vanilla bean, amarena cherries, almond tuile", 10, "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800&q=85&auto=format&fit=crop", "V,GF", "D,N", ""], ["Affogato Bellora", "Vanilla gelato, double espresso, amaretti crumb", 8, "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=85&auto=format&fit=crop", "V", "D,N", ""]], "Vini & Aperitivi": [["Chianti Classico Riserva", "Tuscany \u2014 cherry, herbs, soft tannins, glass", 12, "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=800&q=85&auto=format&fit=crop", "", "", ""], ["Pinot Grigio Alto Adige", "Crisp pear and white flowers, glass", 10, "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=800&q=85&auto=format&fit=crop", "", "", ""], ["Negroni della Villa", "Barrel-rested gin, campari, antica formula, orange oils", 14, "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=800&q=85&auto=format&fit=crop", "", "", ""], ["Spritz Bellora", "Prosecco, elderflower, lemon, basil", 12, "https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=800&q=85&auto=format&fit=crop", "", "", ""]]};let cat='All',filt='All';
+const cats=['All',...Object.keys(DATA)];
 document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c==='All'?'on':''}" onclick="setCat('${c}',this)">${c}</button>`).join('');
+const FILTERS=['All',"Chef's picks",'Vegetarian','Gluten-free','Spicy'];
+document.getElementById('filters').innerHTML=FILTERS.map(f=>`<button class="${f==='All'?'on':''}" onclick="setF('${f}',this)">${f}</button>`).join('');
 function setCat(c,b){cat=c;document.querySelectorAll('#cats button').forEach(x=>x.classList.toggle('on',x===b));render()}
-let num=0;
-function render(){const q=document.getElementById('q').value.toLowerCase();let h='';num=0;
+function setF(f,b){filt=f;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));render()}
+function matchF(d){const t=d[4];if(filt==='All')return true;
+ if(filt==="Chef's picks")return t.includes('★')||t.includes('Signature');
+ if(filt==='Vegetarian')return /(^|,)V(,|$)/.test(t);
+ if(filt==='Gluten-free')return t.includes('GF');
+ if(filt==='Spicy')return t.includes('🌶');return true}
+function badges(t){return t.split(',').filter(Boolean).map(x=>{
+ const label=x==='V'?'Vegetarian':x==='GF'?'Gluten-free option':x;
+ const soft=(x==='V'||x==='GF')?' soft':'';
+ return `<span class="badge${soft}">${label}</span>`}).join('')}
+function render(){const q=document.getElementById('q').value.toLowerCase();let h='';
 for(const[c,items]of Object.entries(DATA)){if(cat!=='All'&&cat!==c)continue;
-const list=items.filter(d=>(d[0]+' '+d[1]+' '+c).toLowerCase().includes(q));if(!list.length)continue;
-h+=`<section class="sec"><h2>${c}</h2>`+list.map(d=>{num++;return dishHTML(d,c,num)}).join('')+'</section>';}
-document.getElementById('menu').innerHTML=h||'<p class="none">No dishes found.</p>';}
+const list=items.filter(d=>(d[0]+' '+d[1]+' '+c).toLowerCase().includes(q)&&matchF(d));if(!list.length)continue;
+h+=`<section class="sec"><h2>${c}</h2>`+list.map(d=>`<article class="dish">
+<img src="${d[3]}" alt="" loading="lazy" onerror="this.style.display='none'">
+<div>${badges(d[4])}<br><b>${d[0]}</b><div class="desc">${d[1]}</div>
+${d[6]?`<div class="pair">Pairs with ${d[6]}</div>`:''}
+${d[5]?`<div class="meta">Allergens: ${d[5]}</div>`:''}</div>
+<div class="price">€${d[2].toFixed(2)}</div></article>`).join('')+'</section>';}
+document.getElementById('menu').innerHTML=h||'<p style="text-align:center;color:var(--muted)">No dishes match — try clearing search or filters.</p>';}
 render();
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// gentle parallax on hero
+const hero=document.querySelector('.hero');
+if(hero&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ addEventListener('scroll',()=>{const y=Math.min(scrollY,600);hero.style.transform=`translateY(${y*.12}px) scale(1.04)`},{passive:true});}
 </script></body></html>
