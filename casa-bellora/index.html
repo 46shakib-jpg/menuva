@@ -128,11 +128,100 @@ sec.querySelectorAll('.dish').forEach(d=>{const ok=d.dataset.search.includes(q)&
 sec.style.display=shown?'block':'none';if(shown)any=true});
 document.getElementById('empty').hidden=any}
 </script>
+<!-- Menuva reservation modal -->
+<script>
+/* Menuva reservation modal */
+(function(){
+"use strict";
+var CFG={"name": "Casa Bellora", "whatsapp": "35621452210", "email": "reservations@casabellora.com", "times": ["12:00", "12:30", "13:00", "13:30", "14:00", "14:30", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00", "21:30", "22:00", "22:30"]}, MSG={"en": "Hello! I would like to reserve a table at {r} on {d} at {t} for {g}. Please let me know if this is available. Thank you!", "it": "Buongiorno! Vorrei prenotare un tavolo da {r} il {d} alle {t} per {g}. Potete confermarmi la disponibilità? Grazie!", "mt": "Hello! Nixtieq nirriżerva mejda f'{r} nhar {d} fil-{t} għal {g}. Tistgħu tikkonfermaw jekk hix disponibbli? Grazzi!", "fr": "Bonjour ! Je souhaite réserver une table chez {r} le {d} à {t} pour {g}. Pouvez-vous me confirmer la disponibilité ? Merci !", "de": "Guten Tag! Ich möchte bei {r} am {d} um {t} einen Tisch für {g} reservieren. Bitte teilen Sie mir mit, ob dies möglich ist. Vielen Dank!", "es": "¡Hola! Quisiera reservar una mesa en {r} el {d} a las {t} para {g}. ¿Podrían confirmarme si está disponible? ¡Gracias!", "zh": "您好！我想预订 {r} {d} {t} {g} 的餐桌。请告知是否还有位置，谢谢！", "ja": "こんにちは。{r}で{d} {t}に{g}のテーブルを予約したいです。空きがあるかご確認いただけますか。ありがとうございます。", "ru": "Здравствуйте! Я хотел(а) бы забронировать столик в {r} {d} в {t} на {g}. Подскажите, пожалуйста, доступно ли это время. Спасибо!", "pl": "Dzień dobry! Chciałbym/Chciałabym zarezerwować stolik w {r} w dniu {d} o {t} dla {g}. Proszę o informację, czy termin jest dostępny. Dziękuję!"}, NAME_LINE={"en": "Name: {n}", "it": "Nome: {n}", "mt": "Isem: {n}", "fr": "Nom : {n}", "de": "Name: {n}", "es": "Nombre: {n}", "zh": "姓名：{n}", "ja": "名前：{n}", "ru": "Имя: {n}", "pl": "Imię: {n}"}, LOCALES={"en": "en-GB", "it": "it-IT", "mt": "mt-MT", "fr": "fr-FR", "de": "de-DE", "es": "es-ES", "zh": "zh-CN", "ja": "ja-JP", "ru": "ru-RU", "pl": "pl-PL"};
+var css=document.createElement('style');css.textContent="\n.mv-reserve-backdrop{position:fixed;inset:0;z-index:10050;background:rgba(24,10,8,.58);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:flex-end;justify-content:center;padding:0;opacity:0;visibility:hidden;transition:opacity .38s cubic-bezier(.22,1,.36,1),visibility 0s linear .38s}\n.mv-reserve-backdrop.mv-open{opacity:1;visibility:visible;transition:opacity .38s cubic-bezier(.22,1,.36,1)}\n.mv-reserve-panel{position:relative;width:min(560px,100%);max-height:94dvh;overflow-y:auto;background:#fffdf8;color:#33211d;border-radius:26px 26px 0 0;box-shadow:0 -18px 60px rgba(0,0,0,.35);transform:translateY(46px) scale(.985);transition:transform .5s cubic-bezier(.22,1,.36,1);font-family:system-ui,-apple-system,sans-serif}\n.mv-reserve-backdrop.mv-open .mv-reserve-panel{transform:none}\n.mv-reserve-panel::before{content:\"\";display:block;height:9px;border-radius:26px 26px 0 0;background:#d9be8c}\n.mv-reserve-head{background:#7c541f;color:#fff;padding:22px 54px 20px 24px;position:relative}\n.mv-reserve-head h2{margin:0 0 5px;font-size:27px;line-height:1.12;letter-spacing:.01em}\n.mv-reserve-head p{margin:0;color:rgba(255,255,255,.9);font-size:14.5px;line-height:1.45}\n.mv-reserve-head .mv-reserve-hours{display:inline-block;margin-top:11px;background:rgba(255,255,255,.16);border:1px solid #d9be8c;color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}\n.mv-reserve-close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:#fff;font-size:24px;line-height:1;cursor:pointer;transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s}\n.mv-reserve-close:hover{background:rgba(255,255,255,.28);transform:rotate(90deg)}\n.mv-reserve-body{padding:20px 22px 26px}\n.mv-reserve-intro{margin:0 0 16px;color:#6d554d;font-size:15px;line-height:1.5}\n.mv-reserve-grid{display:grid;grid-template-columns:1.25fr 1fr .85fr;gap:11px}\n.mv-reserve-field{display:block}\n.mv-reserve-field span{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9a6a2f;margin:0 0 7px}\n.mv-reserve-field input,.mv-reserve-field select{width:100%;box-sizing:border-box;min-height:52px;border:1.5px solid #e4d5c8;border-radius:14px;background:#fff;color:#2d1b17;padding:0 12px;font:600 16px system-ui,-apple-system,sans-serif;outline:none;transition:border-color .25s,box-shadow .25s}\n.mv-reserve-field input:focus,.mv-reserve-field select:focus{border-color:#9a6a2f;box-shadow:0 0 0 4px #9a6a2f22}\n.mv-reserve-name{margin-top:13px}\n.mv-reserve-summary{margin-top:16px}\n.mv-reserve-summary textarea{width:100%;box-sizing:border-box;min-height:74px;resize:none;border:1.5px dashed #d9be8c;border-radius:14px;background:#fffaf0;color:#4a332b;padding:12px;font:500 14.5px/1.5 system-ui,-apple-system,sans-serif}\n.mv-reserve-actions{display:grid;gap:11px;margin-top:18px}\n.mv-reserve-actions a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:58px;border-radius:16px;text-decoration:none;font-weight:850;font-size:16.5px;letter-spacing:.01em;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,filter .25s}\n.mv-reserve-actions a:hover{transform:translateY(-2px);filter:brightness(1.04)}\n.mv-reserve-actions a:active{transform:scale(.98)}\n.mv-reserve-wa{background:#1faa55;color:#fff;box-shadow:0 12px 28px rgba(31,170,85,.32)}\n.mv-reserve-call{background:#9a6a2f;color:#fff;box-shadow:0 12px 28px #9a6a2f44}\n.mv-reserve-call b{font-size:17px;letter-spacing:.02em}\n.mv-reserve-mail{background:#fff;color:#9a6a2f;border:1.5px solid #9a6a2f}\n.mv-reserve-note{margin:14px 2px 0;text-align:center;color:#8a7168;font-size:13px;line-height:1.45}\nbody.mv-reserve-lock{overflow:hidden}\n@media(min-width:640px){.mv-reserve-backdrop{align-items:center;padding:22px}.mv-reserve-panel{border-radius:26px}.mv-reserve-panel::before{border-radius:26px 26px 0 0}}\n@media(max-width:430px){.mv-reserve-grid{grid-template-columns:1fr 1fr}.mv-reserve-grid .mv-reserve-field:first-child{grid-column:1/-1}.mv-reserve-head h2{font-size:24px}}\n@media(prefers-reduced-motion:reduce){.mv-reserve-backdrop,.mv-reserve-panel,.mv-reserve-close,.mv-reserve-actions a{transition:none!important}.mv-reserve-panel{transform:none}}\n";document.head.appendChild(css);
+var wrap=document.createElement('div');
+wrap.className='mv-reserve-backdrop';wrap.id='mv-reserve';wrap.hidden=true;
+wrap.innerHTML="<div class=\"mv-reserve-panel\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"mv-reserve-title\">\n<div class=\"mv-reserve-head\"><h2 id=\"mv-reserve-title\">Reserve your table</h2>\n<p>Casa Bellora<br>14 Villa Bellora Lane, Mdina</p>\n<span class=\"mv-reserve-hours\">Tue–Sun · 12:00–15:00 &amp; 18:30–23:00</span>\n<button type=\"button\" class=\"mv-reserve-close\" aria-label=\"Close\">&times;</button></div>\n<div class=\"mv-reserve-body\">\n<p class=\"mv-reserve-intro\">Choose your date, time and guests — we will prepare your message.</p>\n<div class=\"mv-reserve-grid\">\n<label class=\"mv-reserve-field\"><span>Date</span><input type=\"date\" data-mv-date required></label>\n<label class=\"mv-reserve-field\"><span>Time</span><select data-mv-time required><option value=\"12:00\">12:00</option><option value=\"12:30\">12:30</option><option value=\"13:00\">13:00</option><option value=\"13:30\">13:30</option><option value=\"14:00\">14:00</option><option value=\"14:30\">14:30</option><option value=\"18:30\">18:30</option><option value=\"19:00\">19:00</option><option value=\"19:30\">19:30</option><option value=\"20:00\">20:00</option><option value=\"20:30\">20:30</option><option value=\"21:00\">21:00</option><option value=\"21:30\">21:30</option><option value=\"22:00\">22:00</option><option value=\"22:30\">22:30</option></select></label>\n<label class=\"mv-reserve-field\"><span>Guests</span><select data-mv-guests><option value=\"1\">1</option><option value=\"2\" selected>2</option><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option><option value=\"8\">8</option><option value=\"9\">9</option><option value=\"10\">10</option><option value=\"11\">11</option><option value=\"12\">12</option></select></label>\n</div>\n<label class=\"mv-reserve-field mv-reserve-name\"><span>Your name (optional)</span><input type=\"text\" data-mv-name placeholder=\"Your name\" autocomplete=\"name\"></label>\n<label class=\"mv-reserve-field mv-reserve-summary\"><span>Your reservation</span><textarea data-mv-summary readonly></textarea></label>\n<div class=\"mv-reserve-actions\">\n<a class=\"mv-reserve-wa\" data-mv-whatsapp target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/35621452210\"><span>Send on WhatsApp</span></a>\n<a class=\"mv-reserve-call\" href=\"tel:+35621452210\"><span>Call</span><b>+356 2145 2210</b></a><a class=\"mv-reserve-mail\" data-mv-email href=\"mailto:reservations@casabellora.com\"><span>Email reservation</span></a>\n</div>\n<p class=\"mv-reserve-note\">Call to reserve</p>\n</div></div>";
+document.body.appendChild(wrap);
+var panel=wrap.querySelector('.mv-reserve-panel');
+var dateEl=wrap.querySelector('[data-mv-date]'),timeEl=wrap.querySelector('[data-mv-time]'),
+    guestsEl=wrap.querySelector('[data-mv-guests]'),nameEl=wrap.querySelector('[data-mv-name]'),
+    summaryEl=wrap.querySelector('[data-mv-summary]'),waEl=wrap.querySelector('[data-mv-whatsapp]'),
+    mailEl=wrap.querySelector('[data-mv-email]'),closeEl=wrap.querySelector('.mv-reserve-close');
+var lastFocus=null,initialised=false;
+function lang(){var l=(document.documentElement.lang||'en').slice(0,2);return MSG[l]?l:'en'}
+function todayStr(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function guestPhrase(n,l){
+  if(l==='ru'){var m=n%10,h=n%100;return n+' '+((m===1&&h!==11)?'гостя':((m>=2&&m<=4&&(h<12||h>14))?'гостя':'гостей'))}
+  var one={en:'1 guest',it:'1 ospite',mt:'mistieden wieħed',fr:'1 convive',de:'1 Gast',es:'1 comensal',zh:'1位客人',ja:'1名',pl:'1 osoby'};
+  var many={en:'{n} guests',it:'{n} ospiti',mt:'{n} mistednin',fr:'{n} convives',de:'{n} Gäste',es:'{n} comensales',zh:'{n}位客人',ja:'{n}名',pl:'{n} osób'};
+  return n===1?one[l]:many[l].replace('{n}',n);
+}
+function message(){
+  var l=lang(),d=dateEl.value?new Date(dateEl.value+'T12:00:00'):new Date();
+  var ds;try{ds=new Intl.DateTimeFormat(LOCALES[l]||'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){ds=dateEl.value}
+  var msg=MSG[l].replace('{r}',CFG.name).replace('{d}',ds).replace('{t}',timeEl.value)
+    .replace('{g}',guestPhrase(parseInt(guestsEl.value,10)||2,l));
+  var nm=nameEl.value.trim();
+  if(nm)msg+='\n'+NAME_LINE[l].replace('{n}',nm);
+  return msg;
+}
+function update(){
+  var msg=message();summaryEl.value=msg;
+  if(waEl)waEl.href='https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(msg);
+  if(mailEl)mailEl.href='mailto:'+CFG.email+'?subject='+encodeURIComponent('Reservation at '+CFG.name)+'&body='+encodeURIComponent(msg);
+  var closeLabels={en:'Close',it:'Chiudi',mt:'Agħlaq',fr:'Fermer',de:'Schließen',es:'Cerrar',zh:'关闭',ja:'閉じる',ru:'Закрыть',pl:'Zamknij'};
+  closeEl.setAttribute('aria-label',closeLabels[lang()]||'Close');
+}
+function defaults(){
+  var now=new Date();dateEl.min=todayStr(now);
+  if(!dateEl.value||dateEl.value<dateEl.min)dateEl.value=todayStr(now);
+  if(!initialised){
+    var want=CFG.times.indexOf('19:30')>=0?'19:30':CFG.times[Math.min(2,CFG.times.length-1)];
+    timeEl.value=want;initialised=true;
+  }
+}
+function open(ev){
+  if(ev)ev.preventDefault();
+  lastFocus=document.activeElement;defaults();update();
+  wrap.hidden=false;
+  requestAnimationFrame(function(){requestAnimationFrame(function(){wrap.classList.add('mv-open')})});
+  document.body.classList.add('mv-reserve-lock');
+  setTimeout(function(){closeEl.focus()},80);
+}
+function close(){
+  wrap.classList.remove('mv-open');document.body.classList.remove('mv-reserve-lock');
+  setTimeout(function(){wrap.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()},400);
+}
+document.querySelectorAll('a.reserve,[data-mv-reserve-open]').forEach(function(a){
+  a.setAttribute('aria-haspopup','dialog');a.addEventListener('click',open);
+});
+closeEl.addEventListener('click',close);
+wrap.addEventListener('click',function(e){if(e.target===wrap)close()});
+document.addEventListener('keydown',function(e){
+  if(wrap.hidden)return;
+  if(e.key==='Escape')close();
+  if(e.key==='Tab'){
+    var f=panel.querySelectorAll('button,a[href],input,select,textarea');
+    var list=[].filter.call(f,function(el){return !el.disabled&&el.offsetParent!==null});
+    if(!list.length)return;
+    var first=list[0],last=list[list.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  }
+});
+[dateEl,timeEl,guestsEl,nameEl].forEach(function(el){
+  el.addEventListener('input',update);el.addEventListener('change',update);
+});
+if(waEl)waEl.addEventListener('click',function(e){
+  if(!dateEl.value||!timeEl.value){e.preventDefault();(dateEl.value?timeEl:dateEl).focus();update()}
+});
+new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+defaults();update();
+})();
+</script>
+<!-- /Menuva reservation modal -->
 <script>
 /* Menuva category navigation — sticky scroll-spy bar */
 (function(){
 "use strict";
-var CFG={"cats": [["Antipasti", "#c0"], ["Fresh Pasta", "#c1"], ["Secondi", "#c2"], ["Pizza & Forno", "#c3"], ["Dolci", "#c4"], ["Vini & Aperitivi", "#c5"]], "bar": 5, "anchor": "nav.index"};
+var CFG={"cats": [["Antipasti", "#c0"], ["Fresh Pasta", "#c1"], ["Secondi", "#c2"], ["Pizza & Forno", "#c3"], ["Dolci", "#c4"], ["Vini & Aperitivi", "#c5"]], "bar": 5, "anchor": "nav.index", "theme": null, "pics": null, "foodPic": null, "barPic": null};
 var reduced=false;try{reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 var css=document.createElement('style');
 css.textContent=[
@@ -144,18 +233,18 @@ css.textContent=[
 ".mv-catnav-modes button.mv-on{background:#9a6a2f;color:#fff;box-shadow:0 5px 14px #9a6a2f55}",
 ".mv-catnav-scroll{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 94%,transparent)}",
 ".mv-modes{display:flex;gap:12px;width:min(760px,calc(100% - 32px));margin:20px auto;box-sizing:border-box}",
-".mv-modes button{position:relative;overflow:hidden;flex:1 1 0;min-height:78px;border-radius:22px;cursor:pointer;font:800 19px system-ui,-apple-system,sans-serif;letter-spacing:.07em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1),border-color .45s ease;animation:mvModeIn .7s cubic-bezier(.22,1,.36,1) both}",
+".mv-modes button{position:relative;overflow:hidden;flex:1 1 0;min-height:72px;border-radius:22px;cursor:pointer;font:800 19px system-ui,-apple-system,sans-serif;letter-spacing:.07em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1),border-color .45s ease;animation:mvModeIn .7s cubic-bezier(.22,1,.36,1) both}",
 ".mv-modes button:nth-child(2){animation-delay:.12s}",
 ".mv-modes .mv-mode-food{background:#fff;color:#9a6a2f;border:2px solid #9a6a2f55;box-shadow:0 10px 26px rgba(0,0,0,.08)}",
 ".mv-modes .mv-mode-bar{background:linear-gradient(135deg,#9a6a2f,#9a6a2fcc);color:#fff;border:2px solid #9a6a2f;box-shadow:0 14px 30px #9a6a2f44}",
-".mv-modes button .mv-mode-ico{font-size:26px;line-height:1;animation:mvModeFloat 2.8s cubic-bezier(.45,0,.55,1) infinite alternate}",
+".mv-modes button .mv-mode-ico{font-size:22px;line-height:1;animation:mvModeFloat 2.8s cubic-bezier(.45,0,.55,1) infinite alternate}",
 ".mv-modes button::after{content:'';position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);transition:left .8s cubic-bezier(.22,1,.36,1)}",
 "@media(hover:hover){.mv-modes button:hover{transform:translateY(-3px) scale(1.015)}.mv-modes button:hover::after{left:120%}}",
 ".mv-modes button:active{transform:scale(.97);transition-duration:.14s}",
 ".mv-modes button.mv-on{transform:translateY(-2px) scale(1.02);box-shadow:0 0 0 3px #9a6a2f33,0 16px 34px #9a6a2f44}",
 "@keyframes mvModeIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}",
 "@keyframes mvModeFloat{from{transform:translateY(0)}to{transform:translateY(-3px)}}",
-"@media(max-width:420px){.mv-modes button{font-size:16px;min-height:70px}.mv-modes button .mv-mode-ico{font-size:22px}.mv-catnav-modes button{padding:0 9px;font-size:11.5px}}",
+"@media(max-width:420px){.mv-modes button{font-size:16px;min-height:64px}.mv-modes button .mv-mode-ico{font-size:19px}.mv-catnav-modes button{padding:0 9px;font-size:11.5px}}",
 ".mv-catnav-scroll::-webkit-scrollbar{display:none}",
 ".mv-catnav-track{position:relative;display:flex;gap:4px;width:max-content;min-width:100%;justify-content:flex-start;padding:7px 12px;box-sizing:border-box}",
 "@media(min-width:900px){.mv-catnav-track{justify-content:center}}",
@@ -165,41 +254,81 @@ css.textContent=[
 "@media(hover:hover){.mv-catnav button:not(.mv-on):hover{color:#9a6a2f;transform:translateY(-1px)}}",
 ".mv-catnav button:active{transform:scale(.95);transition-duration:.14s}",
 ".mv-catnav button:focus-visible{outline:2px solid #9a6a2f;outline-offset:2px}",
-"@media(prefers-reduced-motion:reduce){body>nav.mv-catnav,body>nav.mv-catnav.mv-show,.mv-catnav-pill,.mv-catnav button,.mv-modes button,.mv-modes button .mv-mode-ico{transition:none!important;animation:none!important}}"
+".mv-catnav button,.mv-catnav-modes button{display:inline-flex;align-items:center;gap:6px}",
+".mv-cat-pic{width:20px;height:20px;flex:0 0 auto;border-radius:50%;object-fit:cover;border:1.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.26);display:inline-flex;align-items:center;justify-content:center;font-size:11px;background:#fff7e6;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}",
+".mv-catnav button.mv-on .mv-cat-pic,.mv-catnav-modes button.mv-on .mv-cat-pic{transform:scale(1.12);box-shadow:0 0 0 2px #E3C078,0 3px 8px rgba(0,0,0,.32)}",
+".mv-modes button .mv-mode-pic{width:38px;height:38px;flex:0 0 auto;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.28);animation:mvModeFloat 2.8s cubic-bezier(.45,0,.55,1) infinite alternate}",
+/* Da Pablo trattoria tablecloth, readability-first: gingham lives only on
+   thin edges/frames, never behind text. Bar is clean white/cream blur,
+   labels dark charcoal/red, active highlight solid deep red + gold ring. */
+"body>nav.mv-catnav.mv-gingham{background:rgba(255,252,246,.93);backdrop-filter:blur(14px) saturate(1.15);-webkit-backdrop-filter:blur(14px) saturate(1.15);border-bottom:1px solid rgba(179,13,29,.16);box-shadow:0 10px 28px rgba(120,20,20,.12);padding:6px 0}",
+"body>nav.mv-catnav.mv-gingham::before,body>nav.mv-catnav.mv-gingham::after{content:'';position:absolute;left:0;right:0;height:6px;pointer-events:none;background-color:#fff;background-image:linear-gradient(90deg,rgba(217,35,46,.62) 50%,transparent 50%),linear-gradient(rgba(217,35,46,.62) 50%,transparent 50%);background-size:12px 12px}",
+"body>nav.mv-catnav.mv-gingham::before{top:0}",
+"body>nav.mv-catnav.mv-gingham::after{bottom:0}",
+".mv-gingham .mv-catnav button{color:#3d2422;font-weight:700}",
+"@media(hover:hover){.mv-gingham .mv-catnav button:not(.mv-on):hover{color:#b30d1d}}",
+".mv-gingham .mv-catnav-modes{background:rgba(255,255,255,.88);border:1px solid rgba(179,13,29,.28);box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(120,20,20,.08)}",
+".mv-gingham .mv-catnav-modes button{color:#7a1218}",
+".mv-gingham .mv-catnav-pill,.mv-gingham .mv-catnav-modes button.mv-on{background-color:#b30d1d;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.92) 0 6px,rgba(255,255,255,0) 6px 12px);background-size:12px 4px;background-position:bottom;background-repeat:repeat-x;box-shadow:0 6px 18px rgba(179,13,29,.42),0 0 0 2px #E3C078}",
+".mv-gingham .mv-catnav button.mv-on,.mv-gingham .mv-catnav-modes button.mv-on{color:#fff;font-weight:800;text-shadow:none}",
+".mv-modes.mv-gingham{padding:14px;border-radius:28px;border:7px solid transparent;background-color:#fffdf8;background-image:linear-gradient(#fffdf8,#fffdf8),linear-gradient(90deg,rgba(217,35,46,.58) 50%,transparent 50%),linear-gradient(rgba(217,35,46,.58) 50%,transparent 50%);background-origin:padding-box,border-box,border-box;background-clip:padding-box,border-box,border-box;background-size:auto,18px 18px,18px 18px;box-shadow:0 14px 34px rgba(179,13,29,.15)}",
+".mv-modes.mv-gingham .mv-mode-food{background:#fff;color:#b30d1d;border:2px solid #d9232e;box-shadow:0 10px 26px rgba(120,20,20,.10)}",
+".mv-modes.mv-gingham .mv-mode-bar{background-color:#b30d1d;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.92) 0 7px,rgba(255,255,255,0) 7px 14px);background-size:14px 5px;background-position:bottom;background-repeat:repeat-x;color:#fff;border:2px solid #8f0a17;text-shadow:none}",
+".mv-modes.mv-gingham button.mv-on{box-shadow:0 0 0 3px #E3C078,0 16px 34px rgba(179,13,29,.34)}",
+"nav.cats .cat img{width:72px;height:72px;border-width:2px;margin-bottom:6px}",
+"nav.cats .cat span[style]{width:72px!important;height:72px!important;border-width:2px!important;font-size:26px!important;margin-bottom:6px!important}",
+"@media(prefers-reduced-motion:reduce){body>nav.mv-catnav,body>nav.mv-catnav.mv-show,.mv-catnav-pill,.mv-catnav button,.mv-modes button,.mv-modes button .mv-mode-ico,.mv-cat-pic,.mv-modes button .mv-mode-pic{transition:none!important;animation:none!important}}"
 ].join("");
 document.head.appendChild(css);
 
 var nav=document.createElement('nav');
-nav.className='mv-catnav';nav.setAttribute('aria-label','Menu categories');
+nav.className='mv-catnav'+(CFG.theme?' mv-'+CFG.theme:'');nav.setAttribute('aria-label','Menu categories');
+function picEl(src,cls){
+  if(!src)return null;
+  if(/^https?:/.test(src)){
+    var im=document.createElement('img');im.className=cls;im.src=src;im.alt='';
+    im.loading='lazy';im.setAttribute('aria-hidden','true');
+    im.onerror=function(){im.remove()};return im;
+  }
+  var sp=document.createElement('span');sp.className=cls;sp.setAttribute('aria-hidden','true');
+  sp.textContent=src;return sp;
+}
+function labelEl(text){var s=document.createElement('span');s.textContent=text;return s}
 var scroller=document.createElement('div');scroller.className='mv-catnav-scroll';
 var track=document.createElement('div');track.className='mv-catnav-track';
 var pill=document.createElement('span');pill.className='mv-catnav-pill';pill.setAttribute('aria-hidden','true');
 track.appendChild(pill);
 var btns=CFG.cats.map(function(c,i){
-  var b=document.createElement('button');b.type='button';b.textContent=c[0];
+  var b=document.createElement('button');b.type='button';
+  var p=picEl(CFG.pics&&CFG.pics[i],'mv-cat-pic');if(p)b.appendChild(p);
+  b.appendChild(labelEl(c[0]));
   b.dataset.i=i;b.onclick=function(){go(i)};
   track.appendChild(b);return b;
 });
 scroller.appendChild(track);
 /* Two big options: FOOD MENU / BAR — in the sticky bar and near the top. */
-function modeBtn(cls,label,idx){
+function modeBtn(cls,label,idx,pic){
   var b=document.createElement('button');b.type='button';b.className=cls;
-  b.textContent=label;b.onclick=function(){go(idx)};return b;
+  var p=picEl(pic,'mv-cat-pic');if(p)b.appendChild(p);
+  b.appendChild(labelEl(label));b.onclick=function(){go(idx)};return b;
 }
 var stickyModes=document.createElement('div');stickyModes.className='mv-catnav-modes';
-var stickyFood=modeBtn('mv-mode-food','Food menu',0);
-var stickyBar=modeBtn('mv-mode-bar','Bar',CFG.bar);
+var stickyFood=modeBtn('mv-mode-food','Food menu',0,CFG.foodPic);
+var stickyBar=modeBtn('mv-mode-bar','Bar',CFG.bar,CFG.barPic);
 stickyModes.appendChild(stickyFood);stickyModes.appendChild(stickyBar);
 nav.appendChild(stickyModes);nav.appendChild(scroller);
-var bigModes=document.createElement('div');bigModes.className='mv-modes';
-function bigBtn(cls,ico,label,idx){
+var bigModes=document.createElement('div');bigModes.className='mv-modes'+(CFG.theme?' mv-'+CFG.theme:'');
+function bigBtn(cls,ico,label,idx,pic){
   var b=document.createElement('button');b.type='button';b.className=cls;
-  var s=document.createElement('span');s.className='mv-mode-ico';s.setAttribute('aria-hidden','true');s.textContent=ico;
-  var t=document.createElement('span');t.textContent=label;
-  b.appendChild(s);b.appendChild(t);b.onclick=function(){go(idx)};return b;
+  var p=picEl(pic,'mv-mode-pic');
+  if(p){b.appendChild(p)}else{
+    var s=document.createElement('span');s.className='mv-mode-ico';s.setAttribute('aria-hidden','true');s.textContent=ico;
+    b.appendChild(s);
+  }
+  b.appendChild(labelEl(label));b.onclick=function(){go(idx)};return b;
 }
-var bigFood=bigBtn('mv-mode-food','🍽️','Food menu',0);
-var bigBar=bigBtn('mv-mode-bar','🍸','Bar',CFG.bar);
+var bigFood=bigBtn('mv-mode-food','🍽️','Food menu',0,CFG.foodPic);
+var bigBar=bigBtn('mv-mode-bar','🍸','Bar',CFG.bar,CFG.barPic);
 bigModes.appendChild(bigFood);bigModes.appendChild(bigBar);
 var anchor=CFG.anchor?document.querySelector(CFG.anchor):null;
 if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(bigModes,anchor);
@@ -331,95 +460,6 @@ place();spy();
 setTimeout(function(){place();spy()},450);
 })();
 </script>
-<!-- Menuva reservation modal -->
-<script>
-/* Menuva reservation modal */
-(function(){
-"use strict";
-var CFG={"name": "Casa Bellora", "whatsapp": "35621452210", "email": "reservations@casabellora.com", "times": ["12:00", "12:30", "13:00", "13:30", "14:00", "14:30", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00", "21:30", "22:00", "22:30"]}, MSG={"en": "Hello! I would like to reserve a table at {r} on {d} at {t} for {g}. Please let me know if this is available. Thank you!", "it": "Buongiorno! Vorrei prenotare un tavolo da {r} il {d} alle {t} per {g}. Potete confermarmi la disponibilità? Grazie!", "mt": "Hello! Nixtieq nirriżerva mejda f'{r} nhar {d} fil-{t} għal {g}. Tistgħu tikkonfermaw jekk hix disponibbli? Grazzi!", "fr": "Bonjour ! Je souhaite réserver une table chez {r} le {d} à {t} pour {g}. Pouvez-vous me confirmer la disponibilité ? Merci !", "de": "Guten Tag! Ich möchte bei {r} am {d} um {t} einen Tisch für {g} reservieren. Bitte teilen Sie mir mit, ob dies möglich ist. Vielen Dank!", "es": "¡Hola! Quisiera reservar una mesa en {r} el {d} a las {t} para {g}. ¿Podrían confirmarme si está disponible? ¡Gracias!", "zh": "您好！我想预订 {r} {d} {t} {g} 的餐桌。请告知是否还有位置，谢谢！", "ja": "こんにちは。{r}で{d} {t}に{g}のテーブルを予約したいです。空きがあるかご確認いただけますか。ありがとうございます。", "ru": "Здравствуйте! Я хотел(а) бы забронировать столик в {r} {d} в {t} на {g}. Подскажите, пожалуйста, доступно ли это время. Спасибо!", "pl": "Dzień dobry! Chciałbym/Chciałabym zarezerwować stolik w {r} w dniu {d} o {t} dla {g}. Proszę o informację, czy termin jest dostępny. Dziękuję!"}, NAME_LINE={"en": "Name: {n}", "it": "Nome: {n}", "mt": "Isem: {n}", "fr": "Nom : {n}", "de": "Name: {n}", "es": "Nombre: {n}", "zh": "姓名：{n}", "ja": "名前：{n}", "ru": "Имя: {n}", "pl": "Imię: {n}"}, LOCALES={"en": "en-GB", "it": "it-IT", "mt": "mt-MT", "fr": "fr-FR", "de": "de-DE", "es": "es-ES", "zh": "zh-CN", "ja": "ja-JP", "ru": "ru-RU", "pl": "pl-PL"};
-var css=document.createElement('style');css.textContent="\n.mv-reserve-backdrop{position:fixed;inset:0;z-index:10050;background:rgba(24,10,8,.58);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:flex-end;justify-content:center;padding:0;opacity:0;visibility:hidden;transition:opacity .38s cubic-bezier(.22,1,.36,1),visibility 0s linear .38s}\n.mv-reserve-backdrop.mv-open{opacity:1;visibility:visible;transition:opacity .38s cubic-bezier(.22,1,.36,1)}\n.mv-reserve-panel{position:relative;width:min(560px,100%);max-height:94dvh;overflow-y:auto;background:#fffdf8;color:#33211d;border-radius:26px 26px 0 0;box-shadow:0 -18px 60px rgba(0,0,0,.35);transform:translateY(46px) scale(.985);transition:transform .5s cubic-bezier(.22,1,.36,1);font-family:system-ui,-apple-system,sans-serif}\n.mv-reserve-backdrop.mv-open .mv-reserve-panel{transform:none}\n.mv-reserve-panel::before{content:\"\";display:block;height:9px;border-radius:26px 26px 0 0;background:#d9be8c}\n.mv-reserve-head{background:#7c541f;color:#fff;padding:22px 54px 20px 24px;position:relative}\n.mv-reserve-head h2{margin:0 0 5px;font-size:27px;line-height:1.12;letter-spacing:.01em}\n.mv-reserve-head p{margin:0;color:rgba(255,255,255,.9);font-size:14.5px;line-height:1.45}\n.mv-reserve-head .mv-reserve-hours{display:inline-block;margin-top:11px;background:rgba(255,255,255,.16);border:1px solid #d9be8c;color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}\n.mv-reserve-close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:#fff;font-size:24px;line-height:1;cursor:pointer;transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s}\n.mv-reserve-close:hover{background:rgba(255,255,255,.28);transform:rotate(90deg)}\n.mv-reserve-body{padding:20px 22px 26px}\n.mv-reserve-intro{margin:0 0 16px;color:#6d554d;font-size:15px;line-height:1.5}\n.mv-reserve-grid{display:grid;grid-template-columns:1.25fr 1fr .85fr;gap:11px}\n.mv-reserve-field{display:block}\n.mv-reserve-field span{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9a6a2f;margin:0 0 7px}\n.mv-reserve-field input,.mv-reserve-field select{width:100%;box-sizing:border-box;min-height:52px;border:1.5px solid #e4d5c8;border-radius:14px;background:#fff;color:#2d1b17;padding:0 12px;font:600 16px system-ui,-apple-system,sans-serif;outline:none;transition:border-color .25s,box-shadow .25s}\n.mv-reserve-field input:focus,.mv-reserve-field select:focus{border-color:#9a6a2f;box-shadow:0 0 0 4px #9a6a2f22}\n.mv-reserve-name{margin-top:13px}\n.mv-reserve-summary{margin-top:16px}\n.mv-reserve-summary textarea{width:100%;box-sizing:border-box;min-height:74px;resize:none;border:1.5px dashed #d9be8c;border-radius:14px;background:#fffaf0;color:#4a332b;padding:12px;font:500 14.5px/1.5 system-ui,-apple-system,sans-serif}\n.mv-reserve-actions{display:grid;gap:11px;margin-top:18px}\n.mv-reserve-actions a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:58px;border-radius:16px;text-decoration:none;font-weight:850;font-size:16.5px;letter-spacing:.01em;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,filter .25s}\n.mv-reserve-actions a:hover{transform:translateY(-2px);filter:brightness(1.04)}\n.mv-reserve-actions a:active{transform:scale(.98)}\n.mv-reserve-wa{background:#1faa55;color:#fff;box-shadow:0 12px 28px rgba(31,170,85,.32)}\n.mv-reserve-call{background:#9a6a2f;color:#fff;box-shadow:0 12px 28px #9a6a2f44}\n.mv-reserve-call b{font-size:17px;letter-spacing:.02em}\n.mv-reserve-mail{background:#fff;color:#9a6a2f;border:1.5px solid #9a6a2f}\n.mv-reserve-note{margin:14px 2px 0;text-align:center;color:#8a7168;font-size:13px;line-height:1.45}\nbody.mv-reserve-lock{overflow:hidden}\n@media(min-width:640px){.mv-reserve-backdrop{align-items:center;padding:22px}.mv-reserve-panel{border-radius:26px}.mv-reserve-panel::before{border-radius:26px 26px 0 0}}\n@media(max-width:430px){.mv-reserve-grid{grid-template-columns:1fr 1fr}.mv-reserve-grid .mv-reserve-field:first-child{grid-column:1/-1}.mv-reserve-head h2{font-size:24px}}\n@media(prefers-reduced-motion:reduce){.mv-reserve-backdrop,.mv-reserve-panel,.mv-reserve-close,.mv-reserve-actions a{transition:none!important}.mv-reserve-panel{transform:none}}\n";document.head.appendChild(css);
-var wrap=document.createElement('div');
-wrap.className='mv-reserve-backdrop';wrap.id='mv-reserve';wrap.hidden=true;
-wrap.innerHTML="<div class=\"mv-reserve-panel\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"mv-reserve-title\">\n<div class=\"mv-reserve-head\"><h2 id=\"mv-reserve-title\">Reserve your table</h2>\n<p>Casa Bellora<br>14 Villa Bellora Lane, Mdina</p>\n<span class=\"mv-reserve-hours\">Tue–Sun · 12:00–15:00 &amp; 18:30–23:00</span>\n<button type=\"button\" class=\"mv-reserve-close\" aria-label=\"Close\">&times;</button></div>\n<div class=\"mv-reserve-body\">\n<p class=\"mv-reserve-intro\">Choose your date, time and guests — we will prepare your message.</p>\n<div class=\"mv-reserve-grid\">\n<label class=\"mv-reserve-field\"><span>Date</span><input type=\"date\" data-mv-date required></label>\n<label class=\"mv-reserve-field\"><span>Time</span><select data-mv-time required><option value=\"12:00\">12:00</option><option value=\"12:30\">12:30</option><option value=\"13:00\">13:00</option><option value=\"13:30\">13:30</option><option value=\"14:00\">14:00</option><option value=\"14:30\">14:30</option><option value=\"18:30\">18:30</option><option value=\"19:00\">19:00</option><option value=\"19:30\">19:30</option><option value=\"20:00\">20:00</option><option value=\"20:30\">20:30</option><option value=\"21:00\">21:00</option><option value=\"21:30\">21:30</option><option value=\"22:00\">22:00</option><option value=\"22:30\">22:30</option></select></label>\n<label class=\"mv-reserve-field\"><span>Guests</span><select data-mv-guests><option value=\"1\">1</option><option value=\"2\" selected>2</option><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option><option value=\"8\">8</option><option value=\"9\">9</option><option value=\"10\">10</option><option value=\"11\">11</option><option value=\"12\">12</option></select></label>\n</div>\n<label class=\"mv-reserve-field mv-reserve-name\"><span>Your name (optional)</span><input type=\"text\" data-mv-name placeholder=\"Your name\" autocomplete=\"name\"></label>\n<label class=\"mv-reserve-field mv-reserve-summary\"><span>Your reservation</span><textarea data-mv-summary readonly></textarea></label>\n<div class=\"mv-reserve-actions\">\n<a class=\"mv-reserve-wa\" data-mv-whatsapp target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/35621452210\"><span>Send on WhatsApp</span></a>\n<a class=\"mv-reserve-call\" href=\"tel:+35621452210\"><span>Call</span><b>+356 2145 2210</b></a><a class=\"mv-reserve-mail\" data-mv-email href=\"mailto:reservations@casabellora.com\"><span>Email reservation</span></a>\n</div>\n<p class=\"mv-reserve-note\">Call to reserve</p>\n</div></div>";
-document.body.appendChild(wrap);
-var panel=wrap.querySelector('.mv-reserve-panel');
-var dateEl=wrap.querySelector('[data-mv-date]'),timeEl=wrap.querySelector('[data-mv-time]'),
-    guestsEl=wrap.querySelector('[data-mv-guests]'),nameEl=wrap.querySelector('[data-mv-name]'),
-    summaryEl=wrap.querySelector('[data-mv-summary]'),waEl=wrap.querySelector('[data-mv-whatsapp]'),
-    mailEl=wrap.querySelector('[data-mv-email]'),closeEl=wrap.querySelector('.mv-reserve-close');
-var lastFocus=null,initialised=false;
-function lang(){var l=(document.documentElement.lang||'en').slice(0,2);return MSG[l]?l:'en'}
-function todayStr(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function guestPhrase(n,l){
-  if(l==='ru'){var m=n%10,h=n%100;return n+' '+((m===1&&h!==11)?'гостя':((m>=2&&m<=4&&(h<12||h>14))?'гостя':'гостей'))}
-  var one={en:'1 guest',it:'1 ospite',mt:'mistieden wieħed',fr:'1 convive',de:'1 Gast',es:'1 comensal',zh:'1位客人',ja:'1名',pl:'1 osoby'};
-  var many={en:'{n} guests',it:'{n} ospiti',mt:'{n} mistednin',fr:'{n} convives',de:'{n} Gäste',es:'{n} comensales',zh:'{n}位客人',ja:'{n}名',pl:'{n} osób'};
-  return n===1?one[l]:many[l].replace('{n}',n);
-}
-function message(){
-  var l=lang(),d=dateEl.value?new Date(dateEl.value+'T12:00:00'):new Date();
-  var ds;try{ds=new Intl.DateTimeFormat(LOCALES[l]||'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){ds=dateEl.value}
-  var msg=MSG[l].replace('{r}',CFG.name).replace('{d}',ds).replace('{t}',timeEl.value)
-    .replace('{g}',guestPhrase(parseInt(guestsEl.value,10)||2,l));
-  var nm=nameEl.value.trim();
-  if(nm)msg+='\n'+NAME_LINE[l].replace('{n}',nm);
-  return msg;
-}
-function update(){
-  var msg=message();summaryEl.value=msg;
-  if(waEl)waEl.href='https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(msg);
-  if(mailEl)mailEl.href='mailto:'+CFG.email+'?subject='+encodeURIComponent('Reservation at '+CFG.name)+'&body='+encodeURIComponent(msg);
-  var closeLabels={en:'Close',it:'Chiudi',mt:'Agħlaq',fr:'Fermer',de:'Schließen',es:'Cerrar',zh:'关闭',ja:'閉じる',ru:'Закрыть',pl:'Zamknij'};
-  closeEl.setAttribute('aria-label',closeLabels[lang()]||'Close');
-}
-function defaults(){
-  var now=new Date();dateEl.min=todayStr(now);
-  if(!dateEl.value||dateEl.value<dateEl.min)dateEl.value=todayStr(now);
-  if(!initialised){
-    var want=CFG.times.indexOf('19:30')>=0?'19:30':CFG.times[Math.min(2,CFG.times.length-1)];
-    timeEl.value=want;initialised=true;
-  }
-}
-function open(ev){
-  if(ev)ev.preventDefault();
-  lastFocus=document.activeElement;defaults();update();
-  wrap.hidden=false;
-  requestAnimationFrame(function(){requestAnimationFrame(function(){wrap.classList.add('mv-open')})});
-  document.body.classList.add('mv-reserve-lock');
-  setTimeout(function(){closeEl.focus()},80);
-}
-function close(){
-  wrap.classList.remove('mv-open');document.body.classList.remove('mv-reserve-lock');
-  setTimeout(function(){wrap.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()},400);
-}
-document.querySelectorAll('a.reserve,[data-mv-reserve-open]').forEach(function(a){
-  a.setAttribute('aria-haspopup','dialog');a.addEventListener('click',open);
-});
-closeEl.addEventListener('click',close);
-wrap.addEventListener('click',function(e){if(e.target===wrap)close()});
-document.addEventListener('keydown',function(e){
-  if(wrap.hidden)return;
-  if(e.key==='Escape')close();
-  if(e.key==='Tab'){
-    var f=panel.querySelectorAll('button,a[href],input,select,textarea');
-    var list=[].filter.call(f,function(el){return !el.disabled&&el.offsetParent!==null});
-    if(!list.length)return;
-    var first=list[0],last=list[list.length-1];
-    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
-    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
-  }
-});
-[dateEl,timeEl,guestsEl,nameEl].forEach(function(el){
-  el.addEventListener('input',update);el.addEventListener('change',update);
-});
-if(waEl)waEl.addEventListener('click',function(e){
-  if(!dateEl.value||!timeEl.value){e.preventDefault();(dateEl.value?timeEl:dateEl).focus();update()}
-});
-new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-defaults();update();
-})();
-</script>
-<!-- /Menuva reservation modal -->
 <script>
 /* Menuva language switcher — 10 languages */
 (function(){
