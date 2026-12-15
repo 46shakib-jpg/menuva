@@ -101,6 +101,22 @@ textarea.paste:focus{border-color:var(--gold)}
 .smalllinks{display:flex;gap:8px;margin:12px}
 .smalllinks button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px 4px;font-size:14px;font-weight:800}
 nav{grid-template-columns:repeat(4,1fr)!important}
+.btn.edit{flex:1.4;background:var(--ink);color:#fff;font-size:17px;padding:16px}
+.btn.need{padding:16px}
+.homebtn .go{margin-left:auto;font-size:28px;opacity:.9}
+.hello{margin:16px 14px 0;font-size:15px;font-weight:800;color:var(--mut);letter-spacing:.4px;text-transform:uppercase}
+.sheetbg{position:fixed;inset:0;background:rgba(20,10,5,.55);z-index:40;display:none}
+.sheetbg.show{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom));z-index:41;transform:translateY(105%);transition:transform .25s;max-height:92vh;overflow:auto}
+.sheet.show{transform:none}
+.sheet h2{margin:0 0 4px;font-size:22px}.sheet .hint{color:var(--mut);font-size:14px;margin-bottom:12px}
+.fld{margin-bottom:12px}.fld label{display:block;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);margin-bottom:6px}
+.fld input,.fld select{width:100%;border:1.5px solid var(--line);border-radius:16px;padding:16px;font-size:18px;font-weight:700;background:#fffaf0;outline:none}
+.fld input:focus,.fld select:focus{border-color:var(--gold)}
+.fldrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet .bigbtn{padding:18px;font-size:18px}
+.delbtn{width:100%;border:0;background:transparent;color:var(--red);font-weight:800;font-size:15px;padding:14px}
+@media(min-width:700px){.sheet{max-width:680px;margin:auto}}
 @media(min-width:700px){main{max-width:680px;margin:auto}.stats,.search,.chips{max-width:680px;margin-left:auto;margin-right:auto}}
 </style>
 </head>
@@ -128,6 +144,23 @@ nav{grid-template-columns:repeat(4,1fr)!important}
   <button data-tab="night"><span>🌙</span>Night</button>
   <button data-tab="need"><span>🛒</span>Need List</button>
 </nav>
+<div class="sheetbg" id="sheetBg"></div>
+<div class="sheet" id="editSheet" role="dialog" aria-label="Edit item">
+  <h2 id="editTitle">✏️ Edit item</h2><div class="hint">Change, then tap Save. Easy.</div>
+  <div class="fld"><label>Item name</label><input id="eName"></div>
+  <div class="fldrow">
+    <div class="fld"><label id="eQtyLabel">Quantity now</label><input id="eQty" type="number" step="any" min="0" inputmode="decimal" placeholder="?"></div>
+    <div class="fld"><label>Unit</label><select id="eUnit"><option value="">pieces</option><option>kg</option><option>g</option><option>lt</option><option>pc</option><option>portion</option><option>box</option><option>bag</option></select></div>
+  </div>
+  <div class="fldrow">
+    <div class="fld"><label>Category</label><select id="eCat"><option>Vegetables</option><option>Fish</option><option>Pasta</option><option>Other</option><option>Kitchen</option></select></div>
+    <div class="fld"><label>Note</label><input id="eNote" placeholder="e.g. whole, cut"></div>
+  </div>
+  <button class="btn need" id="eNeed" style="width:100%">🛒 Add to need list</button>
+  <button class="bigbtn" id="eSave" style="background:var(--green);color:#fff">✓ Save</button>
+  <button class="bigbtn" id="eCancel" style="background:#f7ecd7;color:var(--ink)">Cancel</button>
+  <button class="delbtn" id="eDelete">Delete this item</button>
+</div>
 <div class="toast" id="toast"></div>
 <script>
 "use strict";
@@ -215,7 +248,7 @@ function card(it){
       '<div class="daygrid"><div class="daybox"><small>📦 Arrived</small>'+qtyControl(it,"a",d.a[it.id]||0)+
       '</div><div class="daybox"><small>🍽 Sold / used</small>'+qtyControl(it,"s",d.s[it.id]||0)+"</div></div>";
   }
-  h+='<div class="actions"><button class="btn need'+(it.need?" on":"")+'" data-need data-id="'+it.id+'">'+(it.need?"🛒 On need list ✓":"＋ Add to need list")+"</button></div></div>";
+  h+='<div class="actions"><button class="btn edit" data-edit data-id="'+it.id+'">✏️ Edit</button><button class="btn need'+(it.need?" on":"")+'" data-need data-id="'+it.id+'">'+(it.need?"🛒 Need ✓":"🛒 Need")+"</button></div></div>";
   return h;
 }
 function needText(){
@@ -428,10 +461,10 @@ function renderHome(){
   const mc=S.items.filter(it=>d.m[it.id]!=null).length;
   const nc=S.items.filter(it=>d.n[it.id]!=null).length;
   const modeBtn=(m,label)=>'<button data-fmode="'+m+'" class="'+(fastMode===m?"on":"")+'">'+label+"</button>";
-  let h='<div class="big3">'+
-    '<button class="homebtn morning" data-go="morning"><span class="ic">🌅</span><span><b>Morning Count</b><small>'+mc+" / "+total+' counted — tap to count</small></span></button>'+
-    '<button class="homebtn night" data-go="night"><span class="ic">🌙</span><span><b>Night Count</b><small>'+nc+" / "+total+' counted — tap to count</small></span></button>'+
-    '<button class="homebtn needb" data-go="need"><span class="ic">🛒</span><span><b>Need List</b><small>'+needItems().length+' items — send to boss / supplier</small></span></button></div>';
+  let h='<div class="hello">What do you want to do?</div><div class="big3">'+
+    '<button class="homebtn morning" data-go="morning"><span class="ic">🌅</span><span><b>Morning Count</b><small>'+mc+" / "+total+' counted — tap to count</small></span><span class="go">›</span></button>'+
+    '<button class="homebtn night" data-go="night"><span class="ic">🌙</span><span><b>Night Count</b><small>'+nc+" / "+total+' counted — tap to count</small></span><span class="go">›</span></button>'+
+    '<button class="homebtn needb" data-go="need"><span class="ic">🛒</span><span><b>Need List</b><small>'+needItems().length+' items — send to boss / supplier</small></span><span class="go">›</span></button></div>';
   h+='<div class="panel"><h2>⚡ Fast paste</h2>'+
     '<p style="color:var(--mut);font-size:14px;margin:0 0 10px">Write your note like always, paste it here. Only changed items needed.</p>'+
     '<div class="seg" style="grid-template-columns:1fr 1fr">'+modeBtn("m","🌅 For Morning")+modeBtn("n","🌙 For Night")+"</div>"+
@@ -511,11 +544,44 @@ $("view").addEventListener("click",e=>{
     const v=f==="m"?baseQty(it):currentQty(it);
     if(v==null){toast("Count it first ✏️");return}
     d[f][it.id]=v;save();refreshCard(same,it);toast("✓ "+it.name+" same");return}
+  const ed=e.target.closest("[data-edit]");
+  if(ed){const it=S.items.find(x=>x.id===ed.dataset.id);if(it)openEdit(it);return}
   const need=e.target.closest("[data-need]");
   if(need){const it=S.items.find(x=>x.id===need.dataset.id);it.need=!it.need;save();
     if(tab==="need"){render()}else{refreshCard(need,it)}
     toast(it.need?"🛒 "+it.name+" on need list":it.name+" removed from need");return}
 });
+
+/* ===== EDIT SHEET ===== */
+let editId=null,editNeed=false;
+function openEdit(it){
+  editId=it.id;editNeed=!!it.need;
+  $("editTitle").textContent="✏️ Edit — "+it.name;
+  $("eName").value=it.name;$("eUnit").value=it.unit||"";$("eCat").value=it.cat;$("eNote").value=it.note||"";
+  const q=currentQty(it);$("eQty").value=q==null?"":q;
+  $("eQtyLabel").textContent=tab==="morning"?"Morning quantity":"Quantity now";
+  paintEditNeed();
+  $("sheetBg").classList.add("show");$("editSheet").classList.add("show");
+}
+function paintEditNeed(){const b=$("eNeed");b.classList.toggle("on",editNeed);b.textContent=editNeed?"🛒 On need list ✓ (tap to remove)":"🛒 Add to need list"}
+function closeEdit(){$("sheetBg").classList.remove("show");$("editSheet").classList.remove("show");editId=null}
+$("sheetBg").onclick=closeEdit;
+$("eCancel").onclick=closeEdit;
+$("eNeed").onclick=()=>{editNeed=!editNeed;paintEditNeed()};
+$("eSave").onclick=()=>{
+  const it=S.items.find(x=>x.id===editId);if(!it){closeEdit();return}
+  const name=$("eName").value.trim();if(!name){toast("Write item name ✏️");return}
+  it.name=name;it.unit=$("eUnit").value;it.cat=$("eCat").value;it.note=$("eNote").value.trim();it.need=editNeed;
+  const d=day(),field=tab==="morning"?"m":"n",v=$("eQty").value===""?null:parseFloat($("eQty").value);
+  if(v==null||isNaN(v))delete d[field][it.id];else d[field][it.id]=Math.max(0,v);
+  if(it.seed==null&&v!=null)it.seed=v;
+  save();closeEdit();render();toast("✓ Saved "+it.name);
+};
+$("eDelete").onclick=()=>{
+  const it=S.items.find(x=>x.id===editId);if(!it){closeEdit();return}
+  if(!confirm("Delete "+it.name+"?"))return;
+  S.items=S.items.filter(x=>x.id!==it.id);save();closeEdit();render();toast("Deleted "+it.name);
+};
 /* Install prompt */
 document.querySelector("main").appendChild($("installBox"));
 let deferred=null;
