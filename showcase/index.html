@@ -47,23 +47,140 @@ footer{text-align:center;font-family:Arial,sans-serif;color:#8a775c;margin-top:3
 #cookieNotice button{background:#0e4f45;color:#fff;border:0;border-radius:999px;padding:9px 18px;font:inherit;font-weight:800;cursor:pointer;flex:none}
 @media(max-width:560px){#cookieNotice{border-radius:20px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){#cookieNotice{transition:none}}
-</style><style>/* mv-human */body{line-height:1.6}img{filter:saturate(.96)}</style></head><body><div class="wrap">
+</style><style>/* mv-human */body{line-height:1.6}img{filter:saturate(.96)}</style><style id="mv-satisfy-css">/* mv-satisfy: premium = less; calm feedback on every state */
+:root{--mv-ease:cubic-bezier(.22,1,.36,1);--mv-focus:#b8862b}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{text-rendering:optimizeLegibility}
+a,button,[role="button"],input,select,textarea,label.photobtn,.cat,.cats a,#catbar a,.catbar a,#langstrip button,.lang button,#globe,.reserve,.btn,.chip,.tap-photo,.tap{transition:transform .28s var(--mv-ease),box-shadow .28s var(--mv-ease),background-color .28s ease,color .28s ease,border-color .28s ease,opacity .28s ease,filter .28s ease}
+a:active,button:active,[role="button"]:active,label.photobtn:active,.cat:active,.reserve:active,.btn:active,.chip:active{transform:scale(.97);filter:brightness(.985)}
+.mv-pressed{transform:scale(.965)!important}
+.mv-opening{opacity:.76!important;pointer-events:none!important}
+.mv-state-pop{animation:mvPop .42s var(--mv-ease)}
+@keyframes mvPop{0%{transform:scale(.94)}55%{transform:scale(1.035)}100%{transform:scale(1)}}
+:focus-visible{outline:3px solid rgba(184,134,43,.48);outline-offset:3px}
+input,select,textarea{caret-color:#0e4f45}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#0e4f45!important;box-shadow:0 0 0 4px rgba(14,79,69,.13)}
+button:disabled{opacity:.55;transform:none!important;cursor:wait}
+img{transition:transform .65s var(--mv-ease),filter .45s ease,opacity .45s ease}
+.tag,.badge,.pill,.live,.eyebrow,.kicker{border-color:transparent!important;box-shadow:none!important}
+.card,.sample,.benefit,.step,.venue,.price,.item,.dish{border-color:rgba(80,60,30,.08)}
+.btn,.reserve,button.gold{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 22px rgba(35,25,10,.13)}
+.btn:active,.reserve:active,button.gold:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 3px 10px rgba(35,25,10,.14)}
+.mv-photo{cursor:zoom-in}
+#mvPhoto{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(12,14,13,.9);opacity:0;pointer-events:none;transition:opacity .32s ease}
+#mvPhoto.open{opacity:1;pointer-events:auto}
+#mvPhoto figure{margin:0;max-width:min(920px,100%);text-align:center;transform:translateY(10px) scale(.965);transition:transform .42s var(--mv-ease)}
+#mvPhoto.open figure{transform:none}
+#mvPhoto img{max-width:100%;max-height:86svh;object-fit:contain;border-radius:16px;background:#fff;box-shadow:0 28px 80px rgba(0,0,0,.42)}
+#mvPhoto figcaption{color:#fff;font:600 15px/1.45 system-ui,sans-serif;margin-top:12px;text-shadow:0 1px 8px #000}
+#mvPhoto button{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:#17211d;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.mv-shake{animation:mvShake .42s ease}
+@keyframes mvShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}55%{transform:translateX(5px)}80%{transform:translateX(-2px)}}
+@media(hover:hover) and (pointer:fine){
+ a.btn:hover,button:hover,.reserve:hover{transform:translateY(-1px);filter:brightness(1.025)}
+ .card:hover img,.sample:hover img,.item:hover img,.dish:hover img{transform:scale(1.018)}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style><style id="mv-satisfy-page">body{background:radial-gradient(720px 420px at 94% -8%,rgba(255,214,165,.22),transparent 62%),radial-gradient(680px 460px at -12% 42%,rgba(190,232,216,.16),transparent 62%),#fffaf0}
+.card,.price{border-color:rgba(120,90,40,.07);box-shadow:0 3px 10px rgba(60,45,20,.045),0 18px 42px rgba(60,45,20,.055)}
+.card:hover{transform:translateY(-3px)}
+.tag{letter-spacing:.11em}
+.live{font-family:Arial,sans-serif}
+</style></head><body><div class="wrap">
 <div class="top"><div class="logo">Menu<span>va</span></div><div class="live"><span class="dot"></span>Menus live now</div></div>
 <h1>Menus guests <em>enjoy reading.</em></h1>
-<p class="sub">Open any of these on your phone — that's exactly what your guests would see after scanning the QR code on the table.</p>
+<p class="sub">Open one on your phone — exactly what guests see after scanning.</p>
 <div class="grid">
-<article class="card"><img decoding="async" src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=1000&q=85&auto=format&fit=crop" alt="Italian pasta"><div class="body"><div class="tag">Premium Italian</div><h2>Casa Bellora</h2><p>An Italian villa table: handmade pasta, course by course.</p><a class="btn" href="/casa-bellora/">Open menu →</a></div></article>
-<article class="card"><img decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1000&q=85&auto=format&fit=crop" alt="Italian pizza"><div class="body"><div class="tag">Premium Italian</div><h2>Osteria Romano</h2><p>Chalkboard specials and handwritten notes, like the real thing.</p><a class="btn" href="/osteria-romano/">Open menu →</a></div></article>
-<article class="card"><img decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=1000&q=85&auto=format&fit=crop" alt="Seafood dish"><div class="body"><div class="tag">Luxury Seafood</div><h2>Marevento</h2><p>Today's catch by the water, in long scrolling rails.</p><a class="btn" href="/marevento/">Open menu →</a></div></article>
-<article class="card"><img decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000&q=85&auto=format&fit=crop" alt="Fine dining restaurant"><div class="body"><div class="tag">Fine Dining</div><h2>Artelier 27</h2><p>Course by course, quiet and unhurried.</p><a class="btn" href="/artelier-27/">Open menu →</a></div></article>
-<article class="card"><img decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1000&q=85&auto=format&fit=crop" alt="Mediterranean restaurant"><div class="body"><div class="tag">Fine Dining</div><h2>Noir &amp; Olive</h2><p>Olive-wood cooking, chef's picks first.</p><a class="btn" href="/noir-olive/">Open menu →</a></div></article>
-<article class="card"><img decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=1000&q=85&auto=format&fit=crop" alt="Pescebuono seafood"><div class="body"><div class="tag">Live Client Menu</div><h2>Pescebuono</h2><p>Our first live client — a seafood restaurant, guests scanning daily.</p><a class="btn" href="/pescebuono/">Open menu →</a></div></article>
-<article class="card"><img decoding="async" src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=1600&q=85&auto=format&fit=crop" alt="Tagliatelle with king prawns at Da Pablo Trattoria di Mare" loading="lazy" onerror="this.style.display='none'"><div class="body"><div class="tag">Live Client Menu</div><h2>Da Pablo Trattoria di Mare</h2><p>Fresh pasta and grilled fish in Valletta, in Da Pablo's own colours.</p><a class="btn" href="/da-pablo/">Open the Da Pablo menu →</a></div></article>
+<article class="card"><img decoding="async" src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=1000&q=85&auto=format&fit=crop" alt="Italian pasta"><div class="body"><div class="tag">Premium Italian</div><h2>Casa Bellora</h2><p>Handmade pasta, course by course.</p><a class="btn" href="/casa-bellora/">Open menu →</a></div></article>
+<article class="card"><img decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1000&q=85&auto=format&fit=crop" alt="Italian pizza"><div class="body"><div class="tag">Premium Italian</div><h2>Osteria Romano</h2><p>Chalkboard specials, handwritten notes.</p><a class="btn" href="/osteria-romano/">Open menu →</a></div></article>
+<article class="card"><img decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=1000&q=85&auto=format&fit=crop" alt="Seafood dish"><div class="body"><div class="tag">Luxury Seafood</div><h2>Marevento</h2><p>Today's catch, by the water.</p><a class="btn" href="/marevento/">Open menu →</a></div></article>
+<article class="card"><img decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000&q=85&auto=format&fit=crop" alt="Fine dining restaurant"><div class="body"><div class="tag">Fine Dining</div><h2>Artelier 27</h2><p>Quiet, course by course.</p><a class="btn" href="/artelier-27/">Open menu →</a></div></article>
+<article class="card"><img decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1000&q=85&auto=format&fit=crop" alt="Mediterranean restaurant"><div class="body"><div class="tag">Fine Dining</div><h2>Noir &amp; Olive</h2><p>Chef's picks first.</p><a class="btn" href="/noir-olive/">Open menu →</a></div></article>
+<article class="card"><img decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=1000&q=85&auto=format&fit=crop" alt="Pescebuono seafood"><div class="body"><div class="tag">Live Client Menu</div><h2>Pescebuono</h2><p>Our first live client.</p><a class="btn" href="/pescebuono/">Open menu →</a></div></article>
+<article class="card"><img decoding="async" src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=1600&q=85&auto=format&fit=crop" alt="Tagliatelle with king prawns at Da Pablo Trattoria di Mare" loading="lazy" onerror="this.style.display='none'"><div class="body"><div class="tag">Live menu</div><h2>Da Pablo Trattoria di Mare</h2><p>Fresh pasta and grilled fish in Valletta.</p><a class="btn" href="/da-pablo/">Open the Da Pablo menu →</a></div></article>
+<article class="card"><img decoding="async" src="https://imageproxy.wolt.com/assets/6af4054f92ebe73230e2bf3c" alt="Green Goddess Chicken Salad at Dr Juice" loading="lazy"><div class="body"><div class="tag">Live menu</div><h2>Dr. Juice</h2><p>Fresh juices and natural food, in their language.</p><a class="btn" href="/dr-juice/">Open menu →</a></div></article>
 </div>
-<section class="price"><div class="tag">Simple pricing</div><p><b>€129 setup + €19/month</b><br>First month free. We build it, you approve it, it goes on your tables.</p>
+<section class="price"><div class="tag">Simple pricing</div><p><b>€129 setup + €19/month</b><br>First month free. We build it; you approve it.</p>
 <a class="btn" href="mailto:getmenuva@gmail.com?subject=I%20want%20a%20Menuva%20menu">Ask Menuva to build yours</a></section>
 <footer>Menu by Menuva · getmenuva.com<p style="text-align:center"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p></footer>
 </div><div id="cookieNotice" role="region" aria-label="Cookie notice"><span>🍪 No tracking cookies. We only save your language choice in your browser. <a href="/privacy/">Privacy</a></span><button type="button" id="cookieOk">OK</button></div>
 <script>(function(){try{if(localStorage.getItem('menuva-cookie-ok'))return;}catch(e){}var n=document.getElementById('cookieNotice');setTimeout(function(){n.classList.add('show')},700);document.getElementById('cookieOk').onclick=function(){try{localStorage.setItem('menuva-cookie-ok','1')}catch(e){}n.classList.remove('show');setTimeout(function(){n.remove()},550);};})();</script>
-</body></html>
-<article class="card"><img decoding="async" src="https://imageproxy.wolt.com/assets/6af4054f92ebe73230e2bf3c" alt="Green Goddess Chicken Salad at Dr Juice" loading="lazy"><div class="body"><div class="tag">Live menu</div><h2>Dr. Juice</h2><p>Natural good food, fresh juices, smoothies and protein shakes — cinematic green and watermelon-pink menu in 10 languages.</p><a class="btn" href="/dr-juice/">Open menu →</a></div></article>
+<script id="mv-satisfy-js">/* mv-satisfy */
+(function(){
+'use strict';
+var interactive='a,button,[role="button"],label.photobtn,.cat,.chip,.reserve,.btn,#globe';
+function pop(el){if(!el)return;el.classList.remove('mv-state-pop');void el.offsetWidth;el.classList.add('mv-state-pop');setTimeout(function(){el.classList.remove('mv-state-pop')},460)}
+document.addEventListener('pointerdown',function(e){
+ var el=e.target.closest&&e.target.closest(interactive+',img');
+ if(!el)return;el.classList.add('mv-pressed');
+ var clear=function(){setTimeout(function(){el.classList.remove('mv-pressed')},130);document.removeEventListener('pointerup',clear);document.removeEventListener('pointercancel',clear)};
+ document.addEventListener('pointerup',clear);document.addEventListener('pointercancel',clear);
+},{passive:true});
+document.addEventListener('click',function(e){
+ var el=e.target.closest&&e.target.closest('a,button,[role="button"]');
+ if(!el)return;
+ var href=(el.getAttribute&&el.getAttribute('href'))||'';
+ var label=((el.className||'')+' '+(el.id||'')+' '+(el.textContent||'')).toLowerCase();
+ if(/^mailto:/i.test(href)||el.classList.contains('reserve')||/reserve|order now|bolt|wolt/.test(label)){
+  el.classList.add('mv-opening');el.setAttribute('aria-busy','true');
+  setTimeout(function(){el.classList.remove('mv-opening');el.removeAttribute('aria-busy')},1100);
+ }
+ if(el.matches('[data-lang],#langstrip button,.lang button,#globe,.cat,.cats a,#catbar a,.catbar a,.chip'))pop(el);
+ var lang=el.getAttribute&&el.getAttribute('data-lang');
+ if(lang){try{localStorage.setItem('menuva-lang',lang);localStorage.setItem('mvLang',lang);localStorage.setItem('djlang',lang)}catch(err){}}
+},true);
+/* Dr Juice used its own key: bridge it to the shared remembered language. */
+try{
+ var shared=localStorage.getItem('menuva-lang')||localStorage.getItem('mvLang');
+ if(shared&&document.querySelector('[data-lang="'+shared+'"]')&&localStorage.getItem('djlang')!==shared){
+  localStorage.setItem('djlang',shared);
+  var langBtn=document.querySelector('#langtrack [data-lang="'+shared+'"],[data-lang="'+shared+'"]');
+  if(langBtn)setTimeout(function(){langBtn.click()},0);
+ }
+}catch(err){}
+/* Calm full-screen dish photo, only where the page has no photo viewer of its own. */
+var overlay=document.createElement('div');overlay.id='mvPhoto';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Dish photo');
+overlay.innerHTML='<button type="button" aria-label="Close">×</button><figure><img alt=""><figcaption></figcaption></figure>';
+document.body.appendChild(overlay);
+var oImg=overlay.querySelector('img'),oCap=overlay.querySelector('figcaption'),lastFocus=null,oldOverflow='';
+function closePhoto(){overlay.classList.remove('open');document.body.style.overflow=oldOverflow;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+overlay.addEventListener('click',function(e){if(e.target===overlay||e.target.closest('button'))closePhoto()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.classList.contains('open'))closePhoto()});
+document.addEventListener('click',function(e){
+ var img=e.target.closest&&e.target.closest('img');
+ if(!img||overlay.contains(img))return;
+ if(img.closest('a,button,header,.hero,#langstrip,.cats,#catbar,.catbar,.photo-wrap,.ph[data-full],#cookieNotice'))return;
+ if(!img.closest('.item,.dish,.card,article'))return;
+ var src=img.currentSrc||img.src;if(!src)return;
+ e.preventDefault();lastFocus=img;oldOverflow=document.body.style.overflow;
+ oImg.src=src;oImg.alt=img.alt||'';oCap.textContent=img.alt||'';
+ overlay.classList.add('open');document.body.style.overflow='hidden';pop(img);
+ overlay.querySelector('button').focus({preventScroll:true});
+});
+document.querySelectorAll('.item img,.dish img,.card img,article img').forEach(function(img){
+ if(!img.closest('a,button,header,.hero,.cats,#catbar,.catbar'))img.classList.add('mv-photo');
+});
+/* Login: remember email only, autofill-friendly, Enter submits, clear state feedback. */
+var email=document.getElementById('email'),password=document.getElementById('password'),loginBtn=document.getElementById('loginbtn'),loginCard=document.getElementById('login'),msg=document.getElementById('msg');
+if(email&&password&&loginBtn){
+ email.setAttribute('inputmode','email');email.setAttribute('autocapitalize','none');email.setAttribute('spellcheck','false');email.setAttribute('autocomplete','username');
+ password.setAttribute('autocomplete','current-password');
+ var key='menuva-login-email:'+location.pathname;
+ try{var saved=localStorage.getItem(key);if(saved&&!email.value)email.value=saved}catch(err){}
+ setTimeout(function(){if(loginCard&&loginCard.offsetParent!==null)(email.value?password:email).focus({preventScroll:true})},250);
+ [email,password].forEach(function(field){field.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();loginBtn.click()}})});
+ loginBtn.addEventListener('click',function(){
+  try{if(email.value.trim())localStorage.setItem(key,email.value.trim())}catch(err){}
+  if(!email.value.trim()||!password.value)return;
+  var old=loginBtn.textContent;loginBtn.disabled=true;loginBtn.textContent='Opening…';loginBtn.setAttribute('aria-busy','true');
+  setTimeout(function(){if(loginCard&&loginCard.offsetParent!==null){loginBtn.textContent=old;loginBtn.removeAttribute('aria-busy');if(!msg||!msg.textContent)loginBtn.disabled=false}},3400);
+ });
+ if(msg&&loginCard&&window.MutationObserver){
+  new MutationObserver(function(){if(msg.textContent.trim()){loginCard.classList.remove('mv-shake');void loginCard.offsetWidth;loginCard.classList.add('mv-shake')}}).observe(msg,{childList:true,characterData:true,subtree:true});
+ }
+}
+})();
+</script></body></html>

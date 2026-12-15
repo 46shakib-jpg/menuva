@@ -1,6 +1,56 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Menuva Owner</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; connect-src 'self' https://heaeoopnoouhtwyjnmhz.supabase.co wss://heaeoopnoouhtwyjnmhz.supabase.co; font-src 'self' data:; base-uri 'self'; form-action 'self'; object-src 'none'"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<style>body{font-family:-apple-system,system-ui,sans-serif;margin:0;background:#fffaf0;color:#17302a}header{background:#0b4f45;color:#fff;padding:20px}header h1{margin:0;font-family:Georgia,serif}main{max-width:720px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px #0001}input,textarea{width:100%;padding:15px;margin:7px 0;border:1.5px solid #cfd8d2;border-radius:12px;font-size:17px;box-sizing:border-box}button{background:#0b4f45;color:#fff;border:0;padding:15px 20px;border-radius:13px;font-size:17px;font-weight:700;margin:6px 4px 6px 0;min-height:52px;cursor:pointer}.gold{background:#c9972f}.red{background:#b30d1d}.grey{background:#e8eeea;color:#17302a}.muted{color:#667}.dish{border-top:1px solid #eee;padding:14px 0}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chip{background:#eef4f1;color:#0b4f45;border:2px solid #cfe0d9;padding:13px 17px;border-radius:999px;font-size:16px;min-height:50px;margin:0}.chip.sel{background:#0b4f45;color:#fff}.photobtn{display:block;background:#c9972f;color:#fff;padding:18px;border-radius:14px;font-size:18px;font-weight:700;text-align:center;margin:8px 0;cursor:pointer}.thumb{width:64px;height:64px;object-fit:cover;border-radius:12px}.sold{color:#b30d1d;font-weight:800}.toggle{min-width:150px}</style></head>
-<body><header><h1>Menuva Owner</h1><p>Your menu — changes go live immediately.</p></header><main>
+<style>body{font-family:-apple-system,system-ui,sans-serif;margin:0;background:#fffaf0;color:#17302a}header{background:#0b4f45;color:#fff;padding:20px}header h1{margin:0;font-family:Georgia,serif}main{max-width:720px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px #0001}input,textarea{width:100%;padding:15px;margin:7px 0;border:1.5px solid #cfd8d2;border-radius:12px;font-size:17px;box-sizing:border-box}button{background:#0b4f45;color:#fff;border:0;padding:15px 20px;border-radius:13px;font-size:17px;font-weight:700;margin:6px 4px 6px 0;min-height:52px;cursor:pointer}.gold{background:#c9972f}.red{background:#b30d1d}.grey{background:#e8eeea;color:#17302a}.muted{color:#667}.dish{border-top:1px solid #eee;padding:14px 0}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chip{background:#eef4f1;color:#0b4f45;border:2px solid #cfe0d9;padding:13px 17px;border-radius:999px;font-size:16px;min-height:50px;margin:0}.chip.sel{background:#0b4f45;color:#fff}.photobtn{display:block;background:#c9972f;color:#fff;padding:18px;border-radius:14px;font-size:18px;font-weight:700;text-align:center;margin:8px 0;cursor:pointer}.thumb{width:64px;height:64px;object-fit:cover;border-radius:12px}.sold{color:#b30d1d;font-weight:800}.toggle{min-width:150px}</style><style id="mv-satisfy-css">/* mv-satisfy: premium = less; calm feedback on every state */
+:root{--mv-ease:cubic-bezier(.22,1,.36,1);--mv-focus:#b8862b}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{text-rendering:optimizeLegibility}
+a,button,[role="button"],input,select,textarea,label.photobtn,.cat,.cats a,#catbar a,.catbar a,#langstrip button,.lang button,#globe,.reserve,.btn,.chip,.tap-photo,.tap{transition:transform .28s var(--mv-ease),box-shadow .28s var(--mv-ease),background-color .28s ease,color .28s ease,border-color .28s ease,opacity .28s ease,filter .28s ease}
+a:active,button:active,[role="button"]:active,label.photobtn:active,.cat:active,.reserve:active,.btn:active,.chip:active{transform:scale(.97);filter:brightness(.985)}
+.mv-pressed{transform:scale(.965)!important}
+.mv-opening{opacity:.76!important;pointer-events:none!important}
+.mv-state-pop{animation:mvPop .42s var(--mv-ease)}
+@keyframes mvPop{0%{transform:scale(.94)}55%{transform:scale(1.035)}100%{transform:scale(1)}}
+:focus-visible{outline:3px solid rgba(184,134,43,.48);outline-offset:3px}
+input,select,textarea{caret-color:#0e4f45}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#0e4f45!important;box-shadow:0 0 0 4px rgba(14,79,69,.13)}
+button:disabled{opacity:.55;transform:none!important;cursor:wait}
+img{transition:transform .65s var(--mv-ease),filter .45s ease,opacity .45s ease}
+.tag,.badge,.pill,.live,.eyebrow,.kicker{border-color:transparent!important;box-shadow:none!important}
+.card,.sample,.benefit,.step,.venue,.price,.item,.dish{border-color:rgba(80,60,30,.08)}
+.btn,.reserve,button.gold{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 22px rgba(35,25,10,.13)}
+.btn:active,.reserve:active,button.gold:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 3px 10px rgba(35,25,10,.14)}
+.mv-photo{cursor:zoom-in}
+#mvPhoto{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(12,14,13,.9);opacity:0;pointer-events:none;transition:opacity .32s ease}
+#mvPhoto.open{opacity:1;pointer-events:auto}
+#mvPhoto figure{margin:0;max-width:min(920px,100%);text-align:center;transform:translateY(10px) scale(.965);transition:transform .42s var(--mv-ease)}
+#mvPhoto.open figure{transform:none}
+#mvPhoto img{max-width:100%;max-height:86svh;object-fit:contain;border-radius:16px;background:#fff;box-shadow:0 28px 80px rgba(0,0,0,.42)}
+#mvPhoto figcaption{color:#fff;font:600 15px/1.45 system-ui,sans-serif;margin-top:12px;text-shadow:0 1px 8px #000}
+#mvPhoto button{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:#17211d;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.mv-shake{animation:mvShake .42s ease}
+@keyframes mvShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}55%{transform:translateX(5px)}80%{transform:translateX(-2px)}}
+@media(hover:hover) and (pointer:fine){
+ a.btn:hover,button:hover,.reserve:hover{transform:translateY(-1px);filter:brightness(1.025)}
+ .card:hover img,.sample:hover img,.item:hover img,.dish:hover img{transform:scale(1.018)}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style><style id="mv-satisfy-page">body{background:radial-gradient(680px 420px at 96% -10%,rgba(255,214,165,.24),transparent 62%),radial-gradient(640px 460px at -14% 36%,rgba(190,232,216,.20),transparent 62%),#fffaf0;color:#17302a}
+header{background:transparent;color:#17302a;padding:26px 20px 4px;max-width:760px;margin:auto;box-sizing:border-box}
+header h1{font-family:Georgia,serif;font-weight:500;letter-spacing:-.02em;margin:0}
+header p{color:#66756d;margin:6px 0 0}
+main{padding-top:10px}
+.card{border:1px solid rgba(90,70,35,.07);box-shadow:0 3px 10px rgba(60,45,20,.045),0 18px 42px rgba(60,45,20,.055);border-radius:18px}
+#login{max-width:460px;margin:18px auto}
+#login h2{font-family:Georgia,serif;font-weight:500;font-size:30px;margin:4px 0 8px}
+#login button{width:100%;margin-top:10px}
+input,select,textarea{border-color:#ddd6c8;background:#fffefb}
+.chip{border-width:1px}
+.dish{border-top-color:rgba(90,70,35,.09)}
+#msg{min-height:1.45em;color:#8a3b2e;font-weight:600}
+</style></head>
+<body><header><h1>Menuva Owner</h1><p>Changes go live immediately.</p></header><main>
 <div class="card" id="login"><h2>Login</h2><input id="email" type="email" placeholder="Your email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button id="loginbtn" onclick="login()">Login</button><p id="msg" class="muted"></p></div>
 <div id="app" style="display:none">
 <div class="card"><div class="row"><h2 id="rname">Your restaurant</h2><button class="grey" onclick="logout()">Logout</button></div>
@@ -77,4 +127,79 @@ async function delDish(id){if(!confirm('Delete this item from your menu?'))retur
  const{error}=await sb.from('dishes').update({deleted:true}).eq('id',id);
  if(error)alert('Something went wrong. Please try again.');else{$('status').textContent='Deleted — live now.';await load()}}
 sb.auth.getSession().then(({data})=>{if(data.session)show()});
+</script><script id="mv-satisfy-js">/* mv-satisfy */
+(function(){
+'use strict';
+var interactive='a,button,[role="button"],label.photobtn,.cat,.chip,.reserve,.btn,#globe';
+function pop(el){if(!el)return;el.classList.remove('mv-state-pop');void el.offsetWidth;el.classList.add('mv-state-pop');setTimeout(function(){el.classList.remove('mv-state-pop')},460)}
+document.addEventListener('pointerdown',function(e){
+ var el=e.target.closest&&e.target.closest(interactive+',img');
+ if(!el)return;el.classList.add('mv-pressed');
+ var clear=function(){setTimeout(function(){el.classList.remove('mv-pressed')},130);document.removeEventListener('pointerup',clear);document.removeEventListener('pointercancel',clear)};
+ document.addEventListener('pointerup',clear);document.addEventListener('pointercancel',clear);
+},{passive:true});
+document.addEventListener('click',function(e){
+ var el=e.target.closest&&e.target.closest('a,button,[role="button"]');
+ if(!el)return;
+ var href=(el.getAttribute&&el.getAttribute('href'))||'';
+ var label=((el.className||'')+' '+(el.id||'')+' '+(el.textContent||'')).toLowerCase();
+ if(/^mailto:/i.test(href)||el.classList.contains('reserve')||/reserve|order now|bolt|wolt/.test(label)){
+  el.classList.add('mv-opening');el.setAttribute('aria-busy','true');
+  setTimeout(function(){el.classList.remove('mv-opening');el.removeAttribute('aria-busy')},1100);
+ }
+ if(el.matches('[data-lang],#langstrip button,.lang button,#globe,.cat,.cats a,#catbar a,.catbar a,.chip'))pop(el);
+ var lang=el.getAttribute&&el.getAttribute('data-lang');
+ if(lang){try{localStorage.setItem('menuva-lang',lang);localStorage.setItem('mvLang',lang);localStorage.setItem('djlang',lang)}catch(err){}}
+},true);
+/* Dr Juice used its own key: bridge it to the shared remembered language. */
+try{
+ var shared=localStorage.getItem('menuva-lang')||localStorage.getItem('mvLang');
+ if(shared&&document.querySelector('[data-lang="'+shared+'"]')&&localStorage.getItem('djlang')!==shared){
+  localStorage.setItem('djlang',shared);
+  var langBtn=document.querySelector('#langtrack [data-lang="'+shared+'"],[data-lang="'+shared+'"]');
+  if(langBtn)setTimeout(function(){langBtn.click()},0);
+ }
+}catch(err){}
+/* Calm full-screen dish photo, only where the page has no photo viewer of its own. */
+var overlay=document.createElement('div');overlay.id='mvPhoto';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Dish photo');
+overlay.innerHTML='<button type="button" aria-label="Close">×</button><figure><img alt=""><figcaption></figcaption></figure>';
+document.body.appendChild(overlay);
+var oImg=overlay.querySelector('img'),oCap=overlay.querySelector('figcaption'),lastFocus=null,oldOverflow='';
+function closePhoto(){overlay.classList.remove('open');document.body.style.overflow=oldOverflow;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+overlay.addEventListener('click',function(e){if(e.target===overlay||e.target.closest('button'))closePhoto()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.classList.contains('open'))closePhoto()});
+document.addEventListener('click',function(e){
+ var img=e.target.closest&&e.target.closest('img');
+ if(!img||overlay.contains(img))return;
+ if(img.closest('a,button,header,.hero,#langstrip,.cats,#catbar,.catbar,.photo-wrap,.ph[data-full],#cookieNotice'))return;
+ if(!img.closest('.item,.dish,.card,article'))return;
+ var src=img.currentSrc||img.src;if(!src)return;
+ e.preventDefault();lastFocus=img;oldOverflow=document.body.style.overflow;
+ oImg.src=src;oImg.alt=img.alt||'';oCap.textContent=img.alt||'';
+ overlay.classList.add('open');document.body.style.overflow='hidden';pop(img);
+ overlay.querySelector('button').focus({preventScroll:true});
+});
+document.querySelectorAll('.item img,.dish img,.card img,article img').forEach(function(img){
+ if(!img.closest('a,button,header,.hero,.cats,#catbar,.catbar'))img.classList.add('mv-photo');
+});
+/* Login: remember email only, autofill-friendly, Enter submits, clear state feedback. */
+var email=document.getElementById('email'),password=document.getElementById('password'),loginBtn=document.getElementById('loginbtn'),loginCard=document.getElementById('login'),msg=document.getElementById('msg');
+if(email&&password&&loginBtn){
+ email.setAttribute('inputmode','email');email.setAttribute('autocapitalize','none');email.setAttribute('spellcheck','false');email.setAttribute('autocomplete','username');
+ password.setAttribute('autocomplete','current-password');
+ var key='menuva-login-email:'+location.pathname;
+ try{var saved=localStorage.getItem(key);if(saved&&!email.value)email.value=saved}catch(err){}
+ setTimeout(function(){if(loginCard&&loginCard.offsetParent!==null)(email.value?password:email).focus({preventScroll:true})},250);
+ [email,password].forEach(function(field){field.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();loginBtn.click()}})});
+ loginBtn.addEventListener('click',function(){
+  try{if(email.value.trim())localStorage.setItem(key,email.value.trim())}catch(err){}
+  if(!email.value.trim()||!password.value)return;
+  var old=loginBtn.textContent;loginBtn.disabled=true;loginBtn.textContent='Opening…';loginBtn.setAttribute('aria-busy','true');
+  setTimeout(function(){if(loginCard&&loginCard.offsetParent!==null){loginBtn.textContent=old;loginBtn.removeAttribute('aria-busy');if(!msg||!msg.textContent)loginBtn.disabled=false}},3400);
+ });
+ if(msg&&loginCard&&window.MutationObserver){
+  new MutationObserver(function(){if(msg.textContent.trim()){loginCard.classList.remove('mv-shake');void loginCard.offsetWidth;loginCard.classList.add('mv-shake')}}).observe(msg,{childList:true,characterData:true,subtree:true});
+ }
+}
+})();
 </script></body></html>
