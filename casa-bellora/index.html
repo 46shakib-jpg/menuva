@@ -67,6 +67,46 @@ h1{font-size:58px;font-weight:500;margin:12px 0 4px;color:#7c541f}.tag{letter-sp
 p{line-height:1.65}
 article.dish{box-shadow:none}
 img{filter:saturate(.96)}
+</style><style id="mv-satisfy-css">/* mv-satisfy: premium = less; calm feedback on every state */
+:root{--mv-ease:cubic-bezier(.22,1,.36,1);--mv-focus:#b8862b}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{text-rendering:optimizeLegibility}
+a,button,[role="button"],input,select,textarea,label.photobtn,.cat,.cats a,#catbar a,.catbar a,#langstrip button,.lang button,#globe,.reserve,.btn,.chip,.tap-photo,.tap{transition:transform .28s var(--mv-ease),box-shadow .28s var(--mv-ease),background-color .28s ease,color .28s ease,border-color .28s ease,opacity .28s ease,filter .28s ease}
+a:active,button:active,[role="button"]:active,label.photobtn:active,.cat:active,.reserve:active,.btn:active,.chip:active{transform:scale(.97);filter:brightness(.985)}
+.mv-pressed{transform:scale(.965)!important}
+.mv-opening{opacity:.76!important;pointer-events:none!important}
+.mv-state-pop{animation:mvPop .42s var(--mv-ease)}
+@keyframes mvPop{0%{transform:scale(.94)}55%{transform:scale(1.035)}100%{transform:scale(1)}}
+:focus-visible{outline:3px solid rgba(184,134,43,.48);outline-offset:3px}
+input,select,textarea{caret-color:#0e4f45}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#0e4f45!important;box-shadow:0 0 0 4px rgba(14,79,69,.13)}
+button:disabled{opacity:.55;transform:none!important;cursor:wait}
+img{transition:transform .65s var(--mv-ease),filter .45s ease,opacity .45s ease}
+.tag,.badge,.pill,.live,.eyebrow,.kicker{border-color:transparent!important;box-shadow:none!important}
+.card,.sample,.benefit,.step,.venue,.price,.item,.dish{border-color:rgba(80,60,30,.08)}
+.btn,.reserve,button.gold{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 22px rgba(35,25,10,.13)}
+.btn:active,.reserve:active,button.gold:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 3px 10px rgba(35,25,10,.14)}
+.mv-photo{cursor:zoom-in}
+#mvPhoto{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(12,14,13,.9);opacity:0;pointer-events:none;transition:opacity .32s ease}
+#mvPhoto.open{opacity:1;pointer-events:auto}
+#mvPhoto figure{margin:0;max-width:min(920px,100%);text-align:center;transform:translateY(10px) scale(.965);transition:transform .42s var(--mv-ease)}
+#mvPhoto.open figure{transform:none}
+#mvPhoto img{max-width:100%;max-height:86svh;object-fit:contain;border-radius:16px;background:#fff;box-shadow:0 28px 80px rgba(0,0,0,.42)}
+#mvPhoto figcaption{color:#fff;font:600 15px/1.45 system-ui,sans-serif;margin-top:12px;text-shadow:0 1px 8px #000}
+#mvPhoto button{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:#17211d;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.mv-shake{animation:mvShake .42s ease}
+@keyframes mvShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}55%{transform:translateX(5px)}80%{transform:translateX(-2px)}}
+@media(hover:hover) and (pointer:fine){
+ a.btn:hover,button:hover,.reserve:hover{transform:translateY(-1px);filter:brightness(1.025)}
+ .card:hover img,.sample:hover img,.item:hover img,.dish:hover img{transform:scale(1.018)}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style><style id="mv-satisfy-page">.item,.dish,.card{box-shadow:0 2px 8px rgba(30,35,30,.045)}
+.tag,.badge,.pill{box-shadow:none!important}
+.reserve{letter-spacing:.045em}
 </style></head><body><main class="sheet pattern-printed"><header class="mast"><div class="crest">✦ VILLA · CUCINA · GIARDINO ✦</div>
 <h1>Casa Bellora</h1><div class="tag">Premium Italian Kitchen · Villa &amp; Garden</div><div class="live"><span class="dot"></span> Menu live · Kitchen open</div>
 <img decoding="async" class="hero" src="https://media.olimpinekarta.lt/olimpinekarta.lt/wp-content/uploads/2026/08/triufeliai-kodel-jie-tokie-brangus-ir-kaip-juos-atpazinti-768x768.png" alt="Casa Bellora signature pasta"></header>
@@ -806,4 +846,79 @@ setLang(cur);
 onLangScroll();
 })();
 </script>
-</body></html>
+<script id="mv-satisfy-js">/* mv-satisfy */
+(function(){
+'use strict';
+var interactive='a,button,[role="button"],label.photobtn,.cat,.chip,.reserve,.btn,#globe';
+function pop(el){if(!el)return;el.classList.remove('mv-state-pop');void el.offsetWidth;el.classList.add('mv-state-pop');setTimeout(function(){el.classList.remove('mv-state-pop')},460)}
+document.addEventListener('pointerdown',function(e){
+ var el=e.target.closest&&e.target.closest(interactive+',img');
+ if(!el)return;el.classList.add('mv-pressed');
+ var clear=function(){setTimeout(function(){el.classList.remove('mv-pressed')},130);document.removeEventListener('pointerup',clear);document.removeEventListener('pointercancel',clear)};
+ document.addEventListener('pointerup',clear);document.addEventListener('pointercancel',clear);
+},{passive:true});
+document.addEventListener('click',function(e){
+ var el=e.target.closest&&e.target.closest('a,button,[role="button"]');
+ if(!el)return;
+ var href=(el.getAttribute&&el.getAttribute('href'))||'';
+ var label=((el.className||'')+' '+(el.id||'')+' '+(el.textContent||'')).toLowerCase();
+ if(/^mailto:/i.test(href)||el.classList.contains('reserve')||/reserve|order now|bolt|wolt/.test(label)){
+  el.classList.add('mv-opening');el.setAttribute('aria-busy','true');
+  setTimeout(function(){el.classList.remove('mv-opening');el.removeAttribute('aria-busy')},1100);
+ }
+ if(el.matches('[data-lang],#langstrip button,.lang button,#globe,.cat,.cats a,#catbar a,.catbar a,.chip'))pop(el);
+ var lang=el.getAttribute&&el.getAttribute('data-lang');
+ if(lang){try{localStorage.setItem('menuva-lang',lang);localStorage.setItem('mvLang',lang);localStorage.setItem('djlang',lang)}catch(err){}}
+},true);
+/* Dr Juice used its own key: bridge it to the shared remembered language. */
+try{
+ var shared=localStorage.getItem('menuva-lang')||localStorage.getItem('mvLang');
+ if(shared&&document.querySelector('[data-lang="'+shared+'"]')&&localStorage.getItem('djlang')!==shared){
+  localStorage.setItem('djlang',shared);
+  var langBtn=document.querySelector('#langtrack [data-lang="'+shared+'"],[data-lang="'+shared+'"]');
+  if(langBtn)setTimeout(function(){langBtn.click()},0);
+ }
+}catch(err){}
+/* Calm full-screen dish photo, only where the page has no photo viewer of its own. */
+var overlay=document.createElement('div');overlay.id='mvPhoto';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Dish photo');
+overlay.innerHTML='<button type="button" aria-label="Close">×</button><figure><img alt=""><figcaption></figcaption></figure>';
+document.body.appendChild(overlay);
+var oImg=overlay.querySelector('img'),oCap=overlay.querySelector('figcaption'),lastFocus=null,oldOverflow='';
+function closePhoto(){overlay.classList.remove('open');document.body.style.overflow=oldOverflow;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+overlay.addEventListener('click',function(e){if(e.target===overlay||e.target.closest('button'))closePhoto()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.classList.contains('open'))closePhoto()});
+document.addEventListener('click',function(e){
+ var img=e.target.closest&&e.target.closest('img');
+ if(!img||overlay.contains(img))return;
+ if(img.closest('a,button,header,.hero,#langstrip,.cats,#catbar,.catbar,.photo-wrap,.ph[data-full],#cookieNotice'))return;
+ if(!img.closest('.item,.dish,.card,article'))return;
+ var src=img.currentSrc||img.src;if(!src)return;
+ e.preventDefault();lastFocus=img;oldOverflow=document.body.style.overflow;
+ oImg.src=src;oImg.alt=img.alt||'';oCap.textContent=img.alt||'';
+ overlay.classList.add('open');document.body.style.overflow='hidden';pop(img);
+ overlay.querySelector('button').focus({preventScroll:true});
+});
+document.querySelectorAll('.item img,.dish img,.card img,article img').forEach(function(img){
+ if(!img.closest('a,button,header,.hero,.cats,#catbar,.catbar'))img.classList.add('mv-photo');
+});
+/* Login: remember email only, autofill-friendly, Enter submits, clear state feedback. */
+var email=document.getElementById('email'),password=document.getElementById('password'),loginBtn=document.getElementById('loginbtn'),loginCard=document.getElementById('login'),msg=document.getElementById('msg');
+if(email&&password&&loginBtn){
+ email.setAttribute('inputmode','email');email.setAttribute('autocapitalize','none');email.setAttribute('spellcheck','false');email.setAttribute('autocomplete','username');
+ password.setAttribute('autocomplete','current-password');
+ var key='menuva-login-email:'+location.pathname;
+ try{var saved=localStorage.getItem(key);if(saved&&!email.value)email.value=saved}catch(err){}
+ setTimeout(function(){if(loginCard&&loginCard.offsetParent!==null)(email.value?password:email).focus({preventScroll:true})},250);
+ [email,password].forEach(function(field){field.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();loginBtn.click()}})});
+ loginBtn.addEventListener('click',function(){
+  try{if(email.value.trim())localStorage.setItem(key,email.value.trim())}catch(err){}
+  if(!email.value.trim()||!password.value)return;
+  var old=loginBtn.textContent;loginBtn.disabled=true;loginBtn.textContent='Opening…';loginBtn.setAttribute('aria-busy','true');
+  setTimeout(function(){if(loginCard&&loginCard.offsetParent!==null){loginBtn.textContent=old;loginBtn.removeAttribute('aria-busy');if(!msg||!msg.textContent)loginBtn.disabled=false}},3400);
+ });
+ if(msg&&loginCard&&window.MutationObserver){
+  new MutationObserver(function(){if(msg.textContent.trim()){loginCard.classList.remove('mv-shake');void loginCard.offsetWidth;loginCard.classList.add('mv-shake')}}).observe(msg,{childList:true,characterData:true,subtree:true});
+ }
+}
+})();
+</script></body></html>
