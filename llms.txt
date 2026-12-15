@@ -1,0 +1,13 @@
+# Menuva
+> Beautiful QR menus for restaurants in Europe. Guests scan a table QR code and read the menu in any language, with dish photos, prices and a reserve button to the restaurant's own booking.
+
+Price: €129 setup + €19/month, first month free, no contract. Contact: getmenuva@gmail.com
+
+## Pages
+- [Menuva home](https://getmenuva.com/): QR menus for restaurants in Europe
+- [Menu styles / showcase](https://getmenuva.com/showcase/): live menu styles
+- [Pescebuono menu](https://getmenuva.com/pescebuono/): live client seafood menu
+- [Da Pablo menu](https://getmenuva.com/da-pablo/): trattoria food and bar menu
+- [Dr. Juice menu](https://getmenuva.com/dr-juice/): healthy food and juices, Bolt/Wolt ordering
+- [Casa Bellora](https://getmenuva.com/casa-bellora/), [Osteria Romano](https://getmenuva.com/osteria-romano/), [Marevento](https://getmenuva.com/marevento/), [Artelier 27](https://getmenuva.com/artelier-27/), [Noir & Olive](https://getmenuva.com/noir-olive/): menu styles
+- [Privacy](https://getmenuva.com/privacy/) · [Terms](https://getmenuva.com/terms/)
