@@ -76,6 +76,22 @@ pre{white-space:pre-wrap;font-family:inherit;background:#fffaf0;border:1px solid
 .install{margin:12px;background:linear-gradient(135deg,#2b1a10,#4a2410);color:#fff;border-radius:18px;padding:14px;display:none}
 .install b{color:var(--gold)}.install p{margin:6px 0 10px;line-height:1.45;font-size:14px}
 .empty{text-align:center;color:var(--mut);padding:34px 20px;font-size:16px}
+nav{grid-template-columns:repeat(6,1fr)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#f7ecd7;border-radius:16px;padding:6px;margin-bottom:10px}
+.seg button{border:0;border-radius:12px;padding:12px 4px;font-size:15px;font-weight:800;background:transparent;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--red);box-shadow:0 2px 8px rgba(120,70,0,.12)}
+textarea.paste{width:100%;min-height:150px;border:1.5px solid var(--line);border-radius:16px;padding:14px;font-size:16px;font-family:inherit;background:#fffaf0;outline:none;resize:vertical}
+textarea.paste:focus{border-color:var(--gold)}
+.bigbtn{width:100%;border:0;border-radius:16px;padding:17px;font-size:17px;font-weight:800;margin-top:10px}
+.faststeps{display:flex;gap:6px;margin-bottom:10px}
+.faststeps div{flex:1;background:#fff8ea;border:1px solid var(--line);border-radius:14px;padding:9px 6px;text-align:center;font-size:12px;font-weight:700;color:var(--mut)}
+.faststeps b{display:block;font-size:17px;color:var(--red)}
+.prev{margin-top:10px;font-size:15px;line-height:1.65}
+.prev .chg{color:var(--green);font-weight:700}.prev .same{color:var(--mut)}.prev .bad{color:var(--red);font-weight:700}
+.quickneed{display:flex;gap:8px;margin-top:10px}
+.quickneed input{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:13px;font-size:16px;background:#fff;outline:none;min-width:0}
+.quickneed button{border:0;border-radius:14px;padding:13px 16px;font-size:15px;font-weight:800;background:var(--red);color:#fff}
+.timer{font-weight:800;color:var(--green)}
 @media(min-width:700px){main{max-width:680px;margin:auto}.stats,.search,.chips{max-width:680px;margin-left:auto;margin-right:auto}}
 </style>
 </head>
@@ -104,6 +120,7 @@ pre{white-space:pre-wrap;font-family:inherit;background:#fffaf0;border:1px solid
   <div id="view"></div>
 </main>
 <nav id="nav">
+  <button data-tab="fast"><span>⚡</span>Fast</button>
   <button data-tab="morning"><span>🌅</span>Morning</button>
   <button data-tab="day"><span>☀️</span>Day</button>
   <button data-tab="night"><span>🌙</span>Night</button>
@@ -132,7 +149,7 @@ if(!S||!S.items){
   save();
 }
 function save(){localStorage.setItem(KEY,JSON.stringify(S))}
-let tab="morning",cat="All",query="";
+let tab="fast",cat="All",query="",changedOnly=false,fastMode="n",fastPreview=null;
 const $=id=>document.getElementById(id);
 const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 $("date").value=todayStr();
@@ -151,14 +168,22 @@ function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
 function stepFor(it){return it.unit==="g"?50:it.unit==="kg"||it.unit==="lt"?0.5:1}
 
 function renderChips(){
-  $("chips").innerHTML=CATS.map(c=>'<button class="chip'+(c===cat?" on":"")+'" data-cat="'+c+'">'+c+'</button>').join("");
+  $("chips").innerHTML=CATS.map(c=>'<button class="chip'+(c===cat?" on":"")+'" data-cat="'+c+'">'+c+'</button>').join("")+
+    '<button class="chip'+(changedOnly?" on":"")+'" id="chgChip">✏️ Only changed</button>';
   document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;render()});
+  $("chgChip").onclick=()=>{changedOnly=!changedOnly;render()};
 }
+function isChanged(it){const d=day();
+  if(d.a[it.id]||d.s[it.id])return true;
+  if(d.n[it.id]!=null&&morningQty(it)!=null&&d.n[it.id]!==round(morningQty(it)+(d.a[it.id]||0)-(d.s[it.id]||0)))return true;
+  if(d.n[it.id]!=null&&morningQty(it)!=null&&d.n[it.id]!==morningQty(it))return true;
+  if(d.m[it.id]!=null&&baseQty(it)!=null&&d.m[it.id]!==baseQty(it))return true;
+  return false}
 function renderStats(){
   const d=day(),field=tab==="night"?"n":"m";
   const done=S.items.filter(it=>d[field][it.id]!=null).length;
   $("stDone").textContent=done+"/"+S.items.length;
-  $("stDoneL").textContent=tab==="night"?"Night counted":"Morning counted";
+  $("stDoneL").textContent=tab==="night"?"Night counted":tab==="fast"?"Counted":"Morning counted";
   $("prog").style.width=(done/S.items.length*100)+"%";
   $("stOut").textContent=S.items.filter(it=>status(it)==="out").length;
   $("stLow").textContent=S.items.filter(it=>status(it)==="low").length;
@@ -238,15 +263,26 @@ function renderAdd(){
 function render(){
   renderChips();renderStats();
   const v=$("view");
+  if(tab==="fast"){v.innerHTML=renderFast();bindFast();return}
   if(tab==="need"){v.innerHTML=renderNeed()+renderAdd();bind();return}
   if(tab==="history"){v.innerHTML=renderHistory();return}
-  let items=S.items.filter(it=>(cat==="All"||it.cat===cat)&&it.name.toLowerCase().includes(query));
+  let items=S.items.filter(it=>(cat==="All"||it.cat===cat)&&it.name.toLowerCase().includes(query)&&(!changedOnly||isChanged(it)));
   if(!items.length){v.innerHTML='<div class="empty">No item found 🔎</div>';return}
-  let h="",lastCat="";
+  let h="";
+  if(tab==="morning"||tab==="night")h+='<div class="panel" style="padding:12px 14px"><button class="bigbtn" style="margin:0;background:#dff5e7;color:var(--green)" id="sameAllBtn">✓✓ Same All — fill everything not counted</button></div>';
+  let lastCat="";
   items.forEach(it=>{if(it.cat!==lastCat){h+='<div class="cat">'+it.cat+"</div>";lastCat=it.cat}h+=card(it)});
   v.innerHTML=h;bind();
 }
+function sameAll(field){
+  const d=day();let n=0,skip=0;
+  S.items.forEach(it=>{if(d[field][it.id]!=null)return;
+    const v=field==="m"?baseQty(it):currentQty(it);
+    if(v==null){skip++;return}d[field][it.id]=v;n++});
+  save();render();toast("✓✓ Same All: "+n+" filled"+(skip?", "+skip+" count it":""));
+}
 function bind(){
+  const sa=$("sameAllBtn");if(sa)sa.onclick=()=>sameAll(tab==="morning"?"m":"n");
   document.querySelectorAll("[data-qty]").forEach(inp=>{
     inp.onchange=()=>{const d=day(),v=inp.value===""?null:parseFloat(inp.value);
       if(v==null||isNaN(v))delete d[inp.dataset.field][inp.dataset.id];else d[inp.dataset.field][inp.dataset.id]=Math.max(0,v);
@@ -286,6 +322,203 @@ function bind(){
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;window.scrollTo(0,0);render()});
 $("q").oninput=e=>{query=e.target.value.trim().toLowerCase();render()};
 $("date").onchange=()=>render();
+
+
+/* ===== FAST MODE ===== */
+/*FAST-PARSER-START*/
+const ALIAS={fllets:"fillets",fillet:"fillets",savioardi:"savoiardi",savoairdi:"savoiardi",vaccum:"vacuum",
+orichiette:"orecchiette",orrecchiette:"orecchiette",cheviche:"ceviche",mozarella:"mozzarella",
+gravalax:"gravalax",ragu:"ragu",eggplant:"eggplants",tomato:"tomatoes",onion:"onion",seed:"seeds",
+olive:"olives",plate:"plates",bag:"bags",box:"boxes",dispenser:"dispensers",prawn:"prawns",egg:"eggs"};
+function normName(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(Boolean)
+  .map(w=>ALIAS[w]||w).join(" ")}
+function matchItem(text,items){
+  const t=" "+normName(text)+" ";let best=null,bestScore=0;
+  items.forEach(it=>{
+    const n=normName(it.name);if(!n)return;
+    let score=0;
+    if(t.includes(" "+n+" ")||t.trim()===n)score=100+n.length;
+    else{
+      const nt=n.split(" "),tt=t.trim().split(" ");
+      const hit=nt.filter(w=>tt.includes(w)).length;
+      if(hit)score=hit/nt.length*50+hit;
+      /* vacuum bags sizes */
+      if(n.includes("vacuum")&&t.includes("vacuum")){
+        if(n.includes("250")&&t.includes("250"))score=120;
+        if(n.includes("300")&&t.includes("300"))score=120;
+      }
+    }
+    if(score>bestScore){bestScore=score;best=it}
+  });
+  return bestScore>=25?best:null;
+}
+function parseQty(line){
+  /* returns {qty,unit} or null. Handles "170 grams","3.5 kg","2.7 lt","6 pc","23 portion","*2","9 and 4" first number */
+  let s=line.replace(/\(\s*750\s*ml\s*\)/i," ").replace(/250\s*\*\s*350/g," ").replace(/300\s*\*\s*400/g," ");
+  const star=s.match(/\*\s*(\d+(?:\.\d+)?)/);
+  const m=s.match(/(\d+(?:\.\d+)?)\s*(kg|grams?|g|lt|litres?|l|pc|pieces?|portions?|box(?:es)?|bags?)?\b/i);
+  if(!m)return star?{qty:parseFloat(star[1]),unit:""}:null;
+  let unit=(m[2]||"").toLowerCase();
+  if(unit==="gram"||unit==="grams")unit="g";
+  if(unit==="litre"||unit==="litres"||unit==="l")unit="lt";
+  if(unit==="piece"||unit==="pieces")unit="pc";
+  if(unit==="portion"||unit==="portions")unit="portion";
+  if(unit==="boxes")unit="box";
+  if(unit==="bags")unit="bag";
+  return {qty:parseFloat(m[1]),unit:unit};
+}
+function convertQty(q,it){
+  if(!q)return null;let v=q.qty;
+  if(q.unit==="g"&&it.unit==="kg")v=v/1000;
+  else if(q.unit==="kg"&&it.unit==="g")v=v*1000;
+  return Math.round(v*100)/100;
+}
+function parseList(text,items){
+  const out={updates:[],needs:[],unmatched:[],blank:[]};
+  let needMode=false;
+  const lines=text.split(/\n+/).map(l=>l.trim()).filter(l=>l.length);
+  lines.forEach(raw=>{
+    let line=raw.replace(/^[•\-*·]+\s*/,"").trim();
+    const low=line.toLowerCase();
+    /* category headers */
+    if(/^for kitchen\b/.test(low)){needMode=true;return}
+    if(/^(vegetables|fish|pasta|other|kitchen)\b.*:?\s*$/.test(low)&&!/\d/.test(low)){needMode=false;return}
+    if(/^we need\s*:?\s*$/.test(low)){needMode=true;return}
+    if(/^we need\b/.test(low)){
+      const rest=line.replace(/^we need[:,]?\s*/i,"");
+      if(rest){rest.split(/,| and /).map(x=>x.trim()).filter(Boolean).forEach(part=>{
+        const it=matchItem(part,items);
+        if(it)out.needs.push(it);else out.unmatched.push("We need: "+part);
+      });}
+      needMode=true;return;
+    }
+    if(needMode&&!/\d/.test(line)){
+      const it=matchItem(line,items);
+      if(it){out.needs.push(it);return}
+      out.unmatched.push(line);return;
+    }
+    /* vacuum bags both sizes on one line */
+    if(/vacc?um/i.test(line)&&line.includes("250")&&line.includes("300")){
+      items.filter(it=>normName(it.name).includes("vacuum")).forEach(it=>out.needs.push(it));return}
+    /* strip "we have" and parenthetical notes for matching (Eggs line) */
+    line=line.replace(/\bwe have\b/gi," ").replace(/\([^)]*\)/g," ").replace(/\s+/g," ").trim();
+    /* name part = before number / dash-number */
+    const it=matchItem(line,items);
+    if(!it){out.unmatched.push(raw.trim());return}
+    const q=parseQty(line.replace(normName(it.name)," "));
+    const q2=q||parseQty(line);
+    if(!q2){out.blank.push(it);return}
+    out.updates.push({item:it,qty:convertQty(q2,it),raw:raw.trim()});
+  });
+  /* dedupe updates: last wins */
+  const seen={};out.updates.forEach(u=>{seen[u.item.id]=u});out.updates=Object.values(seen);
+  const nseen={};out.needs=out.needs.filter(it=>{if(nseen[it.id])return false;nseen[it.id]=1;return true});
+  return out;
+}
+/*FAST-PARSER-END*/
+
+function noteText(){
+  const q=it=>currentQty(it);
+  const unitWord=u=>u==="g"?"grams":u;
+  const line=it=>{const v=q(it);
+    return it.name+"-  "+(v==null?"":fmt(v)+(it.unit?" "+unitWord(it.unit):""))+(it.note&&it.cat!=="Kitchen"?" "+it.note:"")};
+  const byCat=c=>S.items.filter(it=>it.cat===c);
+  const needList=S.items.filter(it=>it.need);
+  let L=[];
+  L.push("Vegetables we have : ","");
+  byCat("Vegetables").forEach(it=>L.push(line(it)));
+  L.push("","We need : ","");
+  needList.forEach(it=>L.push(it.name+(it.note?" "+it.note:"")));
+  L.push("","Fish : ");
+  byCat("Fish").forEach(it=>L.push(line(it)));
+  L.push("","Other");
+  byCat("Other").forEach(it=>L.push(line(it)));
+  L.push("","Pasta we have: ");
+  byCat("Pasta").forEach(it=>L.push(line(it)));
+  return L.join("\n");
+}
+function changedItems(){return S.items.filter(isChanged)}
+function renderFast(){
+  const modeBtn=(m,label)=>'<button data-fmode="'+m+'" class="'+(fastMode===m?"on":"")+'">'+label+"</button>";
+  let h='<div class="panel"><h2>⚡ Fast count <span class="timer">— under 5 min</span></h2>'+
+    '<div class="faststeps"><div><b>1</b>✓✓ Same All</div><div><b>2</b>Paste / speak changes</div><div><b>3</b>Copy note</div></div>'+
+    '<div class="seg">'+modeBtn("m","🌅 Morning")+modeBtn("n","🌙 Night")+modeBtn("a","📦 Arrived")+"</div>"+
+    '<button class="bigbtn" style="background:#dff5e7;color:var(--green);margin-top:0" id="fastSameAll">✓✓ Same All ('+(fastMode==="m"?"morning":"night")+')</button>'+
+    '<p style="color:var(--mut);font-size:14px;margin:12px 0 8px">Paste your note list, or tap 🎤 and speak: “Mussels 3 kg, clams 1 kg, eggs 0…” Only changed items needed.</p>'+
+    '<textarea class="paste" id="pasteBox" placeholder="Mussels- 3 kg&#10;Clams- 1 kg&#10;Eggs- 0&#10;We need: gloves, black olives"></textarea>'+
+    '<div class="actions"><button class="btn" id="pasteBtn">📋 Paste</button><button class="btn gold" id="speakBtn">🎤 Speak</button></div>'+
+    '<button class="bigbtn" style="background:var(--red);color:#fff" id="parseBtn">⚡ Update from list</button>'+
+    '<div id="fastPrev"></div></div>';
+  /* quick need */
+  h+='<div class="panel"><h2>🛒 Quick need</h2><div class="quickneed"><input id="quickNeed" placeholder="Type item… e.g. gloves"><button id="quickNeedBtn">＋ Need</button></div>'+
+     '<p style="color:var(--mut);font-size:14px;margin:10px 0 0">Need list now: <b>'+needItems().length+' items</b> — tap Need tab to send.</p></div>';
+  /* only changed */
+  const ch=changedItems();
+  h+='<div class="panel"><h2>✏️ Only changed today ('+ch.length+')</h2>'+
+    (ch.length?ch.map(it=>{const d=day();
+      return '<div class="calc" style="font-size:15px;color:var(--ink)"><b>'+esc(it.name)+"</b> · Morning "+fmt(morningQty(it))+
+      (d.a[it.id]?" · 📦 +"+fmt(d.a[it.id]):"")+(d.s[it.id]?" · 🍽 −"+fmt(d.s[it.id]):"")+
+      " · Now <b>"+fmt(currentQty(it))+" "+it.unit+"</b></div>"}).join("")
+      :'<p style="color:var(--mut);margin:0">Nothing changed yet. Same All + paste changes = done.</p>')+"</div>";
+  /* copy note */
+  h+='<div class="panel"><h2>📝 Your note format</h2><pre>'+esc(noteText())+'</pre>'+
+    '<div class="actions"><button class="btn wa" id="noteWa">💬 WhatsApp</button><button class="btn primary" id="noteCopy">📋 Copy note</button></div></div>';
+  return h;
+}
+function bindFast(){
+  document.querySelectorAll("[data-fmode]").forEach(b=>b.onclick=()=>{fastMode=b.dataset.fmode;fastPreview=null;render()});
+  $("fastSameAll").onclick=()=>{if(fastMode==="a"){toast("Arrived: paste list instead 📦");return}sameAll(fastMode)};
+  $("pasteBtn").onclick=async()=>{
+    try{const t=await navigator.clipboard.readText();if(t){$("pasteBox").value=t;toast("Pasted ✓ Now tap Update")}else toast("Clipboard empty — long-press box, Paste")}
+    catch(e){$("pasteBox").focus();toast("Long-press box → Paste 📋")}
+  };
+  $("speakBtn").onclick=()=>{
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){$("pasteBox").focus();toast("Tap 🎤 on your keyboard and speak");return}
+    const r=new SR();r.lang="en-GB";r.interimResults=false;
+    toast("🎤 Listening… speak now");
+    r.onresult=e=>{let t="";for(const res of e.results)t+=res[0].transcript+"\n";
+      $("pasteBox").value=($("pasteBox").value+"\n"+t).trim();toast("Heard ✓ Tap Update")};
+    r.onerror=()=>toast("Mic blocked — tap 🎤 on keyboard");
+    try{r.start()}catch(e){toast("Tap 🎤 on your keyboard")}
+  };
+  $("parseBtn").onclick=()=>{
+    const text=$("pasteBox").value.trim();
+    if(!text){toast("Paste or speak list first ⚡");return}
+    const res=parseList(text,S.items);fastPreview=res;
+    const d=day();let rows="";
+    res.updates.forEach(u=>{
+      const old=fastMode==="a"?(d.a[u.item.id]||0):(d[fastMode][u.item.id]!=null?d[fastMode][u.item.id]:(fastMode==="m"?baseQty(u.item):currentQty(u.item)));
+      const isSame=old!=null&&old===u.qty;
+      rows+='<div class="'+(isSame?"same":"chg")+'">'+(isSame?"= ":"✏️ ")+esc(u.item.name)+": "+fmt(old)+" → "+fmt(u.qty)+" "+u.item.unit+"</div>";
+    });
+    res.needs.forEach(it=>{rows+='<div class="chg">🛒 Need: '+esc(it.name)+"</div>"});
+    res.blank.forEach(it=>{rows+='<div class="same">? '+esc(it.name)+" — no number, skipped</div>"});
+    res.unmatched.forEach(u=>{rows+='<div class="bad">⚠️ Not found: '+esc(u)+"</div>"});
+    if(!rows)rows='<div class="bad">Nothing understood — check list</div>';
+    $("fastPrev").innerHTML='<div class="prev">'+rows+"</div>"+
+      '<button class="bigbtn" style="background:var(--green);color:#fff" id="applyBtn">✓ Apply '+res.updates.length+" updates"+(res.needs.length?" + "+res.needs.length+" need":"")+"</button>";
+    $("applyBtn").onclick=()=>{
+      res.updates.forEach(u=>{d[fastMode][u.item.id]=u.qty});
+      res.needs.forEach(it=>{it.need=true});
+      save();toast("⚡ Done: "+res.updates.length+" updated");render();
+    };
+    $("fastPrev").scrollIntoView({behavior:"smooth",block:"nearest"});
+  };
+  $("quickNeedBtn").onclick=()=>{
+    const v=$("quickNeed").value.trim();if(!v){toast("Type item first ✏️");return}
+    let it=matchItem(v,S.items);
+    if(!it){it={id:"i"+Date.now(),name:v.charAt(0).toUpperCase()+v.slice(1),cat:"Kitchen",seed:null,unit:"",note:"",need:true,low:null};S.items.push(it)}
+    it.need=true;save();render();toast("🛒 "+it.name+" on need list");
+  };
+  $("quickNeed").onkeydown=e=>{if(e.key==="Enter")$("quickNeedBtn").onclick()};
+  const nc=$("noteCopy");if(nc)nc.onclick=async()=>{
+    try{await navigator.clipboard.writeText(noteText());toast("Note copied ✓ Paste anywhere")}
+    catch(e){const ta=document.createElement("textarea");ta.value=noteText();document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Note copied ✓")}
+  };
+  const nw=$("noteWa");if(nw)nw.onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(noteText()),"_blank");
+}
 
 /* Install prompt */
 let deferred=null;
