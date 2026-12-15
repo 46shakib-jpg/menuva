@@ -118,12 +118,61 @@ nav{grid-template-columns:repeat(4,1fr)!important}
 .delbtn{width:100%;border:0;background:transparent;color:var(--red);font-weight:800;font-size:15px;padding:14px}
 @media(min-width:700px){.sheet{max-width:680px;margin:auto}}
 @media(min-width:700px){main{max-width:680px;margin:auto}.stats,.search,.chips{max-width:680px;margin-left:auto;margin-right:auto}}
+/* ===== COMPACT v5: small rows, many items per screen ===== */
+body{padding-bottom:72px}
+header{padding:calc(10px + env(safe-area-inset-top)) 14px 12px}
+h1{font-size:21px}.sub{font-size:12px}
+input[type=date]{padding:8px;font-size:14px;border-radius:10px}
+#topTools{position:sticky;top:0;z-index:15;background:rgba(255,250,240,.97);padding:8px 10px 7px;border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(120,70,0,.07)}
+.search{margin:0;display:flex;gap:7px}
+.search input{height:42px;padding:8px 12px;border-radius:12px}
+#sameAllTop{flex:0 0 auto;border:0;border-radius:12px;padding:0 13px;font-size:14px;font-weight:800;background:#dff5e7;color:var(--green);white-space:nowrap}
+#sameAllTop:active{background:#c4ecd4}
+.chiprow{display:flex;align-items:center;gap:7px;margin-top:7px}
+.chips{flex:1;padding:0;gap:6px}
+.chip{padding:7px 12px;font-size:13px;border-radius:99px}
+.chip.chg.on{background:var(--red);border-color:var(--red)}
+#countInfo{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 9px;white-space:nowrap}
+.cat{position:sticky;top:103px;z-index:10;background:rgba(255,250,240,.97);padding:7px 14px 5px;font-size:11px;letter-spacing:1.4px}
+.card{margin:4px 10px;padding:6px 8px 6px 11px;border-radius:13px;box-shadow:none;min-height:54px;display:flex;flex-direction:column;justify-content:center}
+.card .row{gap:7px}
+.name{font-size:14.5px;line-height:1.2;min-width:0;cursor:pointer;padding:6px 0}
+.name .nm{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.name .pencil{color:var(--gold);font-size:11px;margin-left:4px}
+.note{font-size:11px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note.sold{color:var(--green);font-weight:700}
+.badge{font-size:9.5px;padding:3px 6px;letter-spacing:.3px}
+.qty{gap:4px;flex:0 0 auto}
+.step{width:30px;height:38px;border-radius:10px;font-size:19px}
+.qin{width:52px;height:38px;border-radius:10px;font-size:16px;padding:0 2px}
+.unit{font-size:11px;min-width:0;margin-left:-1px}
+.iconbtn{flex:0 0 auto;width:34px;height:38px;border:0;border-radius:10px;font-size:16px;font-weight:800;background:#f7ecd7;color:var(--ink)}
+.iconbtn.same{background:#dff5e7;color:var(--green)}
+.iconbtn.need{background:#fff;border:1.5px solid #ffb3b3}
+.iconbtn.need.on{background:var(--red2);border-color:var(--red2)}
+.daygrid{gap:7px;margin-top:6px}
+.daybox{padding:5px 6px;border-radius:11px}
+.daybox small{font-size:10px;margin-bottom:4px}
+.daybox .qin{width:50px}.daybox .step{width:30px;height:36px}
+.calc{margin-top:4px;font-size:12px}
+nav{padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{font-size:11px;padding:6px 2px;border-radius:11px}
+nav button span{font-size:18px;margin-bottom:1px}
+.big3{gap:9px;margin:12px 12px 2px}
+.homebtn{padding:16px;border-radius:18px;gap:12px}
+.homebtn .ic{font-size:27px}.homebtn b{font-size:19px}.homebtn small{font-size:13px}
+.panel{margin:10px;padding:13px;border-radius:16px}
+textarea.paste{min-height:104px;padding:12px}
+.hello{margin:13px 14px 0}
+.hist{margin:6px 10px;padding:10px 12px;border-radius:13px}
+.empty{padding:26px 20px}
+@media(max-width:360px){.qin{width:50px}.step{width:29px}.iconbtn{width:33px}.name{font-size:13.5px}}
 </style>
 </head>
 <body>
 <header>
   <div class="toprow">
-    <div><h1>Da Pablo <span>Stock</span></h1><div class="sub">Tap one big button. That's it.</div></div>
+    <div><h1>Da Pablo <span>Stock</span></h1><div class="sub">Morning · Night · Need — tap an item to edit</div></div>
     <input type="date" id="date">
   </div>
 </header>
@@ -134,8 +183,8 @@ nav{grid-template-columns:repeat(4,1fr)!important}
     <div class="actions"><button class="btn gold" id="installBtn">Install app</button><button class="btn" id="installHide">Later</button></div>
   </div>
   <div id="topTools" style="display:none">
-  <div class="search"><input id="q" type="search" placeholder="🔎 Search item… e.g. mussels" autocomplete="off"></div>
-  <div class="chips" id="chips"></div></div>
+  <div class="search"><input id="q" type="search" placeholder="🔎 Search item… e.g. mussels" autocomplete="off"><button id="sameAllTop" title="Fill everything not counted with same quantity">✓✓ Same All</button></div>
+  <div class="chiprow"><div class="chips" id="chips"></div><div id="countInfo"></div></div></div>
   <div id="view"></div>
 </main>
 <nav id="nav">
@@ -203,8 +252,9 @@ function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
 function stepFor(it){return it.unit==="g"?50:it.unit==="kg"||it.unit==="lt"?0.5:1}
 
 function renderChips(){
-  $("chips").innerHTML=CATS.map(c=>'<button class="chip'+(c===cat?" on":"")+'" data-cat="'+c+'">'+c+'</button>').join("")+
-    '<button class="chip'+(changedOnly?" on":"")+'" id="chgChip">✏️ Only changed</button>';
+  const chgN=S.items.filter(isChanged).length;
+  $("chips").innerHTML='<button class="chip chg'+(changedOnly?" on":"")+'" id="chgChip">✏️ Changed'+(chgN?" "+chgN:"")+'</button>'+
+    CATS.map(c=>'<button class="chip'+(c===cat?" on":"")+'" data-cat="'+c+'">'+c+'</button>').join("");
   document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;render()});
   $("chgChip").onclick=()=>{changedOnly=!changedOnly;render()};
 }
@@ -217,39 +267,48 @@ function isChanged(it){const d=day();
 function renderStats(){
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
   $("topTools").style.display=(tab==="morning"||tab==="night"||tab==="day")?"block":"none";
+  $("sameAllTop").style.display=(tab==="morning"||tab==="night")?"block":"none";
+  const d=day(),total=S.items.length;
+  const ci=$("countInfo");
+  if(tab==="morning")ci.textContent="🌅 "+S.items.filter(it=>d.m[it.id]!=null).length+"/"+total;
+  else if(tab==="night")ci.textContent="🌙 "+S.items.filter(it=>d.n[it.id]!=null).length+"/"+total;
+  else if(tab==="day")ci.textContent="✏️ "+S.items.filter(isChanged).length+" changed";
 }
 function badge(it){
   const st=status(it),q=currentQty(it);
   if(st==="out")return '<span class="badge out">FINISHED</span>';
-  if(st==="low")return '<span class="badge low">LOW '+fmt(q)+" "+it.unit+"</span>";
-  if(st==="count")return '<span class="badge">COUNT IT</span>';
-  return '<span class="badge ok">'+fmt(q)+" "+it.unit+"</span>";
+  if(st==="low")return '<span class="badge low">LOW</span>';
+  if(st==="count")return '<span class="badge">COUNT</span>';
+  return "";
 }
 function qtyControl(it,field,val){
   return '<div class="qty"><button class="step minus" data-step="-1" data-id="'+it.id+'" data-field="'+field+'">−</button>'+
   '<input class="qin" inputmode="decimal" type="number" step="any" min="0" placeholder="?" value="'+(val==null?"":val)+'" data-qty data-id="'+it.id+'" data-field="'+field+'">'+
-  '<button class="step plus" data-step="1" data-id="'+it.id+'" data-field="'+field+'">+</button><span class="unit">'+it.unit+"</span></div>";
+  '<button class="step plus" data-step="1" data-id="'+it.id+'" data-field="'+field+'">+</button><span class="unit">'+(it.unit==="portion"?"por":it.unit)+"</span></div>";
 }
 function card(it){
   const d=day(),st=status(it);
-  let h='<div class="card '+(st==="out"?"out":st==="low"?"low":"")+'"><div class="row"><div class="name">'+esc(it.name)+
-    (it.note?'<span class="note">'+esc(it.note)+"</span>":"")+'</div>'+badge(it)+"</div>";
+  let sub="";
+  if(tab==="night"&&d.n[it.id]!=null&&morningQty(it)!=null){
+    const sold=round(morningQty(it)+(d.a[it.id]||0)-d.n[it.id]);
+    sub='<span class="note sold">Sold '+fmt(sold)+" "+it.unit+(d.a[it.id]?" · arrived "+fmt(d.a[it.id]):"")+"</span>";
+  }else if(it.note){sub='<span class="note">'+esc(it.note)+"</span>"}
+  let h='<div class="card '+(st==="out"?"out":st==="low"?"low":"")+'" data-card="'+it.id+'"><div class="row">'+
+    '<div class="name" data-edit data-id="'+it.id+'" title="Tap to edit"><span class="nm">'+esc(it.name)+'<span class="pencil">✏️</span></span>'+sub+"</div>"+badge(it);
   if(tab==="morning"||tab==="night"){
     const field=tab==="morning"?"m":"n";
     const val=d[field][it.id]!=null?d[field][it.id]:(tab==="morning"?baseQty(it):currentQty(it));
-    h+='<div class="actions" style="align-items:center">'+qtyControl(it,field,val)+
-      '<button class="btn same" data-same data-id="'+it.id+'" data-field="'+field+'">✓ Same</button></div>';
-    if(tab==="night"&&d.n[it.id]!=null&&morningQty(it)!=null){
-      const sold=round(morningQty(it)+(d.a[it.id]||0)-d.n[it.id]);
-      h+='<div class="calc">Morning '+fmt(morningQty(it))+" + Arrived "+fmt(d.a[it.id]||0)+" − Night "+fmt(d.n[it.id])+" = <b>Sold "+fmt(sold)+" "+it.unit+"</b></div>";
-    }
+    h+=qtyControl(it,field,val)+
+      '<button class="iconbtn same" data-same data-id="'+it.id+'" data-field="'+field+'" title="Same quantity" aria-label="Same">✓</button>';
   }else if(tab==="day"){
-    h+='<div class="calc">Now: <b>'+fmt(currentQty(it))+" "+it.unit+"</b> · Morning "+fmt(morningQty(it))+"</div>"+
-      '<div class="daygrid"><div class="daybox"><small>📦 Arrived</small>'+qtyControl(it,"a",d.a[it.id]||0)+
+    h+='<span class="badge ok">'+fmt(currentQty(it))+" "+it.unit+"</span>";
+  }
+  h+='<button class="iconbtn need'+(it.need?" on":"")+'" data-need data-id="'+it.id+'" title="Need list" aria-label="Need">🛒</button></div>';
+  if(tab==="day"){
+    h+='<div class="daygrid"><div class="daybox"><small>📦 Arrived</small>'+qtyControl(it,"a",d.a[it.id]||0)+
       '</div><div class="daybox"><small>🍽 Sold / used</small>'+qtyControl(it,"s",d.s[it.id]||0)+"</div></div>";
   }
-  h+='<div class="actions"><button class="btn edit" data-edit data-id="'+it.id+'">✏️ Edit</button><button class="btn need'+(it.need?" on":"")+'" data-need data-id="'+it.id+'">'+(it.need?"🛒 Need ✓":"🛒 Need")+"</button></div></div>";
-  return h;
+  return h+"</div>";
 }
 function needText(){
   const items=needItems();const d=new Date(date()+"T12:00");
@@ -298,7 +357,6 @@ function render(){
   let items=S.items.filter(it=>(cat==="All"||it.cat===cat)&&it.name.toLowerCase().includes(query)&&(!changedOnly||isChanged(it)));
   if(!items.length){v.innerHTML='<div class="empty">No item found 🔎</div>';return}
   let h="";
-  if(tab==="morning"||tab==="night")h+='<div class="panel" style="padding:12px 14px"><button class="bigbtn" style="margin:0;background:#dff5e7;color:var(--green)" id="sameAllBtn">✓✓ Same All — fill everything not counted</button></div>';
   let lastCat="";
   items.forEach(it=>{if(it.cat!==lastCat){h+='<div class="cat">'+it.cat+"</div>";lastCat=it.cat}h+=card(it)});
   v.innerHTML=h;bind();
@@ -311,7 +369,6 @@ function sameAll(field){
   save();render();toast("✓✓ Same All: "+n+" filled"+(skip?", "+skip+" count it":""));
 }
 function bind(){
-  const sa=$("sameAllBtn");if(sa)sa.onclick=()=>sameAll(tab==="morning"?"m":"n");
   const copy=$("copyBtn");if(copy)copy.onclick=async()=>{
     try{await navigator.clipboard.writeText(needText());toast("Copied ✓ Paste in WhatsApp")}
     catch(e){const ta=document.createElement("textarea");ta.value=needText();document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Copied ✓")}
@@ -339,6 +396,17 @@ function bind(){
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;window.scrollTo(0,0);render()});
 $("q").oninput=e=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{query=e.target.value.trim().toLowerCase();render()},150)};
 $("date").onchange=()=>render();
+$("sameAllTop").onclick=()=>sameAll(tab==="morning"?"m":"n");
+/* Fast typing: tap quantity selects it; Enter jumps to next quantity */
+$("view").addEventListener("focusin",e=>{if(e.target.matches("[data-qty]"))e.target.select()});
+$("view").addEventListener("keydown",e=>{
+  if(e.key!=="Enter"||!e.target.matches("[data-qty]"))return;
+  e.preventDefault();
+  const i=[...document.querySelectorAll("[data-qty]")].indexOf(e.target);
+  e.target.blur();
+  const next=document.querySelectorAll("[data-qty]")[i+1];
+  if(next){next.focus();next.scrollIntoView({block:"center",behavior:"smooth"})}
+});
 
 
 /* ===== FAST MODE ===== */
@@ -550,6 +618,11 @@ $("view").addEventListener("click",e=>{
   if(need){const it=S.items.find(x=>x.id===need.dataset.id);it.need=!it.need;save();
     if(tab==="need"){render()}else{refreshCard(need,it)}
     toast(it.need?"🛒 "+it.name+" on need list":it.name+" removed from need");return}
+  /* Tap anywhere else on the row = Edit */
+  const rowEl=e.target.closest("[data-card]");
+  if(rowEl&&!e.target.closest("button,input,select,textarea,a")){
+    const it=S.items.find(x=>x.id===rowEl.dataset.card);if(it)openEdit(it);
+  }
 });
 
 /* ===== EDIT SHEET ===== */
