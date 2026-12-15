@@ -158,7 +158,7 @@ if(email&&password&&loginBtn){
  password.setAttribute('autocomplete','current-password');
  var key='menuva-login-email:'+location.pathname;
  try{var saved=localStorage.getItem(key);if(saved&&!email.value)email.value=saved}catch(err){}
- setTimeout(function(){if(loginCard&&loginCard.offsetParent!==null)(email.value?password:email).focus({preventScroll:true})},250);
+ setTimeout(function(){if(loginCard&&loginCard.offsetParent!==null&&window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches)(email.value?password:email).focus({preventScroll:true})},250);
  [email,password].forEach(function(field){field.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();loginBtn.click()}})});
  loginBtn.addEventListener('click',function(){
   try{if(email.value.trim())localStorage.setItem(key,email.value.trim())}catch(err){}
