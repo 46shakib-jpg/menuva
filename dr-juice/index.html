@@ -152,6 +152,13 @@ img{transition:transform .65s var(--mv-ease),filter .45s ease,opacity .45s ease}
 .btn,.reserve,button.gold{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 22px rgba(35,25,10,.13)}
 .btn:active,.reserve:active,button.gold:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 3px 10px rgba(35,25,10,.14)}
 .mv-photo{cursor:zoom-in}
+/* Owner-database photos: never render at natural size in a menu card. */
+.item:not(.featured)>img,.item>img.mv-owner-photo{width:80px!important;height:80px!important;flex:0 0 80px!important;object-fit:cover;border-radius:12px;display:block}
+@media(min-width:640px){.item:not(.featured)>img,.item>img.mv-owner-photo{width:104px!important;height:104px!important;flex-basis:104px!important}}
+.dish>img,.card>img,.ticket>img,.course>img,article>img,li>img{max-width:100%;max-height:240px;object-fit:cover}
+.ticket>img{width:100%;height:165px;display:block}
+.course>img{width:100%;height:220px;display:block}
+.ph>img{width:100%;height:100%;object-fit:cover;display:block}
 #mvPhoto{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(12,14,13,.9);opacity:0;pointer-events:none;transition:opacity .32s ease}
 #mvPhoto.open{opacity:1;pointer-events:auto}
 #mvPhoto figure{margin:0;max-width:min(920px,100%);text-align:center;transform:translateY(10px) scale(.965);transition:transform .42s var(--mv-ease)}
