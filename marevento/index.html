@@ -60,7 +60,22 @@ body{background:#f4fafc;color:#173a52;font-family:system-ui}
 .reserve{display:block;text-align:center;background:#1d6f9e;color:#fff;text-decoration:none;font-weight:800;padding:17px;border-radius:999px;margin:22px 0}
 footer{text-align:center;padding:0 0 38px;color:#6d8ea3}.empty{text-align:center;color:#5d7d90;padding:40px;font-size:17px}
 @media(max-width:720px){.story{grid-template-columns:1fr}.info{grid-template-columns:1fr}.card{flex-basis:262px}.overlay{bottom:118px}}
-</style></head><body><section class="heroBox pattern-rails"><img class="hero" src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=1600&q=85&auto=format&fit=crop" alt="Marevento seafood">
+</style><!-- menuva-seo -->
+<link rel="canonical" href="https://getmenuva.com/marevento/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#0e4f45">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Menuva">
+<meta property="og:title" content="Marevento — Menu">
+<meta property="og:description" content="Marevento — Luxury Seafood · Seafront Dining. Menu, signature dishes, set menus and opening hours.">
+<meta property="og:url" content="https://getmenuva.com/marevento/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=1200&h=630&q=85&auto=format&fit=crop"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Marevento — Menu">
+<meta name="twitter:description" content="Marevento — Luxury Seafood · Seafront Dining. Menu, signature dishes, set menus and opening hours.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=1200&h=630&q=85&auto=format&fit=crop">
+<!-- analytics placeholder: add GoatCounter script here after Shakib creates the free account; no visitor name/password/photo is collected -->
+<!-- /menuva-seo -->
+</head><body><section class="heroBox pattern-rails"><img decoding="async" class="hero" src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=1600&q=85&auto=format&fit=crop" alt="Marevento seafood">
 <div class="shade"></div><div class="overlay"><div class="tag">Luxury Seafood · Seafront Dining</div><h1>MAREVENTO</h1>
 <span class="live"><span class="dot"></span> Menu live · Catch landed 06:40</span></div><svg class="waves" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 35 Q75 5 150 35 T300 35 T450 35 T600 35 T750 35 T900 35 T1050 35 T1200 35 V60 H0Z" fill="#f4fafc"/></svg></section>
 <div class="tide"><div><b>06:40</b><span>Boat landed</span></div><div><b>14°C</b><span>Sea today</span></div><div><b>12</b><span>Fresh species</span></div></div>
@@ -71,7 +86,7 @@ footer{text-align:center;padding:0 0 38px;color:#6d8ea3}.empty{text-align:center
 <section class="special reveal"><div class="kicker">🧊 Raw bar — on ice now</div><h3>Raw bar — on ice now</h3>
 <p style="color:#5d7d90">Shucked and sliced to order, all evening</p><div class="spec"><div><b>Gillardeau Oysters</b><p>Half dozen, champagne mignonette</p></div><span>€28</span></div><div class="spec"><div><b>Seafood Plateau</b><p>For two, three tiers on ice</p></div><span>€75</span></div><div class="spec"><div><b>Whole Dover Sole</b><p>Meunière butter, carved tableside</p></div><span>€48</span></div></section>
 <section class="story reveal"><div><div class="kicker">Our story</div><h2>The sea decides the menu</h2><p>Every morning our buyers meet the boats before sunrise. What landed well becomes the menu; what did not, disappears from it. Oysters are shucked to order, whole fish are grilled over olive wood, and the raw bar sits on crushed ice from first seating to last. If it is not impeccably fresh, we simply do not serve it.</p></div>
-<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=85&auto=format&fit=crop" alt="" loading="lazy" onerror="this.remove()"></section>
+<img decoding="async" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=85&auto=format&fit=crop" alt="" loading="lazy" onerror="this.remove()"></section>
 <div class="bottom"><p class="pairing">🍷 Sommelier&#x27;s note — Chablis and oysters are a marriage; Prosecco Superiore loves fried seafood; a textured Vermentino carries lobster linguine beautifully.</p><div class="legend"><b>Allergens &amp; dietary notes</b> — G gluten · D dairy · E egg · N nuts · S shellfish · F fish.
     V vegetarian · GF gluten-free option · 🌶 gentle heat. Please tell us about allergies before ordering.
     Prices include VAT; a discretionary 10% service charge is shared with the whole team.</div><section class="info"><div><span>Hours</span><b>Daily · 12:00–15:00 &amp; 18:30–23:30</b></div>
@@ -85,7 +100,7 @@ function badges(t){return t.split(',').filter(Boolean).map(x=>`<span class="badg
 function render(){const q=document.getElementById('q').value.toLowerCase();let h='',i=0;
 for(const[c,items]of Object.entries(DATA)){const list=items.filter(d=>(d[0]+' '+d[1]+' '+c).toLowerCase().includes(q));
 if(list.length){h+=`<section class="rail-sec" id="rail${i}"><div class="rail-head"><h2>${c}</h2><span>swipe →</span></div><div class="rail">`+
-list.map(d=>`<article class="card">${d[3]?`<img src="${d[3]}" alt="" loading="lazy" onerror="this.outerHTML='<div class=noimg>🐟</div>'">`:'<div class="noimg">🐟</div>'}
+list.map(d=>`<article class="card">${d[3]?`<img decoding="async" src="${d[3]}" alt="" loading="lazy" onerror="this.outerHTML='<div class=noimg>🐟</div>'">`:'<div class="noimg">🐟</div>'}
 <div class="card-body">${badges(d[4])}<br><b>${d[0]}</b><p>${d[1]}</p>
 ${d[6]?`<div class="pair">Pairs with ${d[6]}</div>`:''}${d[5]?`<div class="meta">Allergens: ${d[5]}</div>`:''}
 <div class="card-foot"><span class="price">€${d[2].toFixed(2)}</span><span class="swipe">MAREVENTO</span></div></div></article>`).join('')+'</div></section>'}i++}
