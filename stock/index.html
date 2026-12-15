@@ -195,7 +195,7 @@ textarea.paste{min-height:104px;padding:12px}
   <button data-tab="home"><span>🏠</span>Home</button>
   <button data-tab="morning"><span>🌅</span>Morning</button>
   <button data-tab="night"><span>🌙</span>Night</button>
-  <button data-tab="need"><span>🛒</span>Need List</button>
+  <button data-tab="send"><span>💬</span>Send List</button>
 </nav>
 <div class="sheetbg" id="sheetBg"></div>
 <div class="sheet" id="editSheet" role="dialog" aria-label="Edit item">
@@ -209,7 +209,6 @@ textarea.paste{min-height:104px;padding:12px}
     <div class="fld"><label>Category</label><select id="eCat"><option>Vegetables</option><option>Fish</option><option>Pasta</option><option>Other</option><option>Kitchen</option></select></div>
     <div class="fld"><label>Note</label><input id="eNote" placeholder="e.g. whole, cut"></div>
   </div>
-  <button class="btn need" id="eNeed" style="width:100%">🛒 Add to need list</button>
   <button class="bigbtn" id="eSave" style="background:var(--green);color:#fff">✓ Save</button>
   <button class="bigbtn" id="eCancel" style="background:#f7ecd7;color:var(--ink)">Cancel</button>
   <button class="delbtn" id="eDelete">Delete this item</button>
@@ -220,10 +219,10 @@ textarea.paste{min-height:104px;padding:12px}
 /* Seed: [name, category, qty(null=count it), unit, note, needFlag] */
 const SEED=[
 ["Rucola","Vegetables",2,"","",""],["Thyme","Vegetables",170,"g","",""],["Mix salad","Vegetables",3,"","",""],["Rosemary","Vegetables",120,"g","",""],["Coriander","Vegetables",120,"g","",""],["Parsley","Vegetables",1,"kg","",""],["Carrot","Vegetables",2,"kg","",""],["Celery","Vegetables",800,"g","",""],["Eggplants","Vegetables",3,"kg","",""],["Lemon","Vegetables",3,"kg","",""],["Cucumber","Vegetables",350,"g","",""],["Orange","Vegetables",1,"kg","",""],["Red onion","Vegetables",3.5,"kg","",""],["Garlic whole","Vegetables",700,"g","",""],["Garlic peeled","Vegetables",0,"","",""],["Garlic paste","Vegetables",300,"g","",""],["Basil","Vegetables",80,"g","",""],["Potatoes","Vegetables",9,"kg","whole",""],["Big tomatoes","Vegetables",3.5,"kg","bruschetta & caprese, whole",""],["Red chilli","Vegetables",30,"g","",""],["Cherry tomatoes","Vegetables",8.5,"kg","whole",""],["Eggs","Vegetables",0,"","",""],["Carbonara cream","Vegetables",1,"bag","",""],["Zucchini","Vegetables",1.7,"kg","",""],["Avocado","Vegetables",1,"","",""],
-["Octopus main","Fish",null,"","",""],["Octopus salad / ceviche","Fish",0,"","",""],["Mussels","Fish",5,"kg","",""],["Clams","Fish",3,"kg","",""],["Calamari","Fish",2,"kg","",""],["Oysters","Fish",null,"","",""],["King prawns frozen","Fish",0,"","",""],["Pescatora cleaned","Fish",null,"portion","",""],["Gamberoni cleaned","Fish",2,"box","portions",""],["Spigola fillets","Fish",10,"","",""],["Spigola whole","Fish",9,"","",""],["Pagello","Fish",3,"","",""],["Ombrina","Fish",5,"","",""],["Tuna","Fish",null,"","",""],["Swordfish","Fish",13,"","",""],["Fish mixed for soup","Fish",0,"","",""],["Salmon for gravalax","Fish",null,"","need salmon","need"],
+["Octopus main","Fish",null,"","",""],["Octopus salad / ceviche","Fish",0,"","",""],["Mussels","Fish",5,"kg","",""],["Clams","Fish",3,"kg","",""],["Calamari","Fish",2,"kg","",""],["Oysters","Fish",null,"","",""],["King prawns frozen","Fish",0,"","",""],["Pescatora cleaned","Fish",null,"portion","",""],["Gamberoni cleaned","Fish",2,"box","portions",""],["Spigola fillets","Fish",10,"","",""],["Spigola whole","Fish",9,"","",""],["Pagello","Fish",3,"","",""],["Ombrina","Fish",5,"","",""],["Tuna","Fish",null,"","",""],["Swordfish","Fish",13,"","",""],["Fish mixed for soup","Fish",0,"","",""],["Salmon for gravalax","Fish",null,"","",""],
 ["Tagliatelle","Pasta",30,"","",""],["Spaghetti","Pasta",21,"","",""],["Linguine","Pasta",26,"","",""],["Orecchiette","Pasta",5.5,"kg","",""],
 ["Ragù","Other",23,"portion","",""],["Guanciale","Other",2,"kg","cut",""],["Rabbit","Other",9,"","+ 4 whole cooked",""],["Burrata","Other",null,"","",""],["Mozzarella","Other",9,"","",""],["Whipping cream","Other",2.7,"lt","",""],["Mascarpone","Other",3,"kg","",""],["Savoiardi","Other",4.6,"kg","",""],["Ceci","Other",6,"pc","",""],["White wine","Other",null,"","",""],["Sunflower oil","Other",null,"","",""],["Olive oil","Other",null,"","",""],["Sugar","Other",1.5,"kg","",""],["Parmesan","Other",4.7,"kg","",""],["Pecorino","Other",3.4,"kg","",""],["Scamorza","Other",950,"g","",""],["Pasta sfoglia","Other",0,"","",""],["Tomato sauce","Other",0,"","",""],["Coffee","Other",500,"g","",""],
-["Takeaway boxes","Kitchen",null,"","","need"],["Nduja","Kitchen",null,"","","need"],["Gluten free savoiardi","Kitchen",null,"","","need"],["Vacuum bags 250×350","Kitchen",null,"","","need"],["Vacuum bags 300×400","Kitchen",null,"","","need"],["Small plates for salad","Kitchen",null,"","","need"],["Oil dispensers 750ml","Kitchen",null,"","×2","need"],["Sesame seeds","Kitchen",null,"","","need"],["Black olives","Kitchen",null,"","","need"],["Gloves","Kitchen",null,"","","need"],["Aluminium foil","Kitchen",null,"","","need"],["Cling film","Kitchen",null,"","","need"],["Chicken seasoning","Kitchen",null,"","","need"]
+["Takeaway boxes","Kitchen",null,"","",""],["Nduja","Kitchen",null,"","",""],["Gluten free savoiardi","Kitchen",null,"","",""],["Vacuum bags 250×350","Kitchen",null,"","",""],["Vacuum bags 300×400","Kitchen",null,"","",""],["Small plates for salad","Kitchen",null,"","",""],["Oil dispensers 750ml","Kitchen",null,"","×2",""],["Sesame seeds","Kitchen",null,"","",""],["Black olives","Kitchen",null,"","",""],["Gloves","Kitchen",null,"","",""],["Aluminium foil","Kitchen",null,"","",""],["Cling film","Kitchen",null,"","",""],["Chicken seasoning","Kitchen",null,"","",""]
 ];
 const CATS=["All","Vegetables","Fish","Pasta","Other","Kitchen"];
 const KEY="da-pablo-stock-v1";
@@ -249,8 +248,7 @@ function morningQty(it){const v=day().m[it.id];return v!=null?v:baseQty(it)}
 function currentQty(it){const d=day();if(d.n[it.id]!=null)return d.n[it.id];const m=morningQty(it);if(m==null)return null;return round(m+(d.a[it.id]||0)-(d.s[it.id]||0))}
 function round(v){return Math.round(v*100)/100}
 function fmt(v){return v==null?"—":(Math.round(v*100)/100).toString()}
-function status(it){const q=currentQty(it);if(it.need&&q==null)return"out";if(q==null)return"count";if(q<=0)return"out";if(it.low!=null&&q<=it.low)return"low";return"ok"}
-function needItems(){return S.items.filter(it=>it.need||status(it)==="out"||status(it)==="low")}
+function status(it){const q=currentQty(it);if(q==null)return"count";if(q<=0)return"out";if(it.low!=null&&q<=it.low)return"low";return"ok"}
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2200)}
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function stepFor(it){return it.unit==="g"?50:it.unit==="kg"||it.unit==="lt"?0.5:1}
@@ -307,32 +305,12 @@ function card(it){
   }else if(tab==="day"){
     h+='<span class="badge ok">'+fmt(currentQty(it))+" "+it.unit+"</span>";
   }
-  h+='<button class="iconbtn need'+(it.need?" on":"")+'" data-need data-id="'+it.id+'" title="Need list" aria-label="Need">🛒</button></div>';
+  h+='</div>';
   if(tab==="day"){
     h+='<div class="daygrid"><div class="daybox"><small>📦 Arrived</small>'+qtyControl(it,"a",d.a[it.id]||0)+
       '</div><div class="daybox"><small>🍽 Sold / used</small>'+qtyControl(it,"s",d.s[it.id]||0)+"</div></div>";
   }
   return h+"</div>";
-}
-function needText(){
-  const items=needItems();const d=new Date(date()+"T12:00");
-  let lines=["🛒 Da Pablo — NEED LIST","📅 "+d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}),""];
-  let lastCat="";
-  items.forEach(it=>{if(it.cat!==lastCat){lines.push("— "+it.cat+" —");lastCat=it.cat}
-    const st=status(it),q=currentQty(it);
-    lines.push("• "+it.name+(it.note?" ("+it.note+")":"")+(st==="out"?" — FINISHED":st==="low"?" — low, "+fmt(q)+" "+it.unit+" left":""))});
-  if(!items.length)lines.push("Nothing needed 🎉");
-  return lines.join("\n");
-}
-function renderNeed(){
-  const items=needItems();
-  let h='<div class="panel"><h2>🛒 Need list ('+items.length+')</h2><pre>'+esc(needText())+'</pre>'+
-    '<div class="actions"><button class="btn wa" id="waBtn">💬 WhatsApp</button><button class="btn primary" id="copyBtn">📋 Copy</button></div>'+
-    '<div class="actions"><button class="btn" id="shareBtn">↗ Share</button><button class="btn" id="noteCopy">📝 Copy note</button></div>'+
-    '<button class="bigbtn" style="background:#128c4a;color:#fff" id="goSend">💬 Send list — WhatsApp group format</button>'+
-    '<div class="quickneed"><input id="quickNeed" placeholder="Add need… e.g. gloves"><button id="quickNeedBtn">＋ Need</button></div></div>';
-  h+=items.map(it=>card(it)).join("")||'<div class="empty">Nothing needed 🎉</div>';
-  return h;
 }
 function renderHistory(){
   const ds=Object.keys(S.days).sort().reverse();
@@ -356,9 +334,8 @@ function renderAdd(){
 function render(){
   renderChips();renderStats();
   const v=$("view");
-  if(tab==="home"){v.innerHTML=renderHome();bindFast();return}
+  if(tab==="home"){v.innerHTML=renderHome()+renderAdd();bindFast();bind();return}
   if(tab==="send"){v.innerHTML=renderSend();bindSend();return}
-  if(tab==="need"){v.innerHTML=renderNeed()+renderAdd();bind();return}
   if(tab==="history"){v.innerHTML=renderHistory();return}
   let items=S.items.filter(it=>(cat==="All"||it.cat===cat)&&it.name.toLowerCase().includes(query)&&(!changedOnly||isChanged(it)));
   if(!items.length){v.innerHTML='<div class="empty">No item found 🔎</div>';return}
@@ -375,19 +352,6 @@ function sameAll(field){
   save();render();toast("✓✓ Same All: "+n+" filled"+(skip?", "+skip+" count it":""));
 }
 function bind(){
-  const copy=$("copyBtn");if(copy)copy.onclick=async()=>{
-    try{await navigator.clipboard.writeText(needText());toast("Copied ✓ Paste in WhatsApp")}
-    catch(e){const ta=document.createElement("textarea");ta.value=needText();document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Copied ✓")}
-  };
-  const wa=$("waBtn");if(wa)wa.onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(needText()),"_blank");
-  const sh=$("shareBtn");if(sh)sh.onclick=async()=>{if(navigator.share){try{await navigator.share({title:"Da Pablo Need List",text:needText()})}catch(e){}}else if(copy)copy.onclick()};
-  const gs=$("goSend");if(gs)gs.onclick=()=>{tab="send";window.scrollTo(0,0);render()};
-  const qnb=$("quickNeedBtn");if(qnb)qnb.onclick=()=>{
-    const v=$("quickNeed").value.trim();if(!v){toast("Type item first ✏️");return}
-    let it=matchItem(v,S.items);
-    if(!it){it={id:"i"+Date.now(),name:v.charAt(0).toUpperCase()+v.slice(1),cat:"Kitchen",seed:null,unit:"",note:"",need:true,low:null};S.items.push(it)}
-    it.need=true;save();render();toast("🛒 "+it.name+" on need list");
-  };
   const ncb=$("noteCopy");if(ncb)ncb.onclick=async()=>{
     try{await navigator.clipboard.writeText(noteText());toast("Note copied ✓")}
     catch(e){const ta=document.createElement("textarea");ta.value=noteText();document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Note copied ✓")}
@@ -481,18 +445,18 @@ function parseList(text,items){
       const rest=line.replace(/^we need[:,]?\s*/i,"");
       if(rest){rest.split(/,| and /).map(x=>x.trim()).filter(Boolean).forEach(part=>{
         const it=matchItem(part,items);
-        if(it)out.needs.push(it);else out.unmatched.push("We need: "+part);
+        if(it)out.blank.push(it);else out.unmatched.push(part);
       });}
       needMode=true;return;
     }
     if(needMode&&!/\d/.test(line)){
       const it=matchItem(line,items);
-      if(it){out.needs.push(it);return}
+      if(it){out.blank.push(it);return}
       out.unmatched.push(line);return;
     }
     /* vacuum bags both sizes on one line */
     if(/vacc?um/i.test(line)&&line.includes("250")&&line.includes("300")){
-      items.filter(it=>normName(it.name).includes("vacuum")).forEach(it=>out.needs.push(it));return}
+      items.filter(it=>normName(it.name).includes("vacuum")).forEach(it=>out.blank.push(it));return}
     /* strip "we have" and parenthetical notes for matching (Eggs line) */
     line=line.replace(/\bwe have\b/gi," ").replace(/\([^)]*\)/g," ").replace(/\s+/g," ").trim();
     /* name part = before number / dash-number */
@@ -513,24 +477,23 @@ function parseList(text,items){
 function sendLine(it){
   const v=currentQty(it);
   const unitWord=u=>u==="g"?"grams":u;
-  return it.name+"-  "+(v==null?"":fmt(v)+(it.unit?" "+unitWord(it.unit):""))+(it.note&&it.cat!=="Kitchen"?" "+it.note:"");
+  return it.name+"-  "+(v==null?"":fmt(v)+(it.unit?" "+unitWord(it.unit):""))+(it.note&&!/^need\b/i.test(it.note)?" "+it.note:"");
 }
 function sendSections(){
   const byCat=c=>S.items.filter(it=>it.cat===c);
   const trioNames=["Ragù","Guanciale","Rabbit"];
   const trio=trioNames.map(n=>S.items.find(it=>it.name===n)).filter(Boolean);
-  const fish=byCat("Fish").filter(it=>it.name!=="Salmon for gravalax");
+  const fish=byCat("Fish");
   const other=byCat("Other").filter(it=>!trioNames.includes(it.name));
-  const needList=S.items.filter(it=>it.need);
   const sec=(key,title,header,items,blankAfter)=>({key:key,title:title,
-    text:(header?header+"\n"+(blankAfter?"\n":""):"")+items.map(it=>key==="need"?it.name+(it.note&&!/^need\b/i.test(it.note)?" "+it.note:""):sendLine(it)).join("\n")});
+    text:(header?header+"\n"+(blankAfter?"\n":""):"")+items.map(it=>sendLine(it)).join("\n")});
   return [
     sec("vegetables","🥬 Vegetables","Vegetables we have : ",byCat("Vegetables"),true),
     sec("fish","🐟 Fish","Fish : ",fish,false),
     sec("meat","🍖 Ragù / Guanciale / Rabbit","",trio,false),
     sec("other","🧀 Other","Other",other,false),
     sec("pasta","🍝 Pasta","Pasta we have: ",byCat("Pasta"),false),
-    sec("need","🛒 We need","We need : ",needList,true)
+    sec("kitchen","🍽️ Kitchen","Kitchen : ",byCat("Kitchen"),false)
   ];
 }
 function noteText(){return sendSections().map(x=>x.text).join("\n\n")}
@@ -560,12 +523,11 @@ function renderHome(){
   let h='<div class="hello">What do you want to do?</div><div class="big3">'+
     '<button class="homebtn morning" data-go="morning"><span class="ic">🌅</span><span><b>Morning Count</b><small>'+mc+" / "+total+' counted — tap to count</small></span><span class="go">›</span></button>'+
     '<button class="homebtn night" data-go="night"><span class="ic">🌙</span><span><b>Night Count</b><small>'+nc+" / "+total+' counted — tap to count</small></span><span class="go">›</span></button>'+
-    '<button class="homebtn needb" data-go="need"><span class="ic">🛒</span><span><b>Need List</b><small>'+needItems().length+' items — send to boss / supplier</small></span><span class="go">›</span></button>'+
-    '<button class="homebtn sendb" data-go="send"><span class="ic">💬</span><span><b>Send List WhatsApp</b><small>Vegetables · Fish · Other · Pasta · We need — separate messages</small></span><span class="go">›</span></button></div>';
+    '<button class="homebtn sendb" data-go="send"><span class="ic">💬</span><span><b>Send List WhatsApp</b><small>Vegetables · Fish · Other · Pasta · Kitchen — separate messages</small></span><span class="go">›</span></button></div>';
   h+='<div class="panel"><h2>⚡ Fast paste</h2>'+
     '<p style="color:var(--mut);font-size:14px;margin:0 0 10px">Write your note like always, paste it here. Only changed items needed.</p>'+
     '<div class="seg" style="grid-template-columns:1fr 1fr">'+modeBtn("m","🌅 For Morning")+modeBtn("n","🌙 For Night")+"</div>"+
-    '<textarea class="paste" id="pasteBox" placeholder="Mussels- 3 kg&#10;Clams- 1 kg&#10;Eggs- 0&#10;We need: gloves, black olives">'+esc(pasteText)+'</textarea>'+
+    '<textarea class="paste" id="pasteBox" placeholder="Mussels- 3 kg&#10;Clams- 1 kg&#10;Eggs- 0&#10;Gloves- 2">'+esc(pasteText)+'</textarea>'+
     '<div class="actions"><button class="btn" id="pasteBtn">📋 Paste</button><button class="btn gold" id="speakBtn">🎤 Speak</button></div>'+
     '<button class="bigbtn" style="background:var(--red);color:#fff" id="parseBtn">⚡ Update from list</button>'+
     '<div id="fastPrev"></div></div>';
@@ -608,15 +570,13 @@ function bindFast(){
       const isSame=old!=null&&old===u.qty;
       rows+='<div class="'+(isSame?"same":"chg")+'">'+(isSame?"= ":"✏️ ")+esc(u.item.name)+": "+fmt(old)+" → "+fmt(u.qty)+" "+u.item.unit+"</div>";
     });
-    res.needs.forEach(it=>{rows+='<div class="chg">🛒 Need: '+esc(it.name)+"</div>"});
     res.blank.forEach(it=>{rows+='<div class="same">? '+esc(it.name)+" — no number, skipped</div>"});
     res.unmatched.forEach(u=>{rows+='<div class="bad">⚠️ Not found: '+esc(u)+"</div>"});
     if(!rows)rows='<div class="bad">Nothing understood — check list</div>';
     $("fastPrev").innerHTML='<div class="prev">'+rows+"</div>"+
-      '<button class="bigbtn" style="background:var(--green);color:#fff" id="applyBtn">✓ Apply '+res.updates.length+" updates"+(res.needs.length?" + "+res.needs.length+" need":"")+"</button>";
+      '<button class="bigbtn" style="background:var(--green);color:#fff" id="applyBtn">✓ Apply '+res.updates.length+" updates"+"</button>";
     $("applyBtn").onclick=()=>{
       res.updates.forEach(u=>{d[fastMode][u.item.id]=u.qty});
-      res.needs.forEach(it=>{it.need=true});
       save();toast("⚡ Done: "+res.updates.length+" updated");render();
     };
     $("fastPrev").scrollIntoView({behavior:"smooth",block:"nearest"});
@@ -651,10 +611,7 @@ $("view").addEventListener("click",e=>{
     d[f][it.id]=v;save();refreshCard(same,it);toast("✓ "+it.name+" same");return}
   const ed=e.target.closest("[data-edit]");
   if(ed){const it=S.items.find(x=>x.id===ed.dataset.id);if(it)openEdit(it);return}
-  const need=e.target.closest("[data-need]");
-  if(need){const it=S.items.find(x=>x.id===need.dataset.id);it.need=!it.need;save();
-    if(tab==="need"){render()}else{refreshCard(need,it)}
-    toast(it.need?"🛒 "+it.name+" on need list":it.name+" removed from need");return}
+
   /* Tap anywhere else on the row = Edit */
   const rowEl=e.target.closest("[data-card]");
   if(rowEl&&!e.target.closest("button,input,select,textarea,a")){
@@ -663,25 +620,22 @@ $("view").addEventListener("click",e=>{
 });
 
 /* ===== EDIT SHEET ===== */
-let editId=null,editNeed=false;
+let editId=null;
 function openEdit(it){
-  editId=it.id;editNeed=!!it.need;
+  editId=it.id;
   $("editTitle").textContent="✏️ Edit — "+it.name;
   $("eName").value=it.name;$("eUnit").value=it.unit||"";$("eCat").value=it.cat;$("eNote").value=it.note||"";
   const q=currentQty(it);$("eQty").value=q==null?"":q;
   $("eQtyLabel").textContent=tab==="morning"?"Morning quantity":"Quantity now";
-  paintEditNeed();
   $("sheetBg").classList.add("show");$("editSheet").classList.add("show");
 }
-function paintEditNeed(){const b=$("eNeed");b.classList.toggle("on",editNeed);b.textContent=editNeed?"🛒 On need list ✓ (tap to remove)":"🛒 Add to need list"}
 function closeEdit(){$("sheetBg").classList.remove("show");$("editSheet").classList.remove("show");editId=null}
 $("sheetBg").onclick=closeEdit;
 $("eCancel").onclick=closeEdit;
-$("eNeed").onclick=()=>{editNeed=!editNeed;paintEditNeed()};
 $("eSave").onclick=()=>{
   const it=S.items.find(x=>x.id===editId);if(!it){closeEdit();return}
   const name=$("eName").value.trim();if(!name){toast("Write item name ✏️");return}
-  it.name=name;it.unit=$("eUnit").value;it.cat=$("eCat").value;it.note=$("eNote").value.trim();it.need=editNeed;
+  it.name=name;it.unit=$("eUnit").value;it.cat=$("eCat").value;it.note=$("eNote").value.trim();
   const d=day(),field=tab==="morning"?"m":"n",v=$("eQty").value===""?null:parseFloat($("eQty").value);
   if(v==null||isNaN(v))delete d[field][it.id];else d[field][it.id]=Math.max(0,v);
   if(it.seed==null&&v!=null)it.seed=v;
