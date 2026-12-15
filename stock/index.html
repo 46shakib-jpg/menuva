@@ -167,32 +167,6 @@ textarea.paste{min-height:104px;padding:12px}
 .hist{margin:6px 10px;padding:10px 12px;border-radius:13px}
 .empty{padding:26px 20px}
 @media(max-width:360px){.qin{width:50px}.step{width:29px}.iconbtn{width:33px}.name{font-size:13.5px}}
-/* ===== ARRIVED PHOTO ===== */
-nav{grid-template-columns:repeat(5,1fr)!important}
-.homebtn.photo{background:linear-gradient(135deg,#0e7490,#178a4c)}
-.photo-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
-.photo-actions button{border:0;border-radius:16px;padding:17px 8px;font-size:16px;font-weight:800;color:#fff;background:var(--red)}
-.photo-actions button:last-child{background:#0e7490}
-.photo-help{color:var(--mut);font-size:13px;line-height:1.45;margin:9px 2px 0}
-.photo-main{width:100%;max-height:52vh;object-fit:contain;background:#20140d;border-radius:16px;display:block}
-.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.photo-thumb{position:relative;border:0;padding:0;border-radius:13px;overflow:hidden;background:#eee;aspect-ratio:1}
-.photo-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.photo-thumb.on{outline:3px solid var(--green);outline-offset:-3px}
-.photo-thumb small{position:absolute;left:5px;bottom:5px;background:rgba(0,0,0,.68);color:#fff;border-radius:99px;padding:3px 7px;font-weight:800}
-textarea.arr-note{width:100%;min-height:82px;border:1.5px solid var(--line);border-radius:14px;padding:12px;font-size:16px;font-family:inherit;background:#fffaf0;outline:none;resize:vertical}
-.quickadd{display:grid;grid-template-columns:1fr 76px;gap:8px;margin-top:9px}
-.quickadd input{border:1.5px solid var(--line);border-radius:13px;padding:13px;font-size:16px;background:#fff;outline:none;min-width:0}
-.arrival{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px;margin:7px 0}
-.arrival img{width:52px;height:52px;object-fit:cover;border-radius:10px;flex:0 0 auto}
-.arrival .grow{flex:1;min-width:0}.arrival b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.arrival small{color:var(--mut)}
-.arrival button{border:0;background:#ffe1e1;color:var(--red);border-radius:10px;padding:10px;font-weight:800}
-.photo-empty{text-align:center;color:var(--mut);padding:22px 12px;border:1.5px dashed var(--line);border-radius:16px;background:#fffaf0}
-.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:60;display:none;align-items:center;justify-content:center;padding:14px}
-.lightbox.show{display:flex}.lightbox img{max-width:100%;max-height:92vh;object-fit:contain;border-radius:12px}
-.lightbox button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:46px;height:46px;border:0;border-radius:50%;background:#fff;font-size:24px;font-weight:800}
-.ocr-status{font-size:13px;font-weight:700;color:var(--mut);margin-top:8px}
 </style>
 </head>
 <body>
@@ -217,7 +191,6 @@ textarea.arr-note{width:100%;min-height:82px;border:1.5px solid var(--line);bord
   <button data-tab="home"><span>🏠</span>Home</button>
   <button data-tab="morning"><span>🌅</span>Morning</button>
   <button data-tab="night"><span>🌙</span>Night</button>
-  <button data-tab="photo"><span>📷</span>Arrived</button>
   <button data-tab="need"><span>🛒</span>Need List</button>
 </nav>
 <div class="sheetbg" id="sheetBg"></div>
@@ -237,7 +210,6 @@ textarea.arr-note{width:100%;min-height:82px;border:1.5px solid var(--line);bord
   <button class="bigbtn" id="eCancel" style="background:#f7ecd7;color:var(--ink)">Cancel</button>
   <button class="delbtn" id="eDelete">Delete this item</button>
 </div>
-<div class="lightbox" id="photoLightbox"><button id="photoClose" aria-label="Close photo">×</button><img id="photoBig" alt="Arrived items photo"></div>
 <div class="toast" id="toast"></div>
 <script>
 "use strict";
@@ -261,12 +233,12 @@ if(!S||!S.items){
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
 let searchTimer=null;
-let tab="home",cat="All",query="",changedOnly=false,fastMode="n",fastPreview=null,pasteText="",selectedPhotoId=null;
+let tab="home",cat="All",query="",changedOnly=false,fastMode="n",fastPreview=null,pasteText="";
 const $=id=>document.getElementById(id);
 const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 $("date").value=todayStr();
 const date=()=>$("date").value||todayStr();
-function day(){const d=date();if(!S.days[d])S.days[d]={m:{},a:{},s:{},n:{},photos:[],arrivals:[]};const x=S.days[d];x.m=x.m||{};x.a=x.a||{};x.s=x.s||{};x.n=x.n||{};x.photos=x.photos||[];x.arrivals=x.arrivals||[];return x}
+function day(){const d=date();if(!S.days[d])S.days[d]={m:{},a:{},s:{},n:{}};const x=S.days[d];x.m=x.m||{};x.a=x.a||{};x.s=x.s||{};x.n=x.n||{};return x}
 function prevNight(id){const ds=Object.keys(S.days).filter(d=>d<date()).sort();for(let i=ds.length-1;i>=0;i--){const v=S.days[ds[i]].n[id];if(v!=null)return v}return null}
 function baseQty(it){const p=prevNight(it.id);return p!=null?p:it.seed}
 function morningQty(it){const v=day().m[it.id];return v!=null?v:baseQty(it)}
@@ -382,7 +354,6 @@ function render(){
   if(tab==="home"){v.innerHTML=renderHome();bindFast();return}
   if(tab==="need"){v.innerHTML=renderNeed()+renderAdd();bind();return}
   if(tab==="history"){v.innerHTML=renderHistory();return}
-  if(tab==="photo"){v.innerHTML=renderPhoto();bindPhoto();return}
   let items=S.items.filter(it=>(cat==="All"||it.cat===cat)&&it.name.toLowerCase().includes(query)&&(!changedOnly||isChanged(it)));
   if(!items.length){v.innerHTML='<div class="empty">No item found 🔎</div>';return}
   let h="";
@@ -561,7 +532,6 @@ function renderHome(){
   let h='<div class="hello">What do you want to do?</div><div class="big3">'+
     '<button class="homebtn morning" data-go="morning"><span class="ic">🌅</span><span><b>Morning Count</b><small>'+mc+" / "+total+' counted — tap to count</small></span><span class="go">›</span></button>'+
     '<button class="homebtn night" data-go="night"><span class="ic">🌙</span><span><b>Night Count</b><small>'+nc+" / "+total+' counted — tap to count</small></span><span class="go">›</span></button>'+
-    '<button class="homebtn photo" data-go="photo"><span class="ic">📷</span><span><b>Arrived Photo</b><small>'+day().photos.length+' photos · '+day().arrivals.length+' arrivals today</small></span><span class="go">›</span></button>'+
     '<button class="homebtn needb" data-go="need"><span class="ic">🛒</span><span><b>Need List</b><small>'+needItems().length+' items — send to boss / supplier</small></span><span class="go">›</span></button></div>';
   h+='<div class="panel"><h2>⚡ Fast paste</h2>'+
     '<p style="color:var(--mut);font-size:14px;margin:0 0 10px">Write your note like always, paste it here. Only changed items needed.</p>'+
@@ -573,145 +543,6 @@ function renderHome(){
   h+='<div class="smalllinks"><button data-go="day">📦 Arrived / Sold</button><button data-go="history">📜 History</button><button id="noteCopyHome">📝 Copy note</button></div>';
   return h;
 }
-
-/* ===== ARRIVED PHOTO: camera/gallery, local save, OCR if browser supports it ===== */
-function photoTime(ts){return new Date(ts).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}
-function selectedPhoto(){const ps=day().photos;return ps.find(p=>p.id===selectedPhotoId)||ps[ps.length-1]||null}
-function renderPhoto(){
-  const d=day(),sel=selectedPhoto();if(sel)selectedPhotoId=sel.id;
-  const ocrOK="TextDetector" in window;
-  let h='<div class="panel"><h2>📷 Arrived Photo</h2>'+
-    '<p style="color:var(--mut);font-size:14px;margin:0">Photo from WhatsApp group / delivery. Save it, write what arrived, add items fast.</p>'+
-    '<div class="photo-actions"><button id="openCamera">📸 Open Camera</button><button id="addPhotoBtn">🖼️ Add Photo</button></div>'+
-    '<input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>'+
-    '<input id="photoInput" type="file" accept="image/*" multiple hidden>'+
-    '<div class="photo-help">Photos save only on this phone. '+(ocrOK?'OCR is available in this browser.':'OCR is not available in this browser — use quick add below the photo.')+'</div></div>';
-  if(sel){
-    h+='<div class="panel"><h2>👀 Photo '+photoTime(sel.time)+'</h2>'+
-      '<img class="photo-main" id="mainPhoto" src="'+sel.src+'" alt="Arrived items photo">'+
-      '<div class="actions"><button class="btn" id="zoomPhoto">⛶ Tap photo / enlarge</button>'+
-      (ocrOK?'<button class="btn gold" id="ocrBtn">🔎 Read text OCR</button>':'')+
-      '<button class="btn need" id="deletePhoto">🗑 Delete</button></div>'+
-      '<div class="ocr-status" id="ocrStatus">'+(sel.ocr?'OCR text saved in note below.':'')+'</div>'+
-      '<h3 style="margin:14px 0 7px">✏️ What arrived?</h3>'+
-      '<textarea class="arr-note" id="photoNote" placeholder="Mussels 5 kg&#10;Clams 3 kg&#10;Eggs 30">'+esc(sel.note||"")+'</textarea>'+
-      '<button class="bigbtn" id="savePhotoNote" style="background:var(--green);color:#fff">✓ Save note</button>'+
-      '<h3 style="margin:16px 0 4px">⚡ Quick add from photo</h3>'+
-      '<div class="quickadd"><input id="arrItem" list="arrItems" placeholder="Item… e.g. Mussels" autocomplete="off">'+
-      '<input id="arrQty" type="number" step="any" min="0" inputmode="decimal" placeholder="Qty"></div>'+
-      '<datalist id="arrItems">'+S.items.map(it=>'<option value="'+esc(it.name)+'">').join("")+'</datalist>'+
-      '<button class="bigbtn" id="addArrival" style="background:var(--red);color:#fff">📦 Add arrived item</button>'+
-      '<div class="photo-help">This adds to today’s Arrived quantity, so Night Sold calculation stays correct.</div></div>';
-  }else{
-    h+='<div class="panel"><div class="photo-empty">No arrived photo today.<br>Tap <b>Open Camera</b> or <b>Add Photo</b>.</div></div>';
-  }
-  h+='<div class="panel"><h2>📦 Today arrivals ('+d.arrivals.length+')</h2>';
-  if(d.arrivals.length){
-    h+=d.arrivals.slice().reverse().map(a=>{
-      const ph=d.photos.find(p=>p.id===a.photoId);
-      return '<div class="arrival">'+(ph?'<img src="'+ph.src+'" alt="">':'')+
-      '<div class="grow"><b>'+esc(a.name)+' — '+fmt(a.qty)+' '+esc(a.unit||"")+'</b><small>'+photoTime(a.time)+(a.note?' · '+esc(a.note):'')+'</small></div>'+
-      '<button data-del-arrival="'+a.id+'" aria-label="Undo arrival">Undo</button></div>';
-    }).join("");
-  }else h+='<div class="photo-empty">Nothing added yet.</div>';
-  h+='</div>';
-  if(d.photos.length){
-    h+='<div class="panel"><h2>🖼️ Today photos ('+d.photos.length+')</h2><div class="photo-grid">'+
-      d.photos.slice().reverse().map(p=>'<button class="photo-thumb'+(sel&&p.id===sel.id?' on':'')+'" data-photo="'+p.id+'"><img src="'+p.src+'" alt="Arrived photo"><small>'+photoTime(p.time)+'</small></button>').join("")+
-      '</div></div>';
-  }
-  return h;
-}
-function compressPhoto(file){
-  return new Promise((resolve,reject)=>{
-    const url=URL.createObjectURL(file),img=new Image();
-    img.onload=()=>{
-      try{
-        const max=1100,scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
-        const c=document.createElement("canvas");
-        c.width=Math.max(1,Math.round(img.naturalWidth*scale));
-        c.height=Math.max(1,Math.round(img.naturalHeight*scale));
-        c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-        URL.revokeObjectURL(url);
-        resolve(c.toDataURL("image/jpeg",0.72));
-      }catch(e){URL.revokeObjectURL(url);reject(e)}
-    };
-    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("photo"))};
-    img.src=url;
-  });
-}
-async function runOCR(photo){
-  const st=$("ocrStatus");
-  if(!("TextDetector" in window)){if(st)st.textContent="OCR not available here — write items manually.";return}
-  if(st)st.textContent="🔎 Reading text…";
-  try{
-    const blob=await (await fetch(photo.src)).blob();
-    const bmp=await createImageBitmap(blob);
-    const found=await new TextDetector().detect(bmp);
-    const text=found.map(x=>x.rawValue).filter(Boolean).join("\n").trim();
-    if(text){
-      photo.ocr=text;
-      if(!photo.note||!photo.note.includes(text))photo.note=((photo.note||"")+"\n"+text).trim();
-      save();render();toast("OCR text added ✓ Check note");
-    }else if(st)st.textContent="No text found in photo — write items manually.";
-  }catch(e){if(st)st.textContent="OCR could not read this photo — write items manually."}
-}
-async function addPhotos(files){
-  const list=[...files].filter(f=>f.type.startsWith("image/"));
-  if(!list.length){toast("Choose a photo 📷");return}
-  toast("Saving photo…");
-  let added=0,last=null;
-  for(const file of list){
-    try{
-      const src=await compressPhoto(file);
-      const photo={id:"p"+Date.now()+"_"+Math.random().toString(36).slice(2,7),src:src,note:"",ocr:"",time:Date.now()};
-      day().photos.push(photo);
-      if(!save()){day().photos.pop();toast("Phone storage full — delete old photos");break}
-      selectedPhotoId=photo.id;last=photo;added++;
-    }catch(e){toast("Photo could not save")}
-  }
-  render();
-  if(added)toast("📷 Photo saved ✓ Write what arrived");
-  if(last&&"TextDetector" in window)runOCR(last);
-}
-function bindPhoto(){
-  $("openCamera").onclick=()=>$("cameraInput").click();
-  $("addPhotoBtn").onclick=()=>$("photoInput").click();
-  $("cameraInput").onchange=e=>{addPhotos(e.target.files);e.target.value=""};
-  $("photoInput").onchange=e=>{addPhotos(e.target.files);e.target.value=""};
-  document.querySelectorAll("[data-photo]").forEach(b=>b.onclick=()=>{selectedPhotoId=b.dataset.photo;render();window.scrollTo(0,0)});
-  document.querySelectorAll("[data-del-arrival]").forEach(b=>b.onclick=()=>{
-    const d=day(),a=d.arrivals.find(x=>x.id===b.dataset.delArrival);if(!a)return;
-    if(a.itemId&&d.a[a.itemId]!=null){d.a[a.itemId]=Math.max(0,round(d.a[a.itemId]-a.qty));if(!d.a[a.itemId])delete d.a[a.itemId]}
-    d.arrivals=d.arrivals.filter(x=>x.id!==a.id);save();render();toast("Arrival removed");
-  });
-  const sel=selectedPhoto();if(!sel)return;
-  const zoom=()=>{$("photoBig").src=sel.src;$("photoLightbox").classList.add("show")};
-  $("mainPhoto").onclick=zoom;$("zoomPhoto").onclick=zoom;
-  $("savePhotoNote").onclick=()=>{sel.note=$("photoNote").value.trim();save();toast("✓ Note saved");render()};
-  $("deletePhoto").onclick=()=>{
-    if(!confirm("Delete this photo? Arrival items stay saved."))return;
-    day().photos=day().photos.filter(p=>p.id!==sel.id);selectedPhotoId=null;save();render();toast("Photo deleted");
-  };
-  const ocr=$("ocrBtn");if(ocr)ocr.onclick=()=>runOCR(sel);
-  $("addArrival").onclick=()=>{
-    const name=$("arrItem").value.trim(),qty=parseFloat($("arrQty").value);
-    if(!name){toast("Write item name ✏️");$("arrItem").focus();return}
-    if(isNaN(qty)||qty<=0){toast("Write quantity 🔢");$("arrQty").focus();return}
-    let it=matchItem(name,S.items);
-    if(!it){
-      it={id:"i"+Date.now(),name:name.charAt(0).toUpperCase()+name.slice(1),cat:"Other",seed:null,unit:"",note:"",need:false,low:null};
-      S.items.push(it);
-    }
-    const d=day();d.a[it.id]=round((d.a[it.id]||0)+qty);it.need=false;
-    sel.note=$("photoNote").value.trim();
-    d.arrivals.push({id:"a"+Date.now(),itemId:it.id,name:it.name,qty:qty,unit:it.unit||"",photoId:sel.id,time:Date.now(),note:""});
-    if(!save()){toast("Phone storage full");return}
-    render();toast("📦 Arrived: "+it.name+" "+fmt(qty)+" "+it.unit);
-  };
-}
-$("photoClose").onclick=()=>$("photoLightbox").classList.remove("show");
-$("photoLightbox").onclick=e=>{if(e.target.id==="photoLightbox")e.target.classList.remove("show")};
 
 function bindFast(){
   document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{tab=b.dataset.go;window.scrollTo(0,0);render()});
