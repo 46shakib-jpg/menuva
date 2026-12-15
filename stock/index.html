@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Da Pablo Stock</title>
+<meta name="theme-color" content="#b30d1d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Da Pablo Stock">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{--red:#b30d1d;--red2:#e31e24;--gold:#e3c078;--ink:#241a12;--mut:#7a6a58;--bg:#fffaf0;--card:#fff;--line:#f0e2cc;--green:#178a4c;--amber:#e08a00}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:96px}
+header{background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;position:relative}
+header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#fff 0 12px,rgba(227,30,36,.55) 12px 24px),repeating-linear-gradient(0deg,#fff 0 12px,rgba(227,30,36,.55) 12px 24px);opacity:.9}
+h1{margin:0;font-size:26px;letter-spacing:.2px}
+h1 span{color:var(--gold)}
+.sub{opacity:.92;font-size:13px;margin-top:2px}
+.toprow{display:flex;gap:8px;align-items:center;justify-content:space-between}
+input[type=date]{border:0;border-radius:12px;padding:10px;font-size:15px;font-weight:600;background:#fff;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 12px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;box-shadow:0 2px 10px rgba(120,70,0,.06)}
+.stat b{display:block;font-size:20px}.stat small{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+.stat.red b{color:var(--red2)}.stat.amber b{color:var(--amber)}.stat.green b{color:var(--green)}
+.progress{height:8px;background:#f3e5cd;border-radius:99px;margin:12px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--green));width:0;transition:width .3s}
+.search{margin:0 12px 10px;display:flex;gap:8px}
+.search input{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-size:16px;background:#fff;outline:none}
+.search input:focus{border-color:var(--gold)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 12px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:9px 14px;font-weight:700;font-size:14px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cat{padding:14px 16px 6px;font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--red)}
+.card{margin:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 2px 12px rgba(120,70,0,.05)}
+.card.low{border-color:#ffc46b;background:#fff8ea}.card.out{border-color:#ffb3b3;background:#fff3f3}.card.done{border-color:#bfe6cf}
+.row{display:flex;align-items:center;gap:10px}
+.name{flex:1;font-weight:700;font-size:16px;line-height:1.25}
+.note{display:block;font-weight:500;color:var(--mut);font-size:12px;margin-top:2px}
+.badge{font-size:11px;font-weight:800;padding:4px 8px;border-radius:99px;background:#f3e5cd;color:#8a6420;white-space:nowrap}
+.badge.out{background:var(--red2);color:#fff}.badge.low{background:#ffb020;color:#4a2f00}.badge.ok{background:#dff5e7;color:var(--green)}
+.qty{display:flex;align-items:center;gap:6px}
+.step{width:44px;height:44px;border-radius:14px;border:0;font-size:24px;font-weight:800;background:#f7ecd7;color:var(--ink)}
+.step.plus{background:var(--green);color:#fff}.step.minus{background:#ffe1e1;color:var(--red)}
+.qin{width:74px;height:44px;text-align:center;border:1.5px solid var(--line);border-radius:14px;font-size:17px;font-weight:800;outline:none}
+.qin:focus{border-color:var(--gold)}
+.unit{color:var(--mut);font-weight:700;font-size:13px;min-width:26px}
+.actions{display:flex;gap:8px;margin-top:10px}
+.btn{flex:1;border:0;border-radius:14px;padding:13px;font-size:15px;font-weight:800;background:#f7ecd7;color:var(--ink)}
+.btn.same{background:#dff5e7;color:var(--green)}.btn.need{background:#fff;border:1.5px solid #ffb3b3;color:var(--red)}
+.btn.need.on{background:var(--red2);color:#fff;border-color:var(--red2)}
+.btn.primary{background:var(--red);color:#fff}.btn.wa{background:#25d366;color:#fff}.btn.gold{background:var(--gold);color:#4a2f00}
+.calc{margin-top:8px;font-size:13px;color:var(--mut)}.calc b{color:var(--ink)}
+.daygrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.daybox{background:#fffaf0;border:1px solid var(--line);border-radius:14px;padding:8px}
+.daybox small{display:block;text-align:center;font-weight:800;text-transform:uppercase;font-size:11px;letter-spacing:.6px;color:var(--mut);margin-bottom:6px}
+.daybox .qty{justify-content:center}.daybox .qin{width:60px}.daybox .step{width:40px;height:40px}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:20}
+nav button{border:0;background:transparent;font-size:12px;font-weight:800;color:var(--mut);padding:8px 2px;border-radius:14px}
+nav button span{display:block;font-size:20px;margin-bottom:2px}
+nav button.on{background:#ffe9e9;color:var(--red)}
+.panel{margin:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.panel h2{margin:0 0 8px;font-size:19px}
+pre{white-space:pre-wrap;font-family:inherit;background:#fffaf0;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:15px;line-height:1.5}
+.hist{margin:8px 12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+.hist b{font-size:16px}.hist div{color:var(--mut);font-size:14px;margin-top:4px;line-height:1.5}
+.addform{display:grid;grid-template-columns:1fr 90px;gap:8px}
+.addform input,.addform select{border:1.5px solid var(--line);border-radius:14px;padding:13px;font-size:16px;background:#fff;width:100%}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.install{margin:12px;background:linear-gradient(135deg,#2b1a10,#4a2410);color:#fff;border-radius:18px;padding:14px;display:none}
+.install b{color:var(--gold)}.install p{margin:6px 0 10px;line-height:1.45;font-size:14px}
+.empty{text-align:center;color:var(--mut);padding:34px 20px;font-size:16px}
+@media(min-width:700px){main{max-width:680px;margin:auto}.stats,.search,.chips{max-width:680px;margin-left:auto;margin-right:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="toprow">
+    <div><h1>Da Pablo <span>Stock</span></h1><div class="sub">Morning · Day · Night — count fast, need list ready</div></div>
+    <input type="date" id="date">
+  </div>
+</header>
+<main>
+  <div class="install" id="installBox">
+    <b>📲 Put this app on your phone</b>
+    <p id="installText">Tap Share ⬆️ then “Add to Home Screen”.</p>
+    <div class="actions"><button class="btn gold" id="installBtn">Install app</button><button class="btn" id="installHide">Later</button></div>
+  </div>
+  <div class="stats">
+    <div class="stat green"><b id="stDone">0</b><small id="stDoneL">Counted</small></div>
+    <div class="stat red"><b id="stOut">0</b><small>Finished</small></div>
+    <div class="stat amber"><b id="stLow">0</b><small>Low</small></div>
+    <div class="stat"><b id="stNeed">0</b><small>Need list</small></div>
+  </div>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="search"><input id="q" type="search" placeholder="🔎 Search item… e.g. mussels" autocomplete="off"></div>
+  <div class="chips" id="chips"></div>
+  <div id="view"></div>
+</main>
+<nav id="nav">
+  <button data-tab="morning"><span>🌅</span>Morning</button>
+  <button data-tab="day"><span>☀️</span>Day</button>
+  <button data-tab="night"><span>🌙</span>Night</button>
+  <button data-tab="need"><span>🛒</span>Need</button>
+  <button data-tab="history"><span>📜</span>History</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+/* Seed: [name, category, qty(null=count it), unit, note, needFlag] */
+const SEED=[
+["Rucola","Vegetables",2,"","",""],["Thyme","Vegetables",170,"g","",""],["Mix salad","Vegetables",3,"","",""],["Rosemary","Vegetables",120,"g","",""],["Coriander","Vegetables",120,"g","",""],["Parsley","Vegetables",1,"kg","",""],["Carrot","Vegetables",2,"kg","",""],["Celery","Vegetables",800,"g","",""],["Eggplants","Vegetables",3,"kg","",""],["Lemon","Vegetables",3,"kg","",""],["Cucumber","Vegetables",350,"g","",""],["Orange","Vegetables",1,"kg","",""],["Red onion","Vegetables",3.5,"kg","",""],["Garlic whole","Vegetables",700,"g","",""],["Garlic peeled","Vegetables",0,"","",""],["Garlic paste","Vegetables",300,"g","",""],["Basil","Vegetables",80,"g","",""],["Potatoes","Vegetables",9,"kg","whole",""],["Big tomatoes","Vegetables",3.5,"kg","bruschetta & caprese, whole",""],["Red chilli","Vegetables",30,"g","",""],["Cherry tomatoes","Vegetables",8.5,"kg","whole",""],["Eggs","Vegetables",0,"","",""],["Carbonara cream","Vegetables",1,"bag","",""],["Zucchini","Vegetables",1.7,"kg","",""],["Avocado","Vegetables",1,"","",""],
+["Octopus main","Fish",null,"","",""],["Octopus salad / ceviche","Fish",0,"","",""],["Mussels","Fish",5,"kg","",""],["Clams","Fish",3,"kg","",""],["Calamari","Fish",2,"kg","",""],["Oysters","Fish",null,"","",""],["King prawns frozen","Fish",0,"","",""],["Pescatora cleaned","Fish",null,"portion","",""],["Gamberoni cleaned","Fish",2,"box","portions",""],["Spigola fillets","Fish",10,"","",""],["Spigola whole","Fish",9,"","",""],["Pagello","Fish",3,"","",""],["Ombrina","Fish",5,"","",""],["Tuna","Fish",null,"","",""],["Swordfish","Fish",13,"","",""],["Fish mixed for soup","Fish",0,"","",""],["Salmon for gravalax","Fish",null,"","need salmon","need"],
+["Tagliatelle","Pasta",30,"","",""],["Spaghetti","Pasta",21,"","",""],["Linguine","Pasta",26,"","",""],["Orecchiette","Pasta",5.5,"kg","",""],
+["Ragù","Other",23,"portion","",""],["Guanciale","Other",2,"kg","cut",""],["Rabbit","Other",9,"","+ 4 whole cooked",""],["Burrata","Other",null,"","",""],["Mozzarella","Other",9,"","",""],["Whipping cream","Other",2.7,"lt","",""],["Mascarpone","Other",3,"kg","",""],["Savoiardi","Other",4.6,"kg","",""],["Ceci","Other",6,"pc","",""],["White wine","Other",null,"","",""],["Sunflower oil","Other",null,"","",""],["Olive oil","Other",null,"","",""],["Sugar","Other",1.5,"kg","",""],["Parmesan","Other",4.7,"kg","",""],["Pecorino","Other",3.4,"kg","",""],["Scamorza","Other",950,"g","",""],["Pasta sfoglia","Other",0,"","",""],["Tomato sauce","Other",0,"","",""],["Coffee","Other",500,"g","",""],
+["Takeaway boxes","Kitchen",null,"","","need"],["Nduja","Kitchen",null,"","","need"],["Gluten free savoiardi","Kitchen",null,"","","need"],["Vacuum bags 250×350","Kitchen",null,"","","need"],["Vacuum bags 300×400","Kitchen",null,"","","need"],["Small plates for salad","Kitchen",null,"","","need"],["Oil dispensers 750ml","Kitchen",null,"","×2","need"],["Sesame seeds","Kitchen",null,"","","need"],["Black olives","Kitchen",null,"","","need"],["Gloves","Kitchen",null,"","","need"],["Aluminium foil","Kitchen",null,"","","need"],["Cling film","Kitchen",null,"","","need"],["Chicken seasoning","Kitchen",null,"","","need"]
+];
+const CATS=["All","Vegetables","Fish","Pasta","Other","Kitchen"];
+const KEY="da-pablo-stock-v1";
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.items){
+  S={items:SEED.map((r,i)=>({id:"i"+i,name:r[0],cat:r[1],seed:r[2],unit:r[3],note:r[4],need:r[5]==="need",
+    low:r[2]==null?null:Math.max(r[3]==="g"?50:r[3]==="kg"||r[3]==="lt"?0.5:1,Math.round(r[2]*0.25*10)/10)})),
+    days:{}};
+  save();
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+let tab="morning",cat="All",query="";
+const $=id=>document.getElementById(id);
+const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+$("date").value=todayStr();
+const date=()=>$("date").value||todayStr();
+function day(){const d=date();if(!S.days[d])S.days[d]={m:{},a:{},s:{},n:{}};return S.days[d]}
+function prevNight(id){const ds=Object.keys(S.days).filter(d=>d<date()).sort();for(let i=ds.length-1;i>=0;i--){const v=S.days[ds[i]].n[id];if(v!=null)return v}return null}
+function baseQty(it){const p=prevNight(it.id);return p!=null?p:it.seed}
+function morningQty(it){const v=day().m[it.id];return v!=null?v:baseQty(it)}
+function currentQty(it){const d=day();if(d.n[it.id]!=null)return d.n[it.id];const m=morningQty(it);if(m==null)return null;return round(m+(d.a[it.id]||0)-(d.s[it.id]||0))}
+function round(v){return Math.round(v*100)/100}
+function fmt(v){return v==null?"—":(Math.round(v*100)/100).toString()}
+function status(it){const q=currentQty(it);if(it.need&&q==null)return"out";if(q==null)return"count";if(q<=0)return"out";if(it.low!=null&&q<=it.low)return"low";return"ok"}
+function needItems(){return S.items.filter(it=>it.need||status(it)==="out"||status(it)==="low")}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2200)}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function stepFor(it){return it.unit==="g"?50:it.unit==="kg"||it.unit==="lt"?0.5:1}
+
+function renderChips(){
+  $("chips").innerHTML=CATS.map(c=>'<button class="chip'+(c===cat?" on":"")+'" data-cat="'+c+'">'+c+'</button>').join("");
+  document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;render()});
+}
+function renderStats(){
+  const d=day(),field=tab==="night"?"n":"m";
+  const done=S.items.filter(it=>d[field][it.id]!=null).length;
+  $("stDone").textContent=done+"/"+S.items.length;
+  $("stDoneL").textContent=tab==="night"?"Night counted":"Morning counted";
+  $("prog").style.width=(done/S.items.length*100)+"%";
+  $("stOut").textContent=S.items.filter(it=>status(it)==="out").length;
+  $("stLow").textContent=S.items.filter(it=>status(it)==="low").length;
+  $("stNeed").textContent=needItems().length;
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+}
+function badge(it){
+  const st=status(it),q=currentQty(it);
+  if(st==="out")return '<span class="badge out">FINISHED</span>';
+  if(st==="low")return '<span class="badge low">LOW '+fmt(q)+" "+it.unit+"</span>";
+  if(st==="count")return '<span class="badge">COUNT IT</span>';
+  return '<span class="badge ok">'+fmt(q)+" "+it.unit+"</span>";
+}
+function qtyControl(it,field,val){
+  return '<div class="qty"><button class="step minus" data-step="-1" data-id="'+it.id+'" data-field="'+field+'">−</button>'+
+  '<input class="qin" inputmode="decimal" type="number" step="any" min="0" placeholder="?" value="'+(val==null?"":val)+'" data-qty data-id="'+it.id+'" data-field="'+field+'">'+
+  '<button class="step plus" data-step="1" data-id="'+it.id+'" data-field="'+field+'">+</button><span class="unit">'+it.unit+"</span></div>";
+}
+function card(it){
+  const d=day(),st=status(it);
+  let h='<div class="card '+(st==="out"?"out":st==="low"?"low":"")+'"><div class="row"><div class="name">'+esc(it.name)+
+    (it.note?'<span class="note">'+esc(it.note)+"</span>":"")+'</div>'+badge(it)+"</div>";
+  if(tab==="morning"||tab==="night"){
+    const field=tab==="morning"?"m":"n";
+    const val=d[field][it.id]!=null?d[field][it.id]:(tab==="morning"?baseQty(it):currentQty(it));
+    h+='<div class="actions" style="align-items:center">'+qtyControl(it,field,val)+
+      '<button class="btn same" data-same data-id="'+it.id+'" data-field="'+field+'">✓ Same</button></div>';
+    if(tab==="night"&&d.n[it.id]!=null&&morningQty(it)!=null){
+      const sold=round(morningQty(it)+(d.a[it.id]||0)-d.n[it.id]);
+      h+='<div class="calc">Morning '+fmt(morningQty(it))+" + Arrived "+fmt(d.a[it.id]||0)+" − Night "+fmt(d.n[it.id])+" = <b>Sold "+fmt(sold)+" "+it.unit+"</b></div>";
+    }
+  }else if(tab==="day"){
+    h+='<div class="calc">Now: <b>'+fmt(currentQty(it))+" "+it.unit+"</b> · Morning "+fmt(morningQty(it))+"</div>"+
+      '<div class="daygrid"><div class="daybox"><small>📦 Arrived</small>'+qtyControl(it,"a",d.a[it.id]||0)+
+      '</div><div class="daybox"><small>🍽 Sold / used</small>'+qtyControl(it,"s",d.s[it.id]||0)+"</div></div>";
+  }
+  h+='<div class="actions"><button class="btn need'+(it.need?" on":"")+'" data-need data-id="'+it.id+'">'+(it.need?"🛒 On need list ✓":"＋ Add to need list")+"</button></div></div>";
+  return h;
+}
+function needText(){
+  const items=needItems();const d=new Date(date()+"T12:00");
+  let lines=["🛒 Da Pablo — NEED LIST","📅 "+d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}),""];
+  let lastCat="";
+  items.forEach(it=>{if(it.cat!==lastCat){lines.push("— "+it.cat+" —");lastCat=it.cat}
+    const st=status(it),q=currentQty(it);
+    lines.push("• "+it.name+(it.note?" ("+it.note+")":"")+(st==="out"?" — FINISHED":st==="low"?" — low, "+fmt(q)+" "+it.unit+" left":""))});
+  if(!items.length)lines.push("Nothing needed 🎉");
+  return lines.join("\n");
+}
+function renderNeed(){
+  const items=needItems();
+  let h='<div class="panel"><h2>🛒 Need list ('+items.length+')</h2><pre>'+esc(needText())+'</pre>'+
+    '<div class="actions"><button class="btn wa" id="waBtn">💬 WhatsApp</button><button class="btn primary" id="copyBtn">📋 Copy</button></div>'+
+    '<div class="actions"><button class="btn" id="shareBtn">↗ Share</button></div></div>';
+  h+=items.map(it=>card(it)).join("")||'<div class="empty">Nothing needed 🎉</div>';
+  return h;
+}
+function renderHistory(){
+  const ds=Object.keys(S.days).sort().reverse();
+  if(!ds.length)return '<div class="empty">No history yet. Count tonight 🌙</div>';
+  return ds.map(dsDate=>{
+    const d=S.days[dsDate],sold=[];
+    S.items.forEach(it=>{if(d.n[it.id]!=null){const m=d.m[it.id]!=null?d.m[it.id]:it.seed;
+      if(m!=null){const s=round(m+(d.a[it.id]||0)-d.n[it.id]);if(s>0)sold.push(it.name+" "+fmt(s)+" "+it.unit)}}});
+    const dt=new Date(dsDate+"T12:00");
+    return '<div class="hist"><b>'+dt.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+'</b><div>'+
+      (sold.length?"🍽 Sold: "+esc(sold.join(" · ")):"No night count yet")+"</div></div>";
+  }).join("");
+}
+function renderAdd(){
+  return '<div class="panel"><h2>＋ Add new item</h2><div class="addform">'+
+  '<input id="newName" placeholder="Item name"><input id="newQty" type="number" step="any" min="0" placeholder="Qty">'+
+  '<select id="newCat">'+CATS.slice(1).map(c=>"<option>"+c+"</option>").join("")+'</select>'+
+  '<input id="newUnit" placeholder="kg / g / pc"></div>'+
+  '<div class="actions"><button class="btn primary" id="addBtn">Add item</button></div></div>';
+}
+function render(){
+  renderChips();renderStats();
+  const v=$("view");
+  if(tab==="need"){v.innerHTML=renderNeed()+renderAdd();bind();return}
+  if(tab==="history"){v.innerHTML=renderHistory();return}
+  let items=S.items.filter(it=>(cat==="All"||it.cat===cat)&&it.name.toLowerCase().includes(query));
+  if(!items.length){v.innerHTML='<div class="empty">No item found 🔎</div>';return}
+  let h="",lastCat="";
+  items.forEach(it=>{if(it.cat!==lastCat){h+='<div class="cat">'+it.cat+"</div>";lastCat=it.cat}h+=card(it)});
+  v.innerHTML=h;bind();
+}
+function bind(){
+  document.querySelectorAll("[data-qty]").forEach(inp=>{
+    inp.onchange=()=>{const d=day(),v=inp.value===""?null:parseFloat(inp.value);
+      if(v==null||isNaN(v))delete d[inp.dataset.field][inp.dataset.id];else d[inp.dataset.field][inp.dataset.id]=Math.max(0,v);
+      save();render()};
+  });
+  document.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{
+    const it=S.items.find(x=>x.id===b.dataset.id),d=day(),f=b.dataset.field;
+    let cur=d[f][it.id];
+    if(cur==null)cur=(f==="m"?baseQty(it):f==="n"?currentQty(it):0)||0;
+    d[f][it.id]=Math.max(0,round(cur+parseFloat(b.dataset.step)*stepFor(it)));
+    save();render();
+  });
+  document.querySelectorAll("[data-same]").forEach(b=>b.onclick=()=>{
+    const it=S.items.find(x=>x.id===b.dataset.id),d=day(),f=b.dataset.field;
+    const v=f==="m"?baseQty(it):currentQty(it);
+    if(v==null){toast("Count it first ✏️");return}
+    d[f][it.id]=v;save();render();toast("✓ "+it.name+" same");
+  });
+  document.querySelectorAll("[data-need]").forEach(b=>b.onclick=()=>{
+    const it=S.items.find(x=>x.id===b.dataset.id);it.need=!it.need;save();render();
+    toast(it.need?"🛒 "+it.name+" on need list":it.name+" removed from need");
+  });
+  const copy=$("copyBtn");if(copy)copy.onclick=async()=>{
+    try{await navigator.clipboard.writeText(needText());toast("Copied ✓ Paste in WhatsApp")}
+    catch(e){const ta=document.createElement("textarea");ta.value=needText();document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Copied ✓")}
+  };
+  const wa=$("waBtn");if(wa)wa.onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(needText()),"_blank");
+  const sh=$("shareBtn");if(sh)sh.onclick=async()=>{if(navigator.share){try{await navigator.share({title:"Da Pablo Need List",text:needText()})}catch(e){}}else if(copy)copy.onclick()};
+  const add=$("addBtn");if(add)add.onclick=()=>{
+    const name=$("newName").value.trim();if(!name){toast("Write item name ✏️");return}
+    const q=$("newQty").value===""?null:parseFloat($("newQty").value);
+    S.items.push({id:"i"+Date.now(),name:name,cat:$("newCat").value,seed:q,unit:$("newUnit").value.trim(),note:"",need:false,
+      low:q==null?null:Math.max(1,Math.round(q*0.25*10)/10)});
+    save();render();toast("✓ Added "+name);
+  };
+}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;window.scrollTo(0,0);render()});
+$("q").oninput=e=>{query=e.target.value.trim().toLowerCase();render()};
+$("date").onchange=()=>render();
+
+/* Install prompt */
+let deferred=null;
+const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+if(!standalone&&!localStorage.getItem("stock-install-hide")){
+  $("installBox").style.display="block";
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  $("installText").textContent=ios?"In Safari tap Share ⬆️ (bottom), then “Add to Home Screen”. The app icon appears on your phone.":
+    "Tap Install, or browser menu ⋮ → “Add to Home screen”.";
+  if(ios)$("installBtn").style.display="none";
+}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBox").style.display="block"});
+$("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("installBox").style.display="none"}};
+$("installHide").onclick=()=>{localStorage.setItem("stock-install-hide","1");$("installBox").style.display="none"};
+
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+render();
+</script>
+</body>
+</html>
