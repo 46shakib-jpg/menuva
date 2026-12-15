@@ -92,13 +92,22 @@ textarea.paste:focus{border-color:var(--gold)}
 .quickneed input{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:13px;font-size:16px;background:#fff;outline:none;min-width:0}
 .quickneed button{border:0;border-radius:14px;padding:13px 16px;font-size:15px;font-weight:800;background:var(--red);color:#fff}
 .timer{font-weight:800;color:var(--green)}
+.big3{display:grid;gap:12px;margin:14px 12px 4px}
+.homebtn{border:0;border-radius:22px;padding:22px 18px;text-align:left;color:#fff;box-shadow:0 6px 18px rgba(120,40,0,.18);display:flex;align-items:center;gap:14px;width:100%}
+.homebtn .ic{font-size:34px}.homebtn b{display:block;font-size:22px}.homebtn small{font-size:14px;opacity:.92}
+.homebtn.morning{background:linear-gradient(135deg,#f59e0b,#e31e24)}
+.homebtn.night{background:linear-gradient(135deg,#312e81,#7c2d12)}
+.homebtn.needb{background:linear-gradient(135deg,#178a4c,#0f6b3a)}
+.smalllinks{display:flex;gap:8px;margin:12px}
+.smalllinks button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px 4px;font-size:14px;font-weight:800}
+nav{grid-template-columns:repeat(4,1fr)!important}
 @media(min-width:700px){main{max-width:680px;margin:auto}.stats,.search,.chips{max-width:680px;margin-left:auto;margin-right:auto}}
 </style>
 </head>
 <body>
 <header>
   <div class="toprow">
-    <div><h1>Da Pablo <span>Stock</span></h1><div class="sub">Morning · Day · Night — count fast, need list ready</div></div>
+    <div><h1>Da Pablo <span>Stock</span></h1><div class="sub">Tap one big button. That's it.</div></div>
     <input type="date" id="date">
   </div>
 </header>
@@ -108,24 +117,16 @@ textarea.paste:focus{border-color:var(--gold)}
     <p id="installText">Tap Share ⬆️ then “Add to Home Screen”.</p>
     <div class="actions"><button class="btn gold" id="installBtn">Install app</button><button class="btn" id="installHide">Later</button></div>
   </div>
-  <div class="stats">
-    <div class="stat green"><b id="stDone">0</b><small id="stDoneL">Counted</small></div>
-    <div class="stat red"><b id="stOut">0</b><small>Finished</small></div>
-    <div class="stat amber"><b id="stLow">0</b><small>Low</small></div>
-    <div class="stat"><b id="stNeed">0</b><small>Need list</small></div>
-  </div>
-  <div class="progress"><i id="prog"></i></div>
+  <div id="topTools" style="display:none">
   <div class="search"><input id="q" type="search" placeholder="🔎 Search item… e.g. mussels" autocomplete="off"></div>
-  <div class="chips" id="chips"></div>
+  <div class="chips" id="chips"></div></div>
   <div id="view"></div>
 </main>
 <nav id="nav">
-  <button data-tab="fast"><span>⚡</span>Fast</button>
+  <button data-tab="home"><span>🏠</span>Home</button>
   <button data-tab="morning"><span>🌅</span>Morning</button>
-  <button data-tab="day"><span>☀️</span>Day</button>
   <button data-tab="night"><span>🌙</span>Night</button>
-  <button data-tab="need"><span>🛒</span>Need</button>
-  <button data-tab="history"><span>📜</span>History</button>
+  <button data-tab="need"><span>🛒</span>Need List</button>
 </nav>
 <div class="toast" id="toast"></div>
 <script>
@@ -149,7 +150,8 @@ if(!S||!S.items){
   save();
 }
 function save(){localStorage.setItem(KEY,JSON.stringify(S))}
-let tab="fast",cat="All",query="",changedOnly=false,fastMode="n",fastPreview=null;
+let searchTimer=null;
+let tab="home",cat="All",query="",changedOnly=false,fastMode="n",fastPreview=null,pasteText="";
 const $=id=>document.getElementById(id);
 const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 $("date").value=todayStr();
@@ -180,15 +182,8 @@ function isChanged(it){const d=day();
   if(d.m[it.id]!=null&&baseQty(it)!=null&&d.m[it.id]!==baseQty(it))return true;
   return false}
 function renderStats(){
-  const d=day(),field=tab==="night"?"n":"m";
-  const done=S.items.filter(it=>d[field][it.id]!=null).length;
-  $("stDone").textContent=done+"/"+S.items.length;
-  $("stDoneL").textContent=tab==="night"?"Night counted":tab==="fast"?"Counted":"Morning counted";
-  $("prog").style.width=(done/S.items.length*100)+"%";
-  $("stOut").textContent=S.items.filter(it=>status(it)==="out").length;
-  $("stLow").textContent=S.items.filter(it=>status(it)==="low").length;
-  $("stNeed").textContent=needItems().length;
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+  $("topTools").style.display=(tab==="morning"||tab==="night"||tab==="day")?"block":"none";
 }
 function badge(it){
   const st=status(it),q=currentQty(it);
@@ -237,7 +232,8 @@ function renderNeed(){
   const items=needItems();
   let h='<div class="panel"><h2>🛒 Need list ('+items.length+')</h2><pre>'+esc(needText())+'</pre>'+
     '<div class="actions"><button class="btn wa" id="waBtn">💬 WhatsApp</button><button class="btn primary" id="copyBtn">📋 Copy</button></div>'+
-    '<div class="actions"><button class="btn" id="shareBtn">↗ Share</button></div></div>';
+    '<div class="actions"><button class="btn" id="shareBtn">↗ Share</button><button class="btn" id="noteCopy">📝 Copy note</button></div>'+
+    '<div class="quickneed"><input id="quickNeed" placeholder="Add need… e.g. gloves"><button id="quickNeedBtn">＋ Need</button></div></div>';
   h+=items.map(it=>card(it)).join("")||'<div class="empty">Nothing needed 🎉</div>';
   return h;
 }
@@ -263,7 +259,7 @@ function renderAdd(){
 function render(){
   renderChips();renderStats();
   const v=$("view");
-  if(tab==="fast"){v.innerHTML=renderFast();bindFast();return}
+  if(tab==="home"){v.innerHTML=renderHome();bindFast();return}
   if(tab==="need"){v.innerHTML=renderNeed()+renderAdd();bind();return}
   if(tab==="history"){v.innerHTML=renderHistory();return}
   let items=S.items.filter(it=>(cat==="All"||it.cat===cat)&&it.name.toLowerCase().includes(query)&&(!changedOnly||isChanged(it)));
@@ -283,34 +279,22 @@ function sameAll(field){
 }
 function bind(){
   const sa=$("sameAllBtn");if(sa)sa.onclick=()=>sameAll(tab==="morning"?"m":"n");
-  document.querySelectorAll("[data-qty]").forEach(inp=>{
-    inp.onchange=()=>{const d=day(),v=inp.value===""?null:parseFloat(inp.value);
-      if(v==null||isNaN(v))delete d[inp.dataset.field][inp.dataset.id];else d[inp.dataset.field][inp.dataset.id]=Math.max(0,v);
-      save();render()};
-  });
-  document.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{
-    const it=S.items.find(x=>x.id===b.dataset.id),d=day(),f=b.dataset.field;
-    let cur=d[f][it.id];
-    if(cur==null)cur=(f==="m"?baseQty(it):f==="n"?currentQty(it):0)||0;
-    d[f][it.id]=Math.max(0,round(cur+parseFloat(b.dataset.step)*stepFor(it)));
-    save();render();
-  });
-  document.querySelectorAll("[data-same]").forEach(b=>b.onclick=()=>{
-    const it=S.items.find(x=>x.id===b.dataset.id),d=day(),f=b.dataset.field;
-    const v=f==="m"?baseQty(it):currentQty(it);
-    if(v==null){toast("Count it first ✏️");return}
-    d[f][it.id]=v;save();render();toast("✓ "+it.name+" same");
-  });
-  document.querySelectorAll("[data-need]").forEach(b=>b.onclick=()=>{
-    const it=S.items.find(x=>x.id===b.dataset.id);it.need=!it.need;save();render();
-    toast(it.need?"🛒 "+it.name+" on need list":it.name+" removed from need");
-  });
   const copy=$("copyBtn");if(copy)copy.onclick=async()=>{
     try{await navigator.clipboard.writeText(needText());toast("Copied ✓ Paste in WhatsApp")}
     catch(e){const ta=document.createElement("textarea");ta.value=needText();document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Copied ✓")}
   };
   const wa=$("waBtn");if(wa)wa.onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(needText()),"_blank");
   const sh=$("shareBtn");if(sh)sh.onclick=async()=>{if(navigator.share){try{await navigator.share({title:"Da Pablo Need List",text:needText()})}catch(e){}}else if(copy)copy.onclick()};
+  const qnb=$("quickNeedBtn");if(qnb)qnb.onclick=()=>{
+    const v=$("quickNeed").value.trim();if(!v){toast("Type item first ✏️");return}
+    let it=matchItem(v,S.items);
+    if(!it){it={id:"i"+Date.now(),name:v.charAt(0).toUpperCase()+v.slice(1),cat:"Kitchen",seed:null,unit:"",note:"",need:true,low:null};S.items.push(it)}
+    it.need=true;save();render();toast("🛒 "+it.name+" on need list");
+  };
+  const ncb=$("noteCopy");if(ncb)ncb.onclick=async()=>{
+    try{await navigator.clipboard.writeText(noteText());toast("Note copied ✓")}
+    catch(e){const ta=document.createElement("textarea");ta.value=noteText();document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Note copied ✓")}
+  };
   const add=$("addBtn");if(add)add.onclick=()=>{
     const name=$("newName").value.trim();if(!name){toast("Write item name ✏️");return}
     const q=$("newQty").value===""?null:parseFloat($("newQty").value);
@@ -320,7 +304,7 @@ function bind(){
   };
 }
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;window.scrollTo(0,0);render()});
-$("q").oninput=e=>{query=e.target.value.trim().toLowerCase();render()};
+$("q").oninput=e=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{query=e.target.value.trim().toLowerCase();render()},150)};
 $("date").onchange=()=>render();
 
 
@@ -439,38 +423,31 @@ function noteText(){
   return L.join("\n");
 }
 function changedItems(){return S.items.filter(isChanged)}
-function renderFast(){
+function renderHome(){
+  const d=day(),total=S.items.length;
+  const mc=S.items.filter(it=>d.m[it.id]!=null).length;
+  const nc=S.items.filter(it=>d.n[it.id]!=null).length;
   const modeBtn=(m,label)=>'<button data-fmode="'+m+'" class="'+(fastMode===m?"on":"")+'">'+label+"</button>";
-  let h='<div class="panel"><h2>⚡ Fast count <span class="timer">— under 5 min</span></h2>'+
-    '<div class="faststeps"><div><b>1</b>✓✓ Same All</div><div><b>2</b>Paste / speak changes</div><div><b>3</b>Copy note</div></div>'+
-    '<div class="seg">'+modeBtn("m","🌅 Morning")+modeBtn("n","🌙 Night")+modeBtn("a","📦 Arrived")+"</div>"+
-    '<button class="bigbtn" style="background:#dff5e7;color:var(--green);margin-top:0" id="fastSameAll">✓✓ Same All ('+(fastMode==="m"?"morning":"night")+')</button>'+
-    '<p style="color:var(--mut);font-size:14px;margin:12px 0 8px">Paste your note list, or tap 🎤 and speak: “Mussels 3 kg, clams 1 kg, eggs 0…” Only changed items needed.</p>'+
-    '<textarea class="paste" id="pasteBox" placeholder="Mussels- 3 kg&#10;Clams- 1 kg&#10;Eggs- 0&#10;We need: gloves, black olives"></textarea>'+
+  let h='<div class="big3">'+
+    '<button class="homebtn morning" data-go="morning"><span class="ic">🌅</span><span><b>Morning Count</b><small>'+mc+" / "+total+' counted — tap to count</small></span></button>'+
+    '<button class="homebtn night" data-go="night"><span class="ic">🌙</span><span><b>Night Count</b><small>'+nc+" / "+total+' counted — tap to count</small></span></button>'+
+    '<button class="homebtn needb" data-go="need"><span class="ic">🛒</span><span><b>Need List</b><small>'+needItems().length+' items — send to boss / supplier</small></span></button></div>';
+  h+='<div class="panel"><h2>⚡ Fast paste</h2>'+
+    '<p style="color:var(--mut);font-size:14px;margin:0 0 10px">Write your note like always, paste it here. Only changed items needed.</p>'+
+    '<div class="seg" style="grid-template-columns:1fr 1fr">'+modeBtn("m","🌅 For Morning")+modeBtn("n","🌙 For Night")+"</div>"+
+    '<textarea class="paste" id="pasteBox" placeholder="Mussels- 3 kg&#10;Clams- 1 kg&#10;Eggs- 0&#10;We need: gloves, black olives">'+esc(pasteText)+'</textarea>'+
     '<div class="actions"><button class="btn" id="pasteBtn">📋 Paste</button><button class="btn gold" id="speakBtn">🎤 Speak</button></div>'+
     '<button class="bigbtn" style="background:var(--red);color:#fff" id="parseBtn">⚡ Update from list</button>'+
     '<div id="fastPrev"></div></div>';
-  /* quick need */
-  h+='<div class="panel"><h2>🛒 Quick need</h2><div class="quickneed"><input id="quickNeed" placeholder="Type item… e.g. gloves"><button id="quickNeedBtn">＋ Need</button></div>'+
-     '<p style="color:var(--mut);font-size:14px;margin:10px 0 0">Need list now: <b>'+needItems().length+' items</b> — tap Need tab to send.</p></div>';
-  /* only changed */
-  const ch=changedItems();
-  h+='<div class="panel"><h2>✏️ Only changed today ('+ch.length+')</h2>'+
-    (ch.length?ch.map(it=>{const d=day();
-      return '<div class="calc" style="font-size:15px;color:var(--ink)"><b>'+esc(it.name)+"</b> · Morning "+fmt(morningQty(it))+
-      (d.a[it.id]?" · 📦 +"+fmt(d.a[it.id]):"")+(d.s[it.id]?" · 🍽 −"+fmt(d.s[it.id]):"")+
-      " · Now <b>"+fmt(currentQty(it))+" "+it.unit+"</b></div>"}).join("")
-      :'<p style="color:var(--mut);margin:0">Nothing changed yet. Same All + paste changes = done.</p>')+"</div>";
-  /* copy note */
-  h+='<div class="panel"><h2>📝 Your note format</h2><pre>'+esc(noteText())+'</pre>'+
-    '<div class="actions"><button class="btn wa" id="noteWa">💬 WhatsApp</button><button class="btn primary" id="noteCopy">📋 Copy note</button></div></div>';
+  h+='<div class="smalllinks"><button data-go="day">📦 Arrived / Sold</button><button data-go="history">📜 History</button><button id="noteCopyHome">📝 Copy note</button></div>';
   return h;
 }
 function bindFast(){
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{tab=b.dataset.go;window.scrollTo(0,0);render()});
+  const pb=$("pasteBox");if(pb)pb.oninput=()=>{pasteText=pb.value};
   document.querySelectorAll("[data-fmode]").forEach(b=>b.onclick=()=>{fastMode=b.dataset.fmode;fastPreview=null;render()});
-  $("fastSameAll").onclick=()=>{if(fastMode==="a"){toast("Arrived: paste list instead 📦");return}sameAll(fastMode)};
   $("pasteBtn").onclick=async()=>{
-    try{const t=await navigator.clipboard.readText();if(t){$("pasteBox").value=t;toast("Pasted ✓ Now tap Update")}else toast("Clipboard empty — long-press box, Paste")}
+    try{const t=await navigator.clipboard.readText();if(t){$("pasteBox").value=t;pasteText=t;toast("Pasted ✓ Now tap Update")}else toast("Clipboard empty — long-press box, Paste")}
     catch(e){$("pasteBox").focus();toast("Long-press box → Paste 📋")}
   };
   $("speakBtn").onclick=()=>{
@@ -479,7 +456,7 @@ function bindFast(){
     const r=new SR();r.lang="en-GB";r.interimResults=false;
     toast("🎤 Listening… speak now");
     r.onresult=e=>{let t="";for(const res of e.results)t+=res[0].transcript+"\n";
-      $("pasteBox").value=($("pasteBox").value+"\n"+t).trim();toast("Heard ✓ Tap Update")};
+      $("pasteBox").value=($("pasteBox").value+"\n"+t).trim();pasteText=$("pasteBox").value;toast("Heard ✓ Tap Update")};
     r.onerror=()=>toast("Mic blocked — tap 🎤 on keyboard");
     try{r.start()}catch(e){toast("Tap 🎤 on your keyboard")}
   };
@@ -506,21 +483,41 @@ function bindFast(){
     };
     $("fastPrev").scrollIntoView({behavior:"smooth",block:"nearest"});
   };
-  $("quickNeedBtn").onclick=()=>{
-    const v=$("quickNeed").value.trim();if(!v){toast("Type item first ✏️");return}
-    let it=matchItem(v,S.items);
-    if(!it){it={id:"i"+Date.now(),name:v.charAt(0).toUpperCase()+v.slice(1),cat:"Kitchen",seed:null,unit:"",note:"",need:true,low:null};S.items.push(it)}
-    it.need=true;save();render();toast("🛒 "+it.name+" on need list");
-  };
-  $("quickNeed").onkeydown=e=>{if(e.key==="Enter")$("quickNeedBtn").onclick()};
-  const nc=$("noteCopy");if(nc)nc.onclick=async()=>{
+  const nc=$("noteCopyHome")||$("noteCopy");if(nc)nc.onclick=async()=>{
     try{await navigator.clipboard.writeText(noteText());toast("Note copied ✓ Paste anywhere")}
     catch(e){const ta=document.createElement("textarea");ta.value=noteText();document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Note copied ✓")}
   };
   const nw=$("noteWa");if(nw)nw.onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(noteText()),"_blank");
 }
 
+
+/* Delegated card controls: update ONE card in place, never rebuild whole list (hang fix) */
+function refreshCard(el,it){const c=el.closest(".card");if(c)c.outerHTML=card(it);renderStats()}
+$("view").addEventListener("change",e=>{
+  const inp=e.target.closest("[data-qty]");if(!inp)return;
+  const d=day(),v=inp.value===""?null:parseFloat(inp.value);
+  if(v==null||isNaN(v))delete d[inp.dataset.field][inp.dataset.id];
+  else d[inp.dataset.field][inp.dataset.id]=Math.max(0,v);
+  save();const it=S.items.find(x=>x.id===inp.dataset.id);if(it)refreshCard(inp,it);
+});
+$("view").addEventListener("click",e=>{
+  const step=e.target.closest("[data-step]");
+  if(step){const it=S.items.find(x=>x.id===step.dataset.id),d=day(),f=step.dataset.field;
+    let cur=d[f][it.id];if(cur==null)cur=(f==="m"?baseQty(it):f==="n"?currentQty(it):0)||0;
+    d[f][it.id]=Math.max(0,round(cur+parseFloat(step.dataset.step)*stepFor(it)));
+    save();refreshCard(step,it);return}
+  const same=e.target.closest("[data-same]");
+  if(same){const it=S.items.find(x=>x.id===same.dataset.id),d=day(),f=same.dataset.field;
+    const v=f==="m"?baseQty(it):currentQty(it);
+    if(v==null){toast("Count it first ✏️");return}
+    d[f][it.id]=v;save();refreshCard(same,it);toast("✓ "+it.name+" same");return}
+  const need=e.target.closest("[data-need]");
+  if(need){const it=S.items.find(x=>x.id===need.dataset.id);it.need=!it.need;save();
+    if(tab==="need"){render()}else{refreshCard(need,it)}
+    toast(it.need?"🛒 "+it.name+" on need list":it.name+" removed from need");return}
+});
 /* Install prompt */
+document.querySelector("main").appendChild($("installBox"));
 let deferred=null;
 const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 if(!standalone&&!localStorage.getItem("stock-install-hide")){
