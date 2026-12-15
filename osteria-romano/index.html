@@ -55,9 +55,24 @@ h1{font-size:58px;margin:2px 0;color:#7a2e1d}.tag{font:700 12px system-ui;letter
 .reserve{display:block;text-align:center;background:#c0392b;color:#fff;text-decoration:none;font:800 16px system-ui;padding:16px;border-radius:6px;margin:20px 0;box-shadow:4px 4px 0 #e8c39a}
 footer{text-align:center;padding:8px 0 38px;color:#856452}.empty{text-align:center;font-family:'Bradley Hand',cursive;font-size:26px;color:#7a2e1d;padding:34px}
 @media(max-width:760px){.top{grid-template-columns:1fr}h1{font-size:46px}.info{grid-template-columns:1fr}}
-</style></head><body><div class="check"></div><header class="top pattern-tickets"><div><div class="hand">benvenuti a casa nostra!</div>
+</style><!-- menuva-seo -->
+<link rel="canonical" href="https://getmenuva.com/osteria-romano/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#0e4f45">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Menuva">
+<meta property="og:title" content="Osteria Romano — Menu">
+<meta property="og:description" content="Osteria Romano — Roman Trattoria · Est. 1998 · Family Run. Menu, signature dishes, set menus and opening hours.">
+<meta property="og:url" content="https://getmenuva.com/osteria-romano/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=1200&h=630&q=85&auto=format&fit=crop"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Osteria Romano — Menu">
+<meta name="twitter:description" content="Osteria Romano — Roman Trattoria · Est. 1998 · Family Run. Menu, signature dishes, set menus and opening hours.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=1200&h=630&q=85&auto=format&fit=crop">
+<!-- analytics placeholder: add GoatCounter script here after Shakib creates the free account; no visitor name/password/photo is collected -->
+<!-- /menuva-seo -->
+</head><body><div class="check"></div><header class="top pattern-tickets"><div><div class="hand">benvenuti a casa nostra!</div>
 <h1>Osteria Romano</h1><div class="tag">Roman Trattoria · Est. 1998 · Family Run</div><br><span class="live"><span class="dot"></span> Menu live · Nonna is cooking</span></div>
-<div class="polaroid"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1600&q=85&auto=format&fit=crop" alt="Osteria Romano kitchen"><div class="sticker">fresh<br>pasta<br>daily!</div></div></header>
+<div class="polaroid"><img decoding="async" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1600&q=85&auto=format&fit=crop" alt="Osteria Romano kitchen"><div class="sticker">fresh<br>pasta<br>daily!</div></div></header>
 <main class="wrap"><section class="chalk reveal"><h2>Today's chalkboard</h2><p class="sub">Written this morning, erased when it sells out — written this morning, erased when it sells out.</p><div class="chalk-row"><div><b>Carbonara Originale</b><p>Guanciale crisped to order, no cream — ever</p></div><span>€19</span></div><div class="chalk-row"><div><b>Coda alla Vaccinara</b><p>Slow oxtail, only 12 portions today</p></div><span>€29</span></div><div class="chalk-row"><div><b>Maritozzo con Panna</b><p>Whipped this morning, dusted with sugar</p></div><span>€9</span></div></section>
 <div class="tools"><input id="q" placeholder="Search the tickets — carbonara, trippa, spritz…" oninput="render()"><div id="cats"></div></div>
 <div class="masonry" id="menu"></div>
@@ -65,7 +80,7 @@ footer{text-align:center;padding:8px 0 38px;color:#856452}.empty{text-align:cent
 <div class="row"><span>Antipasto to share</span><span>included</span></div><div class="row"><span>Primo + secondo</span><span>included</span></div>
 <div class="row"><span>Maritozzo &amp; espresso</span><span>included</span></div><div class="row"><b>Grazie!</b><b>€34</b></div></section>
 <section class="note reveal"><h2>Benvenuti a casa nostra</h2><p>We opened in 1998 with six tables, Nonna Rosa in the kitchen and a chalkboard menu that changed with the market. The tables grew, the chalkboard stayed. Guanciale is still crisped to order, pecorino is still grated by hand, and if Nonna would not serve it at home, it does not go on your plate.</p>
-<img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800&q=85&auto=format&fit=crop" alt="" loading="lazy" onerror="this.remove()"></section>
+<img decoding="async" src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800&q=85&auto=format&fit=crop" alt="" loading="lazy" onerror="this.remove()"></section>
 <p class="pairing">🍷 House note — Frascati with fried starters and artichokes; Cesanese with oxtail, lamb and anything from the wood oven. Carafes poured generously, as Nonna insists.</p><div class="legend"><b>Allergens &amp; dietary notes</b> — G gluten · D dairy · E egg · N nuts · S shellfish · F fish.
     V vegetarian · GF gluten-free option · 🌶 gentle heat. Please tell us about allergies before ordering.
     Prices include VAT; a discretionary 10% service charge is shared with the whole team.</div><section class="info"><div><span>Hours</span><b>Mon–Sat · 12:00–15:30 &amp; 18:00–23:00</b></div>
@@ -82,7 +97,7 @@ function render(){const q=document.getElementById('q').value.toLowerCase();let h
 for(const[c,items]of Object.entries(DATA)){if(cat!=='All'&&cat!==c)continue;
 const list=items.filter(d=>(d[0]+' '+d[1]+' '+c).toLowerCase().includes(q));if(!list.length)continue;
 h+=`<div class="head-ticket"><span>from the kitchen</span><h2>${c}</h2></div>`;
-h+=list.map(d=>`<article class="ticket">${d[3]?`<img src="${d[3]}" alt="" loading="lazy" onerror="this.remove()">`:''}
+h+=list.map(d=>`<article class="ticket">${d[3]?`<img decoding="async" src="${d[3]}" alt="" loading="lazy" onerror="this.remove()">`:''}
 <div class="pad">${badges(d[4])}<br><b>${d[0]}</b><p>${d[1]}</p>
 ${d[6]?`<div class="pair">Pairs with ${d[6]}</div>`:''}${d[5]?`<div class="meta">Allergens: ${d[5]}</div>`:''}</div>
 <div class="price">€${d[2].toFixed(2)}</div></article>`).join('')}
