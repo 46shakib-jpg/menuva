@@ -617,7 +617,88 @@
   
 
   <!-- EVERYWHERE -->
-  <section id="lux-bar"><style>#lux-bar{padding:22px 16px;text-align:center;background:linear-gradient(90deg,#fffaf0,#f6e8c8,#fffaf0);border-top:1px solid #d8bd85;border-bottom:1px solid #d8bd85;overflow:hidden;position:relative}#lux-bar:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);transform:translateX(-120%);animation:shine 5s ease-in-out infinite}@keyframes shine{50%,100%{transform:translateX(120%)}}#lux-bar span{display:inline-block;margin:4px 10px;font-family:Georgia,serif;font-style:italic;font-size:1.05rem;color:#173f35;animation:rise 1s both}#lux-bar span:nth-child(2){animation-delay:.15s}#lux-bar span:nth-child(3){animation-delay:.3s}#lux-bar span:nth-child(4){animation-delay:.45s}@keyframes rise{from{opacity:0;transform:translateY(14px) rotateX(35deg)}to{opacity:1;transform:none}}#lux-bar b{color:#b9974f}</style><span>Any Language</span><b>✦</b><span>Live Client Menu</span><b>✦</b><span>Reserve in One Tap</span><b>✦</b><span>Owner Updates</span></section><section id="everywhere">
+  <section id="lux-bar"><style>#lux-bar{padding:22px 16px;text-align:center;background:linear-gradient(90deg,#fffaf0,#f6e8c8,#fffaf0);border-top:1px solid #d8bd85;border-bottom:1px solid #d8bd85;overflow:hidden;position:relative}#lux-bar:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);transform:translateX(-120%);animation:shine 5s ease-in-out infinite}@keyframes shine{50%,100%{transform:translateX(120%)}}#lux-bar span{display:inline-block;margin:4px 10px;font-family:Georgia,serif;font-style:italic;font-size:1.05rem;color:#173f35;animation:rise 1s both}#lux-bar span:nth-child(2){animation-delay:.15s}#lux-bar span:nth-child(3){animation-delay:.3s}#lux-bar span:nth-child(4){animation-delay:.45s}@keyframes rise{from{opacity:0;transform:translateY(14px) rotateX(35deg)}to{opacity:1;transform:none}}#lux-bar b{color:#b9974f}</style><span>Any Language</span><b>✦</b><span>Live Client Menu</span><b>✦</b><span>Reserve in One Tap</span><b>✦</b><span>Owner Updates</span></section><!--EXPLODED-START-->
+<section id="exploded" aria-label="How a Menuva menu works">
+<style>
+#exploded{background:#fffaf0;height:200vh;position:relative}
+#exploded .ex-stage{position:sticky;top:0;height:100svh;min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:20px 12px;box-sizing:border-box}
+#exploded .ex-kicker{letter-spacing:.28em;font-size:.68rem;text-transform:uppercase;color:#b9974f;font-weight:700;margin:0 0 8px}
+#exploded h2{font-family:Georgia,serif;font-weight:500;color:#173f35;font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.12;text-align:center;margin:0 0 6px;max-width:560px}
+#exploded .ex-sub{color:#6b6252;text-align:center;margin:0 0 18px;font-size:.95rem}
+#exploded .ex-phone{position:relative;width:232px;height:430px;background:#10241d;border-radius:38px;padding:12px;box-sizing:border-box;box-shadow:0 34px 70px rgba(20,40,30,.25),inset 0 0 0 2px #2c4a3e}
+#exploded .ex-screen{position:relative;width:100%;height:100%;background:#fffaf0;border-radius:28px;overflow:visible}
+#exploded .ex-part{position:absolute;left:14px;right:14px;background:#fff;border:1px solid #eadfc6;border-radius:16px;padding:10px 12px;box-sizing:border-box;box-shadow:0 10px 26px rgba(20,40,30,.13);will-change:transform;font-family:inherit}
+#exploded .ex-part b{display:block;color:#173f35;font-size:.86rem;line-height:1.25}
+#exploded .ex-part small{color:#7a7060;font-size:.72rem;line-height:1.3;display:block;margin-top:2px}
+#exploded .ex-tag{position:absolute;top:-11px;background:#173f35;color:#f6e8c8;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;opacity:0;white-space:nowrap;box-shadow:0 6px 16px rgba(20,40,30,.25)}
+#exploded .ex-qr{top:16px;text-align:center}
+#exploded .ex-qr .ex-tag{left:10px}
+#exploded .ex-qr-code{width:58px;height:58px;margin:2px auto 6px;border-radius:10px;background:repeating-conic-gradient(#173f35 0 25%,#fff 0 50%) 0 0/14px 14px;border:5px solid #fff;outline:1px solid #d8bd85}
+#exploded .ex-lang{top:132px}
+#exploded .ex-lang .ex-tag{right:10px}
+#exploded .ex-flags{font-size:.95rem;letter-spacing:3px;margin-top:4px}
+#exploded .ex-photo{top:196px;padding:0;overflow:hidden}
+#exploded .ex-photo .ex-tag{left:10px;z-index:2}
+#exploded .ex-photo img{width:100%;height:74px;object-fit:cover;display:block}
+#exploded .ex-photo .ex-cap{padding:8px 12px}
+#exploded .ex-reserve{top:312px;background:#b30d1d;border-color:#b30d1d;text-align:center}
+#exploded .ex-reserve b{color:#fff;letter-spacing:.06em}
+#exploded .ex-reserve small{color:#ffd9dc}
+#exploded .ex-reserve .ex-tag{right:10px;background:#b9974f;color:#173f35}
+#exploded .ex-owner{top:366px}
+#exploded .ex-owner .ex-tag{left:10px}
+#exploded .ex-hint{margin-top:18px;color:#b9974f;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+@media(max-width:420px){#exploded .ex-phone{width:216px;height:410px}#exploded .ex-owner{top:348px}#exploded .ex-reserve{top:296px}}
+@media(prefers-reduced-motion:reduce){#exploded{height:auto}#exploded .ex-stage{position:static;height:auto}}
+</style>
+<div class="ex-stage">
+<p class="ex-kicker">Inside your menu</p>
+<h2>One menu, taken apart</h2>
+<p class="ex-sub">Keep scrolling — every part works for your restaurant.</p>
+<div class="ex-phone"><div class="ex-screen">
+<div class="ex-part ex-qr" data-x="-92" data-y="-56" data-r="-5"><span class="ex-tag">QR on table</span><div class="ex-qr-code"></div><b>Scan &amp; open</b><small>No app. No download.</small></div>
+<div class="ex-part ex-lang" data-x="96" data-y="-34" data-r="4"><span class="ex-tag">10 languages</span><b>Tourists understand</b><div class="ex-flags">🇬🇧 🇮🇹 🇲🇹 🇫🇷 🇩🇪 🇪🇸</div></div>
+<div class="ex-part ex-photo" data-x="-98" data-y="6" data-r="-3"><span class="ex-tag">Real photos</span><img src="/phone/pescebuono-pasta.svg" alt="Seafood pasta" loading="lazy" decoding="async"><div class="ex-cap"><b>Dishes that sell</b><small>Tap photo, full screen.</small></div></div>
+<div class="ex-part ex-reserve" data-x="94" data-y="34" data-r="4"><span class="ex-tag">Reserve · Order</span><b>RESERVE A TABLE</b><small>One tap to your booking</small></div>
+<div class="ex-part ex-owner" data-x="-88" data-y="58" data-r="-4"><span class="ex-tag">Owner edit</span><b>You change prices</b><small>Sold out? One tap.</small></div>
+</div></div>
+<p class="ex-hint">Scroll ↓</p>
+</div>
+<script>
+(function(){
+var sec=document.getElementById('exploded');if(!sec)return;
+var parts=[].slice.call(sec.querySelectorAll('.ex-part'));
+var tags=parts.map(function(p){return p.querySelector('.ex-tag')});
+function apply(t){
+  parts.forEach(function(p,i){
+    var x=+p.dataset.x*t,y=+p.dataset.y*t,r=+p.dataset.r*t;
+    p.style.transform='translate3d('+x+'px,'+y+'px,0) rotate('+r+'deg)';
+    p.style.zIndex=10+i;
+    if(tags[i])tags[i].style.opacity=t.toFixed(2);
+  });
+}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){apply(1);return;}
+var top=0,h=1,ticking=false;
+function measure(){var r=sec.getBoundingClientRect();top=r.top+window.scrollY;h=Math.max(1,sec.offsetHeight-window.innerHeight);}
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+function update(){
+  ticking=false;
+  var p=(window.scrollY-top)/h; p=Math.max(0,Math.min(1,p));
+  var t;
+  if(p<.42)t=ease(p/.42);
+  else if(p<.62)t=1;
+  else t=1-ease((p-.62)/.38);
+  apply(t);
+}
+function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(update);}}
+measure();update();
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',function(){measure();update();},{passive:true});
+addEventListener('load',function(){measure();update();});
+})();
+</script>
+</section>
+<!--EXPLODED-END--><section id="everywhere">
     <div class="wrap">
       <div class="world-panel" data-reveal>
         <div class="world-head">
