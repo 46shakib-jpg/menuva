@@ -98,6 +98,10 @@ textarea.paste:focus{border-color:var(--gold)}
 .homebtn.morning{background:linear-gradient(135deg,#f59e0b,#e31e24)}
 .homebtn.night{background:linear-gradient(135deg,#312e81,#7c2d12)}
 .homebtn.needb{background:linear-gradient(135deg,#178a4c,#0f6b3a)}
+.homebtn.sendb{background:linear-gradient(135deg,#128c4a,#25d366)}
+.sendcard{margin:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+.sendcard h3{margin:0 0 8px;font-size:16px}
+.sendcard pre{margin:0;font-size:14px;line-height:1.45;max-height:300px;overflow:auto}
 .smalllinks{display:flex;gap:8px;margin:12px}
 .smalllinks button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px 4px;font-size:14px;font-weight:800}
 nav{grid-template-columns:repeat(4,1fr)!important}
@@ -325,6 +329,7 @@ function renderNeed(){
   let h='<div class="panel"><h2>🛒 Need list ('+items.length+')</h2><pre>'+esc(needText())+'</pre>'+
     '<div class="actions"><button class="btn wa" id="waBtn">💬 WhatsApp</button><button class="btn primary" id="copyBtn">📋 Copy</button></div>'+
     '<div class="actions"><button class="btn" id="shareBtn">↗ Share</button><button class="btn" id="noteCopy">📝 Copy note</button></div>'+
+    '<button class="bigbtn" style="background:#128c4a;color:#fff" id="goSend">💬 Send list — WhatsApp group format</button>'+
     '<div class="quickneed"><input id="quickNeed" placeholder="Add need… e.g. gloves"><button id="quickNeedBtn">＋ Need</button></div></div>';
   h+=items.map(it=>card(it)).join("")||'<div class="empty">Nothing needed 🎉</div>';
   return h;
@@ -352,6 +357,7 @@ function render(){
   renderChips();renderStats();
   const v=$("view");
   if(tab==="home"){v.innerHTML=renderHome();bindFast();return}
+  if(tab==="send"){v.innerHTML=renderSend();bindSend();return}
   if(tab==="need"){v.innerHTML=renderNeed()+renderAdd();bind();return}
   if(tab==="history"){v.innerHTML=renderHistory();return}
   let items=S.items.filter(it=>(cat==="All"||it.cat===cat)&&it.name.toLowerCase().includes(query)&&(!changedOnly||isChanged(it)));
@@ -375,6 +381,7 @@ function bind(){
   };
   const wa=$("waBtn");if(wa)wa.onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(needText()),"_blank");
   const sh=$("shareBtn");if(sh)sh.onclick=async()=>{if(navigator.share){try{await navigator.share({title:"Da Pablo Need List",text:needText()})}catch(e){}}else if(copy)copy.onclick()};
+  const gs=$("goSend");if(gs)gs.onclick=()=>{tab="send";window.scrollTo(0,0);render()};
   const qnb=$("quickNeedBtn");if(qnb)qnb.onclick=()=>{
     const v=$("quickNeed").value.trim();if(!v){toast("Type item first ✏️");return}
     let it=matchItem(v,S.items);
@@ -503,25 +510,46 @@ function parseList(text,items){
 }
 /*FAST-PARSER-END*/
 
-function noteText(){
-  const q=it=>currentQty(it);
+function sendLine(it){
+  const v=currentQty(it);
   const unitWord=u=>u==="g"?"grams":u;
-  const line=it=>{const v=q(it);
-    return it.name+"-  "+(v==null?"":fmt(v)+(it.unit?" "+unitWord(it.unit):""))+(it.note&&it.cat!=="Kitchen"?" "+it.note:"")};
+  return it.name+"-  "+(v==null?"":fmt(v)+(it.unit?" "+unitWord(it.unit):""))+(it.note&&it.cat!=="Kitchen"?" "+it.note:"");
+}
+function sendSections(){
   const byCat=c=>S.items.filter(it=>it.cat===c);
+  const trioNames=["Ragù","Guanciale","Rabbit"];
+  const trio=trioNames.map(n=>S.items.find(it=>it.name===n)).filter(Boolean);
+  const fish=byCat("Fish").filter(it=>it.name!=="Salmon for gravalax");
+  const other=byCat("Other").filter(it=>!trioNames.includes(it.name));
   const needList=S.items.filter(it=>it.need);
-  let L=[];
-  L.push("Vegetables we have : ","");
-  byCat("Vegetables").forEach(it=>L.push(line(it)));
-  L.push("","We need : ","");
-  needList.forEach(it=>L.push(it.name+(it.note?" "+it.note:"")));
-  L.push("","Fish : ");
-  byCat("Fish").forEach(it=>L.push(line(it)));
-  L.push("","Other");
-  byCat("Other").forEach(it=>L.push(line(it)));
-  L.push("","Pasta we have: ");
-  byCat("Pasta").forEach(it=>L.push(line(it)));
-  return L.join("\n");
+  const sec=(key,title,header,items,blankAfter)=>({key:key,title:title,
+    text:(header?header+"\n"+(blankAfter?"\n":""):"")+items.map(it=>key==="need"?it.name+(it.note&&!/^need\b/i.test(it.note)?" "+it.note:""):sendLine(it)).join("\n")});
+  return [
+    sec("vegetables","🥬 Vegetables","Vegetables we have : ",byCat("Vegetables"),true),
+    sec("fish","🐟 Fish","Fish : ",fish,false),
+    sec("meat","🍖 Ragù / Guanciale / Rabbit","",trio,false),
+    sec("other","🧀 Other","Other",other,false),
+    sec("pasta","🍝 Pasta","Pasta we have: ",byCat("Pasta"),false),
+    sec("need","🛒 We need","We need : ",needList,true)
+  ];
+}
+function noteText(){return sendSections().map(x=>x.text).join("\n\n")}
+async function copyText(txt,msg){
+  try{await navigator.clipboard.writeText(txt);toast(msg||"Copied ✓ Paste in WhatsApp")}
+  catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast(msg||"Copied ✓")}
+}
+function renderSend(){
+  const secs=sendSections();
+  let h='<div class="hello">Send to WhatsApp group — one message each</div>'+
+    '<div class="panel"><h2>💬 Send list</h2><p style="color:var(--mut);font-size:14px;margin:0">Tap WhatsApp on each part, send, come back, next part. Same format as your group.</p>'+
+    '<div class="actions"><button class="btn primary" id="copyFull">📋 Copy full list</button><button class="btn wa" id="waFull">💬 WhatsApp full</button></div></div>';
+  secs.forEach((x,i)=>{
+    h+='<div class="sendcard"><h3>'+(i+1)+'. '+x.title+'</h3><pre>'+esc(x.text)+'</pre>'+
+      '<div class="actions"><button class="btn" data-copy-sec="'+x.key+'">📋 Copy</button>'+
+      '<button class="btn wa" data-wa-sec="'+x.key+'">💬 WhatsApp</button></div></div>';
+  });
+  h+='<div class="panel"><div class="actions"><button class="btn primary" id="copyFull2">📋 Copy full list</button><button class="btn wa" id="waFull2">💬 WhatsApp full</button></div></div>';
+  return h;
 }
 function changedItems(){return S.items.filter(isChanged)}
 function renderHome(){
@@ -532,7 +560,8 @@ function renderHome(){
   let h='<div class="hello">What do you want to do?</div><div class="big3">'+
     '<button class="homebtn morning" data-go="morning"><span class="ic">🌅</span><span><b>Morning Count</b><small>'+mc+" / "+total+' counted — tap to count</small></span><span class="go">›</span></button>'+
     '<button class="homebtn night" data-go="night"><span class="ic">🌙</span><span><b>Night Count</b><small>'+nc+" / "+total+' counted — tap to count</small></span><span class="go">›</span></button>'+
-    '<button class="homebtn needb" data-go="need"><span class="ic">🛒</span><span><b>Need List</b><small>'+needItems().length+' items — send to boss / supplier</small></span><span class="go">›</span></button></div>';
+    '<button class="homebtn needb" data-go="need"><span class="ic">🛒</span><span><b>Need List</b><small>'+needItems().length+' items — send to boss / supplier</small></span><span class="go">›</span></button>'+
+    '<button class="homebtn sendb" data-go="send"><span class="ic">💬</span><span><b>Send List WhatsApp</b><small>Vegetables · Fish · Other · Pasta · We need — separate messages</small></span><span class="go">›</span></button></div>';
   h+='<div class="panel"><h2>⚡ Fast paste</h2>'+
     '<p style="color:var(--mut);font-size:14px;margin:0 0 10px">Write your note like always, paste it here. Only changed items needed.</p>'+
     '<div class="seg" style="grid-template-columns:1fr 1fr">'+modeBtn("m","🌅 For Morning")+modeBtn("n","🌙 For Night")+"</div>"+
@@ -544,6 +573,13 @@ function renderHome(){
   return h;
 }
 
+function bindSend(){
+  const secs={};sendSections().forEach(x=>secs[x.key]=x);
+  document.querySelectorAll("[data-copy-sec]").forEach(b=>b.onclick=()=>copyText(secs[b.dataset.copySec].text,"Copied ✓ "+secs[b.dataset.copySec].title));
+  document.querySelectorAll("[data-wa-sec]").forEach(b=>b.onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(secs[b.dataset.waSec].text),"_blank"));
+  ["copyFull","copyFull2"].forEach(id=>{const b=$(id);if(b)b.onclick=()=>copyText(noteText(),"Full list copied ✓")});
+  ["waFull","waFull2"].forEach(id=>{const b=$(id);if(b)b.onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(noteText()),"_blank")});
+}
 function bindFast(){
   document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{tab=b.dataset.go;window.scrollTo(0,0);render()});
   const pb=$("pasteBox");if(pb)pb.oninput=()=>{pasteText=pb.value};
