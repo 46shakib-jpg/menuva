@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Menuva Owner</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Menuva Owner</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; connect-src 'self' https://heaeoopnoouhtwyjnmhz.supabase.co wss://heaeoopnoouhtwyjnmhz.supabase.co; font-src 'self' data:; base-uri 'self'; form-action 'self'; object-src 'none'"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>body{font-family:-apple-system,system-ui,sans-serif;margin:0;background:#fffaf0;color:#17302a}header{background:#0b4f45;color:#fff;padding:20px}header h1{margin:0;font-family:Georgia,serif}main{max-width:720px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px #0001}input,textarea{width:100%;padding:15px;margin:7px 0;border:1.5px solid #cfd8d2;border-radius:12px;font-size:17px;box-sizing:border-box}button{background:#0b4f45;color:#fff;border:0;padding:15px 20px;border-radius:13px;font-size:17px;font-weight:700;margin:6px 4px 6px 0;min-height:52px;cursor:pointer}.gold{background:#c9972f}.red{background:#b30d1d}.grey{background:#e8eeea;color:#17302a}.muted{color:#667}.dish{border-top:1px solid #eee;padding:14px 0}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chip{background:#eef4f1;color:#0b4f45;border:2px solid #cfe0d9;padding:13px 17px;border-radius:999px;font-size:16px;min-height:50px;margin:0}.chip.sel{background:#0b4f45;color:#fff}.photobtn{display:block;background:#c9972f;color:#fff;padding:18px;border-radius:14px;font-size:18px;font-weight:700;text-align:center;margin:8px 0;cursor:pointer}.thumb{width:64px;height:64px;object-fit:cover;border-radius:12px}.sold{color:#b30d1d;font-weight:800}.toggle{min-width:150px}</style></head>
 <body><header><h1>Menuva Owner</h1><p>Your menu — changes go live immediately.</p></header><main>
 <div class="card" id="login"><h2>Login</h2><input id="email" type="email" placeholder="Your email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button id="loginbtn" onclick="login()">Login</button><p id="msg" class="muted"></p></div>
@@ -36,8 +36,9 @@ async function show(){const{data:{user}}=await sb.auth.getUser();if(!user)return
 async function load(){const{data,error}=await sb.from('dishes').select('*').eq('restaurant_id',rest.id).eq('deleted',false).order('category').order('name');
  if(error){$('status').textContent='Something went wrong. Please try again.';return}dishes=data||[];chips();render()}
 function cats(){return[...new Set(dishes.map(d=>d.category))]}
-function chips(){const mk=(el,sel,fn)=>{el.innerHTML=cats().map(c=>`<button type="button" class="chip ${c===sel?'sel':''}" onclick="${fn}('${esc(c).replace(/'/g,"\\'")}')">${esc(c)}</button>`).join('')
- +`<button type="button" class="chip ${sel==='__new'?'sel':''}" onclick="${fn}('__new')">＋ New category</button>`};
+function chips(){const mk=(el,sel,fn)=>{el.innerHTML=cats().map(c=>`<button type="button" class="chip ${c===sel?'sel':''}" data-fn="${fn}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')
+ +`<button type="button" class="chip ${sel==='__new'?'sel':''}" data-fn="${fn}" data-cat="__new">＋ New category</button>`;
+ el.querySelectorAll('button[data-cat]').forEach(b=>b.onclick=()=>window[b.dataset.fn](b.dataset.cat))};
  mk($('catchips'),selCat,'pickCat');mk($('ecatchips'),editCat,'pickECat');
  $('dcatnew').style.display=selCat==='__new'?'block':'none';$('ecatnew').style.display=editCat==='__new'?'block':'none'}
 function pickCat(c){selCat=c;chips()} function pickECat(c){editCat=c;chips()}
@@ -52,7 +53,7 @@ function render(){const q=$('search').value.toLowerCase();
  <button class="red" onclick="delDish('${d.id}')">Delete</button></div>`).join('')||'<p class="muted">No items.</p>'}
 async function uploadPhoto(file){if(!file)return null;
  const path=rest.id+'/'+Date.now()+'-'+file.name.replace(/[^\w.]+/g,'_');
- const{error}=await sb.storage.from('dish-photos').upload(path,file,{upsert:true});
+ if(!file.type||!file.type.startsWith('image/')||file.size>8000000)throw new Error('photo');const{error}=await sb.storage.from('dish-photos').upload(path,file,{upsert:true});
  if(error)throw error;return sb.storage.from('dish-photos').getPublicUrl(path).data.publicUrl}
 async function addDish(){try{const cat=selCat==='__new'?$('dcatnew').value.trim():selCat;
  if(!cat||!$('dname').value.trim()){alert('Choose category and write dish name.');return}
