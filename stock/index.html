@@ -227,6 +227,30 @@ nav button.on{box-shadow:inset 0 0 0 1px #ffd2d2}
 #topTools{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:360px){.mark{width:25px;height:25px;font-size:14px}}
+
+/* ===== v12: shared chefs sync ===== */
+#syncBox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0 4px;box-shadow:0 3px 14px rgba(120,70,0,.06)}
+#syncBox .srow{display:flex;align-items:center;gap:8px}
+#syncBox b{font-size:15px}
+#syncStatus{margin-left:auto;font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px;background:#fff3d6;color:#8a5a00;white-space:nowrap}
+#syncStatus.ok{background:var(--greenbg);color:var(--green2)}
+#syncStatus.bad{background:#fde8e8;color:var(--red)}
+#syncMsg{font-size:13px;color:var(--mut);margin:7px 0 0;line-height:1.45}
+#syncForm{display:none;margin-top:10px}
+#syncForm.open{display:block}
+#syncForm .fldrow{display:flex;gap:8px}
+#syncForm select,#syncForm input[type=password]{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;font-size:16px;background:#fffaf0}
+#syncForm label{font-size:12px;font-weight:800;color:var(--mut);display:block;margin:0 0 4px}
+#syncForm .fld{flex:1;min-width:0}
+.remember{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--mut);margin:10px 0}
+.remember input{width:19px;height:19px}
+#syncChoice{display:none;margin-top:10px;background:#fff8ea;border:1px solid #ecd9ac;border-radius:12px;padding:11px}
+#syncChoice.show{display:block}
+#syncChoice p{margin:0 0 9px;font-size:13.5px;line-height:1.45}
+#syncHist{display:none;margin-top:10px;border-top:1px solid var(--line);padding-top:9px}
+#syncHist.show{display:block}
+#syncHist .hrow{font-size:13px;color:var(--mut);padding:4px 0;line-height:1.4}
+#syncHist .hrow b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -241,6 +265,21 @@ nav button.on{box-shadow:inset 0 0 0 1px #ffd2d2}
     <b>📲 Put this app on your phone</b>
     <p id="installText">Tap Share ⬆️ then “Add to Home Screen”.</p>
     <div class="actions"><button class="btn gold" id="installBtn">Install app</button><button class="btn" id="installHide">Later</button></div>
+  </div>
+  <div id="syncBox">
+    <div class="srow"><b>👨‍🍳 Shared chefs</b><span id="syncStatus">This phone only</span></div>
+    <p id="syncMsg">Waiting kitchen code — counts save on this phone only, <b>not synced</b>.</p>
+    <div id="syncForm">
+      <div class="fldrow">
+        <div class="fld"><label>Chef name</label><select id="chefSel"></select></div>
+        <div class="fld"><label>Kitchen code</label><input type="password" id="chefCode" autocomplete="current-password" placeholder="••••••••"></div>
+      </div>
+      <label class="remember"><input type="checkbox" id="chefRemember" checked> Remember code on this phone</label>
+      <div class="actions"><button class="btn primary" id="syncConnect">Connect shared</button><button class="btn" id="chefAdd">＋ Add name</button></div>
+    </div>
+    <div id="syncChoice"><p id="syncChoiceText"></p><div class="actions"><button class="btn primary" id="syncUseShared">Use shared stock</button><button class="btn gold" id="syncKeepMine">Keep mine</button></div></div>
+    <div class="actions" id="syncBtns" style="margin-top:10px"><button class="btn" id="syncToggle">Connect chefs</button><button class="btn" id="syncNow" style="display:none">↻ Sync now</button><button class="btn" id="syncHistBtn" style="display:none">📜 Who saved</button><button class="btn" id="syncOff" style="display:none">Disconnect</button></div>
+    <div id="syncHist"></div>
   </div>
   <div id="topTools" style="display:none">
   <div class="search"><input id="q" type="search" placeholder="🔎 Search item… e.g. mussels" autocomplete="off"><button id="sameAllTop" title="Fill everything not counted with same quantity">✓✓ Same All</button></div>
@@ -304,7 +343,7 @@ function normUnit(u){u=(u||"").toLowerCase();if(u==="pc"||u==="pieces")return"pi
   S.items.forEach(it=>{const want=it.unit?normUnit(it.unit):(seedUnit[it.name]||"piece");
     if(it.unit!==want){it.unit=want;changed=true}});
   if(changed)save()})();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));if(window.__stockDirty)window.__stockDirty();return true}catch(e){return false}}
 let searchTimer=null;
 let tab="home",cat="All",query="",changedOnly=false,todoOnly=false,fastMode="n",fastPreview=null,pasteText="";
 const $=id=>document.getElementById(id);
@@ -774,6 +813,187 @@ if(!standalone&&!localStorage.getItem("stock-install-hide")){
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBox").style.display="block"});
 $("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("installBox").style.display="none"}};
 $("installHide").onclick=()=>{localStorage.setItem("stock-install-hide","1");$("installBox").style.display="none"};
+
+
+/* ===== v12 SHARED CHEFS SYNC (Supabase RPC, kitchen code) ===== */
+(function(){
+const SB_URL="https://heaeoopnoouhtwyjnmhz.supabase.co";
+const SB_KEY="sb_publishable_RE0iaEY5sUKPG59hBQ7PZA_AoqoE60a";
+const MKEY="da-pablo-stock-sync-v1";
+let M={chefs:["Shakib"],chef:"Shakib",code:"",remember:true,connected:false,version:0,dirty:false,lastBy:"",lastAt:""};
+try{const m=JSON.parse(localStorage.getItem(MKEY));if(m)M=Object.assign(M,m)}catch(e){}
+if(!Array.isArray(M.chefs)||!M.chefs.length)M.chefs=["Shakib"];
+let busy=false,pendingRemote=null,choiceMode="",histOpen=false;
+const saveMeta=()=>{try{localStorage.setItem(MKEY,JSON.stringify(M))}catch(e){}};
+const timeStr=iso=>{if(!iso)return"";const d=new Date(iso);return isNaN(d)?"":d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})};
+function setStatus(txt,cls,msg){
+  const s=$("syncStatus");s.textContent=txt;s.className=cls||"";
+  if(msg!=null)$("syncMsg").innerHTML=msg;
+}
+function refreshUI(){
+  const sel=$("chefSel");
+  sel.innerHTML=M.chefs.map(c=>'<option'+(c===M.chef?" selected":"")+">"+esc(c)+"</option>").join("");
+  $("chefCode").value=M.code||"";$("chefRemember").checked=!!M.remember;
+  $("syncNow").style.display=M.connected?"":"none";
+  $("syncHistBtn").style.display=M.connected?"":"none";
+  $("syncOff").style.display=M.connected?"":"none";
+  $("syncToggle").textContent=M.connected?"Chef / code":"Connect chefs";
+  if(M.connected&&!M.dirty)setStatus("✓ Shared","ok",
+    "All chefs see the same stock."+(M.lastBy?" Last saved by <b>"+esc(M.lastBy)+"</b> "+timeStr(M.lastAt)+".":""));
+}
+async function rpc(name,body){
+  const r=await fetch(SB_URL+"/rest/v1/rpc/"+name,{method:"POST",
+    headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"},
+    body:JSON.stringify(body)});
+  let data=null;try{data=await r.json()}catch(e){}
+  if(!r.ok){const e=new Error((data&&(data.message||data.code))||("HTTP "+r.status));e.status=r.status;e.code=data&&data.code;throw e}
+  return data;
+}
+const isWaiting=e=>e&&(e.status===404||e.code==="PGRST202"||/stock_shared|schema cache|Could not find/i.test(e.message||""));
+function authMsg(res){
+  if(res.status==="wrong"){setStatus("Wrong code","bad","Kitchen code is wrong. Check it and try again.");return true}
+  if(res.status==="locked"){setStatus("Locked 15 min","bad","Too many wrong codes. Wait 15 minutes, then try again.");return true}
+  return false;
+}
+function shiftNow(){return tab==="morning"?"morning":tab==="night"?"night":(new Date().getHours()<15?"morning":"night")}
+function applyRemote(remote,msg){
+  S=remote.data;M.version=remote.version;M.lastBy=remote.updated_by||"";M.lastAt=remote.updated_at||"";
+  M.dirty=false;saveMeta();
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  pendingRemote=null;$("syncChoice").classList.remove("show");
+  refreshUI();render();if(msg)toast(msg);
+}
+function showChoice(remote,mode){
+  pendingRemote=remote;choiceMode=mode;
+  $("syncChoiceText").innerHTML=mode==="conflict"
+    ?"⚠️ <b>"+esc(remote.updated_by||"Another chef")+"</b> saved newer stock "+timeStr(remote.updated_at)+". Your changes are safe on this phone. Use latest, or keep yours over it?"
+    :"Shared stock already has counts"+(remote.updated_by?" from <b>"+esc(remote.updated_by)+"</b> "+timeStr(remote.updated_at):"")+". Use shared stock on this phone, or keep this phone's counts over it?";
+  $("syncUseShared").textContent="Use latest shared";
+  $("syncKeepMine").textContent="Keep mine";
+  $("syncChoice").classList.add("show");
+  setStatus("⚠️ Choose","bad","Nothing overwritten yet — choose below.");
+}
+async function push(){
+  if(!M.connected||busy||!M.dirty)return;
+  if(!navigator.onLine){setStatus("Offline · not synced","bad","Saved on this phone only — <b>not synced</b>. It sends by itself when internet returns.");return}
+  busy=true;setStatus("Saving…","");
+  try{
+    const res=await rpc("stock_shared_save",{p_code:M.code,p_chef:M.chef,
+      p_expected_version:M.version,p_data:S,p_stock_date:date(),p_shift:shiftNow()});
+    if(authMsg(res)){M.connected=false;saveMeta();refreshUI();return}
+    if(res.status==="conflict"){showChoice(res,"conflict");return}
+    if(res.status!=="ok"){setStatus("Save failed","bad","Shared save failed — counts are safe on this phone, <b>not synced</b>. Tap Sync now.");return}
+    M.version=res.version;M.lastBy=res.updated_by;M.lastAt=res.updated_at;M.dirty=false;saveMeta();
+    setStatus("✓ Shared "+timeStr(res.updated_at),"ok","Saved for all chefs by <b>"+esc(M.chef)+"</b>.");
+    if(histOpen)loadHistory();
+  }catch(e){
+    if(isWaiting(e)){setStatus("Waiting activation","bad","Shared stock not switched on yet — this phone only, <b>not synced</b>.")}
+    else setStatus("Not synced","bad","No connection — saved on this phone only, <b>not synced</b>. It retries by itself.");
+  }finally{busy=false;if(M.dirty&&M.connected&&!pendingRemote)setTimeout(push,4000)}
+}
+let pushTimer=null;
+window.__stockDirty=function(){
+  if(!M.connected)return;
+  M.dirty=true;saveMeta();
+  setStatus(navigator.onLine?"Saving…":"Offline · not synced",navigator.onLine?"":"bad",
+    navigator.onLine?null:"Saved on this phone only — <b>not synced</b>. It sends by itself when internet returns.");
+  clearTimeout(pushTimer);pushTimer=setTimeout(push,1200);
+};
+async function pull(manual){
+  if(!M.connected||busy)return;
+  if(!navigator.onLine){if(manual)toast("Offline — not synced");return}
+  busy=true;
+  try{
+    const res=await rpc("stock_shared_get",{p_code:M.code});
+    if(authMsg(res)){M.connected=false;saveMeta();refreshUI();return}
+    if(res.status!=="ok")return;
+    if(res.data&&res.version>M.version){
+      const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement&&document.activeElement.tagName||"");
+      if(M.dirty){showChoice(res,"conflict")}
+      else if(!typing){applyRemote(res,"↻ Updated by "+(res.updated_by||"chef"))}
+      else{pendingRemote=res;setStatus("Newer stock ready","bad","Another chef saved. Tap Sync now when you finish typing.")}
+    }else if(M.dirty){busy=false;push();return}
+    else{refreshUI();if(manual)toast("✓ Already latest")}
+  }catch(e){if(manual)toast("No connection — not synced")}
+  finally{busy=false}
+}
+async function loadHistory(){
+  try{
+    const res=await rpc("stock_shared_history",{p_code:M.code,p_limit:15});
+    if(res.status!=="ok")return;
+    const rows=res.history||[];
+    $("syncHist").innerHTML=rows.length?rows.map(r=>{
+      const d=r.stock_date?new Date(r.stock_date+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"";
+      return '<div class="hrow"><b>'+esc(r.chef)+"</b> · "+d+" · "+(r.shift==="morning"?"🌅 Morning":"🌙 Night")+
+        " · counted 🌅"+r.morning_counted+" 🌙"+r.night_counted+" · "+timeStr(r.created_at)+"</div>"}).join("")
+      :'<div class="hrow">No shared saves yet.</div>';
+  }catch(e){}
+}
+async function connect(){
+  const chef=$("chefSel").value,code=$("chefCode").value;
+  if(!chef){toast("Select chef name");return}
+  if(!code){toast("Type kitchen code");$("chefCode").focus();return}
+  M.chef=chef;M.remember=$("chefRemember").checked;M.code=M.remember?code:"";saveMeta();
+  const useCode=code;
+  setStatus("Connecting…","");
+  try{
+    const res=await rpc("stock_shared_get",{p_code:useCode});
+    if(authMsg(res))return;
+    if(res.status!=="ok"){setStatus("Try again","bad","Could not connect. Counts safe on this phone, <b>not synced</b>.");return}
+    M.code=useCode;M.connected=true;saveMeta();
+    $("syncForm").classList.remove("open");
+    if(!res.data){
+      M.version=0;M.dirty=true;saveMeta();refreshUI();
+      toast("Uploading this phone's counts…");await push();
+    }else if(JSON.stringify(res.data)===JSON.stringify(S)){
+      M.version=res.version;M.lastBy=res.updated_by;M.lastAt=res.updated_at;M.dirty=false;saveMeta();refreshUI();
+      toast("✓ Shared connected");
+    }else{
+      M.version=res.version;saveMeta();refreshUI();showChoice(res,"connect");
+    }
+    if(histOpen)loadHistory();
+  }catch(e){
+    if(isWaiting(e))setStatus("Waiting activation","bad","Shared stock not switched on yet (SQL not run) — this phone only, <b>not synced</b>. Your counts are safe here.");
+    else setStatus("No connection","bad","Could not reach shared stock — this phone only, <b>not synced</b>.");
+  }
+}
+$("syncToggle").onclick=()=>$("syncForm").classList.toggle("open");
+$("chefAdd").onclick=()=>{
+  const n=(prompt("Chef name:")||"").trim().slice(0,40);if(!n)return;
+  if(!M.chefs.includes(n))M.chefs.push(n);
+  M.chef=n;saveMeta();refreshUI();$("chefCode").focus();
+};
+$("chefSel").onchange=e=>{M.chef=e.target.value;saveMeta()};
+$("syncConnect").onclick=connect;
+$("chefCode").addEventListener("keydown",e=>{if(e.key==="Enter")connect()});
+$("syncNow").onclick=()=>{if(pendingRemote&&!M.dirty){applyRemote(pendingRemote,"✓ Latest shared stock")}else if(M.dirty)push();else pull(true)};
+$("syncHistBtn").onclick=()=>{histOpen=!histOpen;$("syncHist").classList.toggle("show",histOpen);if(histOpen)loadHistory()};
+$("syncOff").onclick=()=>{
+  M.connected=false;M.code="";M.dirty=false;saveMeta();pendingRemote=null;
+  $("syncChoice").classList.remove("show");refreshUI();
+  setStatus("This phone only","","Disconnected — counts save on this phone only, <b>not synced</b>.");
+  $("chefCode").value="";
+};
+$("syncUseShared").onclick=()=>{if(pendingRemote)applyRemote(pendingRemote,"✓ Using shared stock")};
+$("syncKeepMine").onclick=async()=>{
+  if(!pendingRemote)return;
+  M.version=pendingRemote.version;pendingRemote=null;
+  $("syncChoice").classList.remove("show");
+  M.dirty=true;saveMeta();await push();toast("✓ Your counts are now shared");
+};
+window.addEventListener("online",()=>{if(M.connected){if(M.dirty)push();else pull(false)}});
+window.addEventListener("offline",()=>{if(M.connected&&M.dirty)setStatus("Offline · not synced","bad","Saved on this phone only — <b>not synced</b>.")});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&M.connected&&!M.dirty)pull(false)});
+setInterval(()=>{if(M.connected&&!document.hidden){if(M.dirty)push();else pull(false)}},60000);
+refreshUI();
+if(M.connected&&M.code){
+  if(M.dirty)push();else pull(false);
+}else if(M.connected&&!M.code){
+  M.connected=false;saveMeta();refreshUI();
+  setStatus("Code needed","","Type kitchen code to sync — until then this phone only, <b>not synced</b>.");
+  $("syncForm").classList.add("open");
+}
+})();
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 render();
