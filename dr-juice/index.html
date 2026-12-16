@@ -206,13 +206,13 @@ img{transition:transform .65s var(--mv-ease),filter .45s ease,opacity .45s ease}
 <footer><p data-i18n="note">Prices from Dr. Juice delivery menu; branch prices may vary.</p><p>Menu by Menuva</p></footer><div id="light"><img decoding="async" loading="lazy" alt=""></div>
 <script>
 const T={"tagline": ["Natural good food & fresh juices — Power Up", "Cibo naturale e succhi freschi — Power Up", "Ikel naturali u meraq frisk — Power Up", "Cuisine naturelle et jus frais — Power Up", "Natürliches Essen & frische Säfte — Power Up", "Comida natural y zumos frescos — Power Up", "天然美食与新鲜果汁 — Power Up", "自然な食事とフレッシュジュース — Power Up", "Натуральная еда и свежие соки — Power Up", "Naturalne jedzenie i świeże soki — Power Up"], "food": ["FOOD", "CIBO", "IKEL", "PLATS", "ESSEN", "COMIDA", "美食", "フード", "ЕДА", "JEDZENIE"], "drinks": ["DRINKS", "BEVANDE", "XORB", "BOISSONS", "GETRÄNKE", "BEBIDAS", "饮品", "ドリンク", "НАПИТКИ", "NAPOJE"], "order": ["ORDER ONLINE", "ORDINA ONLINE", "ORDNA ONLINE", "COMMANDER", "ONLINE BESTELLEN", "PEDIR ONLINE", "在线点单", "オンライン注文", "ЗАКАЗАТЬ", "ZAMÓW ONLINE"], "tap": ["⛶ Tap photo", "⛶ Tocca la foto", "⛶ Agħfas ir-ritratt", "⛶ Touchez la photo", "⛶ Foto antippen", "⛶ Toca la foto", "⛶ 点击照片", "⛶ 写真をタップ", "⛶ Нажмите фото", "⛶ Dotknij zdjęcia"], "search": ["Search menu…", "Cerca nel menu…", "Fittex fil-menu…", "Rechercher…", "Menü durchsuchen…", "Buscar en el menú…", "搜索菜单…", "メニューを検索…", "Поиск по меню…", "Szukaj w menu…"], "note": ["Prices from Dr. Juice delivery menu; branch prices may vary.", "Prezzi dal menu delivery Dr. Juice; possono variare per sede.", "Prezzijiet mill-menu tad-delivery; jistgħu jvarjaw skont il-fergħa.", "Prix du menu livraison Dr. Juice ; variables selon le point de vente.", "Preise aus der Dr.-Juice-Lieferkarte; Filialpreise können abweichen.", "Precios del menú a domicilio; pueden variar por local.", "价格来自 Dr. Juice 外送菜单，各门店可能不同。", "Dr. Juiceデリバリーメニューの価格です。店舗により異なる場合があります。", "Цены из меню доставки Dr. Juice; могут отличаться по филиалам.", "Ceny z menu dostawy Dr. Juice; mogą różnić się w lokalach."], "Specials": ["Specials", "Specialità", "Speċjalitajiet", "Spécialités", "Spezialitäten", "Especialidades", "特选", "スペシャル", "Специальные предложения", "Specjały"], "Power Plates": ["Power Plates", "Power Plates", "Power Plates", "Power Plates", "Power Plates", "Power Plates", "能量餐盘", "パワープレート", "Power Plates", "Power Plates"], "Salads & Bowls": ["Salads & Bowls", "Insalate e Bowl", "Insalati u Bowls", "Salades et Bowls", "Salate & Bowls", "Ensaladas y Bowls", "沙拉与能量碗", "サラダ＆ボウル", "Салаты и боулы", "Sałatki i Bowle"], "Wraps & Breads": ["Wraps & Breads", "Wrap e Panini", "Wraps u Ħobż", "Wraps et Pains", "Wraps & Brote", "Wraps y Panes", "卷饼与面包", "ラップ＆ブレッド", "Врапы и сэндвичи", "Wrapy i Pieczywo"], "Superfood Snacks": ["Superfood Snacks", "Snack Superfood", "Snacks Superfood", "Snacks Superfood", "Superfood-Snacks", "Snacks Superfood", "超级食物小吃", "スーパーフードスナック", "Суперфуд-снеки", "Przekąski Superfood"], "Smoothies": ["Smoothies", "Frullati", "Smoothies", "Smoothies", "Smoothies", "Batidos", "冰沙", "スムージー", "Смузи", "Smoothie"], "Fresh Juices": ["Fresh Juices", "Succhi Freschi", "Meraq Frisk", "Jus Frais", "Frische Säfte", "Zumos Frescos", "鲜榨果汁", "フレッシュジュース", "Свежие соки", "Świeże Soki"], "Protein Shakes": ["Protein Shakes", "Frullati Proteici", "Shakes tal-Proteina", "Shakes Protéinés", "Proteinshakes", "Batidos de Proteína", "蛋白奶昔", "プロテインシェイク", "Протеиновые шейки", "Shake'i Białkowe"]},L=["en", "it", "mt", "fr", "de", "es", "zh", "ja", "ru", "pl"];
-function setLang(c){let i=L.indexOf(c);document.querySelectorAll('[data-i18n]').forEach(e=>{let v=T[e.dataset.i18n];if(v)e.textContent=v[i]});document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=T[e.dataset.i18nPh][i]);globe.textContent='🌐 '+c.toUpperCase();localStorage.djlang=c;langstrip.classList.add('hide')}
+function setLang(c){let i=L.indexOf(c);if(i<0)return;document.querySelectorAll('[data-i18n]').forEach(e=>{let v=T[e.dataset.i18n];if(v&&e.textContent!==v[i])e.textContent=v[i]});document.querySelectorAll('[data-i18n-ph]').forEach(e=>{let v=T[e.dataset.i18nPh][i];if(e.placeholder!==v)e.placeholder=v});let gt='🌐 '+c.toUpperCase();if(globe.textContent!==gt)globe.textContent=gt;try{localStorage.djlang=c}catch(e){}langstrip.classList.add('hide')}
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));globe.onclick=()=>langstrip.classList.toggle('hide');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cards=[...document.querySelectorAll('.card')];
 cards.forEach(c=>c._t=c.textContent.toLowerCase());
 let qT;q.oninput=()=>{clearTimeout(qT);qT=setTimeout(()=>{const v=q.value.toLowerCase();cards.forEach(c=>c.style.display=c._t.includes(v)?'':'none');cache()},80)};
-document.querySelectorAll('[data-full]').forEach(p=>p.onclick=()=>{light.querySelector('img').src=p.dataset.full;light.style.display='grid'});light.onclick=()=>light.style.display='none';
+document.querySelectorAll('[data-full]').forEach(p=>p.onclick=()=>{let im=light.querySelector('img');im.decoding='async';if(im.src!==p.dataset.full)im.src=p.dataset.full;light.style.display='grid'});light.onclick=()=>light.style.display='none';
 if(localStorage.djlang)setLang(localStorage.djlang);
 /* one reveal observer for cards, tiles and story panels */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
@@ -317,8 +317,8 @@ document.addEventListener('click',function(e){
  if(!img.closest('.item,.dish,.card,article'))return;
  var src=img.currentSrc||img.src;if(!src)return;
  e.preventDefault();lastFocus=img;oldOverflow=document.body.style.overflow;
- oImg.src=src;oImg.alt=img.alt||'';oCap.textContent=img.alt||'';
- overlay.classList.add('open');document.body.style.overflow='hidden';pop(img);
+ if(oImg.src!==src)oImg.src=src;oImg.decoding='async';oImg.alt=img.alt||'';if(oCap.textContent!==(img.alt||''))oCap.textContent=img.alt||'';
+ overlay.classList.add('open');document.body.style.overflow='hidden';
  overlay.querySelector('button').focus({preventScroll:true});
 });
 document.querySelectorAll('.item img,.dish img,.card img,article img').forEach(function(img){
@@ -358,7 +358,7 @@ if(email&&password&&loginBtn){
 #inside .in-langword.mv-swap{opacity:0;transform:translateY(4px)}
 .mv-num-pop{animation:mvNumPop .45s cubic-bezier(.22,1,.36,1)}
 @keyframes mvNumPop{0%{transform:scale(1)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
-body.mv-lang-swap main,body.mv-lang-swap .wrap,body.mv-lang-swap section{animation:mvLangSwap .38s ease}
+body.mv-lang-swap main,body.mv-lang-swap .wrap,body.mv-lang-swap section{}
 @keyframes mvLangSwap{0%{opacity:.55;transform:translateY(3px)}100%{opacity:1;transform:none}}
 img[loading="lazy"]{animation:mvImgIn .7s ease both;background:#f3ead9}
 @keyframes mvImgIn{from{opacity:0}to{opacity:1}}
@@ -395,11 +395,10 @@ if(phone&&!reduced){
   setInterval(function(){word.classList.add('mv-swap');setTimeout(function(){wi=(wi+1)%words.length;word.textContent=words[wi];word.classList.remove('mv-swap')},300)},3000)}
 }
 /* Language text swap + price/number pop on language/category change */
-function popPrices(){if(reduced)return;var els=document.querySelectorAll('.price,.in-price span:last-child,[class*="price"]');var n=0;
- els.forEach(function(el){if(n>=10)return;var r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;n++;el.classList.remove('mv-num-pop');void el.offsetWidth;el.classList.add('mv-num-pop')})}
+function popPrices(){if(reduced)return;var els=document.querySelectorAll('.price');for(var i=0;i<els.length&&i<8;i++){var el=els[i];el.classList.add('mv-num-pop');(function(e){setTimeout(function(){e.classList.remove('mv-num-pop')},480)})(el)}}
 document.addEventListener('click',function(e){
  var lang=e.target.closest&&e.target.closest('#langstrip button,.lang button,[data-lang],#globe');
- if(lang&&!reduced){document.body.classList.remove('mv-lang-swap');void document.body.offsetWidth;document.body.classList.add('mv-lang-swap');setTimeout(popPrices,120)}
+ if(lang&&!reduced){setTimeout(popPrices,120)}
  var cat=e.target.closest&&e.target.closest('.cat,#catbar a,.catbar a,.cats a,[data-cat]');
  if(cat)setTimeout(popPrices,180);
 },true);
