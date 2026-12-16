@@ -318,7 +318,7 @@ nav button.on{box-shadow:inset 0 0 0 1px #ffd2d2}
 "use strict";
 /* Seed: [name, category, qty(null=count it), unit, note, needFlag] */
 const SEED=[
-["Rucola","Vegetables",2,"bag","",""],["Thyme","Vegetables",170,"g","",""],["Mix salad","Vegetables",3,"bag","",""],["Rosemary","Vegetables",120,"g","",""],["Coriander","Vegetables",120,"g","",""],["Parsley","Vegetables",1,"kg","",""],["Carrot","Vegetables",2,"kg","",""],["Celery","Vegetables",800,"g","",""],["Eggplants","Vegetables",3,"kg","",""],["Lemon","Vegetables",3,"kg","",""],["Cucumber","Vegetables",350,"g","",""],["Orange","Vegetables",1,"kg","",""],["Red onion","Vegetables",3.5,"kg","",""],["Garlic whole","Vegetables",700,"g","",""],["Garlic peeled","Vegetables",0,"kg","",""],["Garlic paste","Vegetables",300,"g","",""],["Basil","Vegetables",80,"g","",""],["Potatoes","Vegetables",9,"kg","whole",""],["Big tomatoes","Vegetables",3.5,"kg","bruschetta & caprese, whole",""],["Red chilli","Vegetables",30,"g","",""],["Cherry tomatoes","Vegetables",8.5,"kg","whole",""],["Eggs","Vegetables",0,"piece","",""],["Carbonara cream","Vegetables",1,"bag","",""],["Zucchini","Vegetables",1.7,"kg","",""],["Avocado","Vegetables",1,"piece","",""],
+["Rucola","Vegetables",2,"bag","",""],["Thyme","Vegetables",170,"g","",""],["Mix salad","Vegetables",3,"bag","",""],["Rosemary","Vegetables",120,"g","",""],["Coriander","Vegetables",120,"g","",""],["Parsley","Vegetables",1,"kg","",""],["Carrot","Vegetables",2,"kg","",""],["Celery","Vegetables",800,"g","",""],["Eggplants","Vegetables",3,"kg","",""],["Lemon","Vegetables",3,"kg","",""],["Cucumber","Vegetables",350,"g","",""],["Orange","Vegetables",1,"kg","",""],["Red onion","Vegetables",3.5,"kg","",""],["Garlic whole","Vegetables",700,"g","",""],["Garlic peeled","Vegetables",0,"kg","",""],["Garlic paste","Vegetables",300,"g","",""],["Basil","Vegetables",80,"g","",""],["Potatoes whole","Vegetables",4,"kg","",""],["Potatoes cooked","Vegetables",3,"kg","",""],["Potatoes cut","Vegetables",3,"kg","",""],["Big tomatoes whole","Vegetables",1,"kg","",""],["Big tomatoes cut","Vegetables",1,"kg","",""],["Red chilli","Vegetables",30,"g","",""],["Cherry tomatoes","Vegetables",8.5,"kg","",""],["Eggs","Vegetables",0,"piece","",""],["Carbonara cream","Vegetables",1,"bag","",""],["Zucchini","Vegetables",1.7,"kg","",""],["Avocado","Vegetables",1,"piece","",""],
 ["Octopus main","Fish",null,"portion","",""],["Octopus salad / ceviche","Fish",0,"portion","",""],["Mussels","Fish",5,"kg","",""],["Clams","Fish",3,"kg","",""],["Calamari","Fish",2,"kg","",""],["Oysters","Fish",null,"piece","",""],["King prawns frozen","Fish",0,"bag","",""],["Pescatora cleaned","Fish",null,"portion","",""],["Gamberoni cleaned","Fish",2,"box","portions",""],["Spigola fillets","Fish",10,"piece","",""],["Spigola whole","Fish",9,"piece","",""],["Pagello","Fish",3,"piece","",""],["Ombrina","Fish",5,"piece","",""],["Tuna","Fish",null,"kg","",""],["Swordfish","Fish",13,"piece","",""],["Fish mixed for soup","Fish",0,"kg","",""],["Salmon for gravalax","Fish",null,"kg","",""],
 ["Tagliatelle","Pasta",30,"portion","",""],["Spaghetti","Pasta",21,"portion","",""],["Linguine","Pasta",26,"portion","",""],["Orecchiette","Pasta",5.5,"kg","",""],
 ["Ragù","Other",23,"portion","",""],["Guanciale","Other",2,"kg","cut",""],["Rabbit","Other",9,"piece","+ 4 whole cooked",""],["Burrata","Other",null,"piece","",""],["Mozzarella","Other",9,"piece","",""],["Whipping cream","Other",2.7,"lt","",""],["Mascarpone","Other",3,"kg","",""],["Savoiardi","Other",4.6,"kg","",""],["Ceci","Other",6,"piece","",""],["White wine","Other",null,"bottle","",""],["Sunflower oil","Other",null,"bottle","",""],["Olive oil","Other",null,"bottle","",""],["Sugar","Other",1.5,"kg","",""],["Parmesan","Other",4.7,"kg","",""],["Pecorino","Other",3.4,"kg","",""],["Scamorza","Other",950,"g","",""],["Pasta sfoglia","Other",0,"pack","",""],["Tomato sauce","Other",0,"bag","",""],["Coffee","Other",500,"g","",""],
@@ -334,6 +334,108 @@ if(!S||!S.items){
     days:{}};
   save();
 }
+
+/* ===== SPLIT ROWS: Potatoes whole/cooked/cut, Big tomatoes whole/cut ===== */
+/*SPLIT-MIGRATION-START*/
+let stockMigrated=false;
+function parseBreakdownParts(text){
+  /* "4cook, 1.5 cut and 2 kg cooked" -> {whole:4,cut:1.5,cooked:2}
+     "4 kg whole, 3 kg cooked, 3 kg cut" / "whole 4, cooked 3, cut 3" likewise.
+     Plain "cook" (to cook) = whole; "cooked" = cooked. Values returned in kg. */
+  const map={};
+  const re=/(\d+(?:\.\d+)?)\s*(kg|kilos?|k(?![a-z])|grams?|g(?![a-z]))?\s*(whole|cooked|cook|cut)\b|\b(whole|cooked|cook|cut)\b\s*[-:]?\s*(\d+(?:\.\d+)?)\s*(kg|kilos?|k(?![a-z])|grams?|g(?![a-z]))?/gi;
+  let m;
+  while((m=re.exec(String(text||"")))!=null){
+    let v,u,label;
+    if(m[3]){v=parseFloat(m[1]);u=(m[2]||"").toLowerCase();label=m[3].toLowerCase()}
+    else{v=parseFloat(m[5]);u=(m[6]||"").toLowerCase();label=m[4].toLowerCase()}
+    if(label==="cook")label="whole";
+    let kg;
+    if(u==="g"||u==="gram"||u==="grams")kg=v/1000;
+    else if(u)kg=v;
+    else kg=(v>=20?v/1000:v);
+    map[label]=Math.round(kg*100)/100;
+  }
+  return map;
+}
+const SPLIT_GROUPS=[
+  {base:["potatoes","potato"],parts:[["whole","Potatoes whole"],["cooked","Potatoes cooked"],["cut","Potatoes cut"]]},
+  {base:["big tomatoes","big tomato"],parts:[["whole","Big tomatoes whole"],["cut","Big tomatoes cut"]]}
+];
+function migrateSplitItems(state){
+  if(!state||!Array.isArray(state.items))return false;
+  state.days=state.days||{};
+  let changed=false;
+  SPLIT_GROUPS.forEach(group=>{
+    const baseIdx=state.items.findIndex(it=>group.base.includes(String(it.name||"").trim().toLowerCase()));
+    if(baseIdx<0)return;
+    const base=state.items[baseIdx];
+    const factor=base.unit==="g"?0.001:1;
+    const breakdown=parseBreakdownParts(base.note||"");
+    const hasBreakdown=Object.keys(breakdown).length>0;
+    const partItems=group.parts.map(([label,name])=>{
+      let it=state.items.find(x=>String(x.name||"").trim().toLowerCase()===name.toLowerCase());
+      if(!it)it={id:base.id+"-"+label,name:name,cat:base.cat||"Vegetables",seed:null,unit:"kg",note:"",need:false,low:0.5};
+      if(it.unit==="g"){
+        if(it.seed!=null)it.seed=Math.round(it.seed*0.001*100)/100;
+        Object.values(state.days).forEach(d=>{["m","a","s","n"].forEach(f=>{
+          if(d[f]&&d[f][it.id]!=null)d[f][it.id]=Math.round(d[f][it.id]*0.001*100)/100})});
+      }
+      it.unit="kg";it.cat=it.cat||base.cat||"Vegetables";
+      if(it.low==null)it.low=0.5;
+      if(it.note&&/^(whole|cut|cooked|bruschetta.*)$/i.test(it.note))it.note="";
+      if(it.seed==null&&breakdown[label]!=null)it.seed=breakdown[label];
+      return it;
+    });
+    if(!hasBreakdown&&partItems[0].seed==null&&base.seed!=null)
+      partItems[0].seed=Math.round(base.seed*factor*100)/100;
+    if(base.need)partItems[0].need=true;
+    const breakdownSum=Object.values(breakdown).reduce((a,b)=>a+b,0);
+    Object.values(state.days).forEach(d=>{
+      ["m","a","s","n"].forEach(f=>{
+        if(!d[f]||d[f][base.id]==null)return;
+        const v=Math.round(d[f][base.id]*factor*100)/100;
+        const present=partItems.filter(it=>d[f][it.id]!=null);
+        const matches=hasBreakdown&&Math.abs(breakdownSum-v)<0.011&&(f==="m"||f==="n");
+        if(present.length){
+          /* Split rows already recorded: never add the old total on top.
+             Only fill missing parts from a matching breakdown note. */
+          if(matches)group.parts.forEach(([label],i)=>{
+            if(d[f][partItems[i].id]==null)d[f][partItems[i].id]=breakdown[label]!=null?breakdown[label]:0});
+        }else if(matches){
+          group.parts.forEach(([label],i)=>{d[f][partItems[i].id]=breakdown[label]!=null?breakdown[label]:0});
+        }else{
+          /* No usable breakdown: preserve the total on Whole, 0 on the
+             other parts so nothing is double-counted. Chef recounts each. */
+          d[f][partItems[0].id]=v;
+          for(let i=1;i<partItems.length;i++)d[f][partItems[i].id]=0;
+        }
+        delete d[f][base.id];
+      });
+    });
+    const rest=state.items.filter(it=>it!==base&&!partItems.includes(it));
+    rest.splice(Math.min(baseIdx,rest.length),0,...partItems);
+    state.items=rest;
+    changed=true;
+  });
+  /* Cherry tomatoes: single row, kg (unless chef already split it) */
+  const cherrySplit=state.items.some(it=>/^cherry tomatoes (whole|cut|cooked)$/i.test(String(it.name||"").trim()));
+  if(!cherrySplit){
+    const ch=state.items.find(it=>String(it.name||"").trim().toLowerCase()==="cherry tomatoes");
+    if(ch&&ch.unit==="g"){
+      if(ch.seed!=null)ch.seed=Math.round(ch.seed*0.001*100)/100;
+      Object.values(state.days).forEach(d=>{["m","a","s","n"].forEach(f=>{
+        if(d[f]&&d[f][ch.id]!=null)d[f][ch.id]=Math.round(d[f][ch.id]*0.001*100)/100})});
+      ch.unit="kg";changed=true;
+    }
+    if(ch&&ch.unit==="kg"&&ch.note&&/^whole$/i.test(ch.note)){ch.note="";changed=true}
+  }
+  if(state.splitV!==1){state.splitV=1;changed=true}
+  return changed;
+}
+/*SPLIT-MIGRATION-END*/
+stockMigrated=migrateSplitItems(S);
+if(stockMigrated)save();
 const UNITS=["portion","piece","box","kg","g","bag","bottle","pack","lt","roll","can"];
 function unitLabel(u){return u==="g"?"gram":u==="pc"?"piece":(u||"piece")}
 function normUnit(u){u=(u||"").toLowerCase();if(u==="pc"||u==="pieces")return"piece";if(u==="gram"||u==="grams")return"g";if(u==="litre"||u==="litres"||u==="l")return"lt";return UNITS.includes(u)?u:"piece"}
@@ -509,7 +611,7 @@ $("view").addEventListener("keydown",e=>{
 /*FAST-PARSER-START*/
 const ALIAS={fllets:"fillets",fillet:"fillets",savioardi:"savoiardi",savoairdi:"savoiardi",vaccum:"vacuum",
 orichiette:"orecchiette",orrecchiette:"orecchiette",cheviche:"ceviche",mozarella:"mozzarella",
-gravalax:"gravalax",ragu:"ragu",eggplant:"eggplants",tomato:"tomatoes",onion:"onion",seed:"seeds",
+gravalax:"gravalax",ragu:"ragu",eggplant:"eggplants",potato:"potatoes",tomato:"tomatoes",onion:"onion",seed:"seeds",
 olive:"olives",plate:"plates",bag:"bags",box:"boxes",dispenser:"dispensers",prawn:"prawns",egg:"eggs"};
 function normName(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
   .replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(Boolean)
@@ -582,6 +684,39 @@ function sameQty(old,it,u){
   const conv=qtyInUnit(u.qty,u.unit||it.unit,it.unit);
   return conv!=null&&Math.round(conv*100)===Math.round(old*100);
 }
+
+function parseSplit(line,items,raw){
+  /* Split-row lines -> one update per part, all kg:
+     "Potatoes- 4cook ,1.5 cut and 2 kg cooked" -> whole 4, cut 1.5, cooked 2
+     "Potato- 4 kg whole , 3 kg cooked . 3 kg cut" -> whole 4, cooked 3, cut 3
+     "Big tomatoes ...: 1K whole and 1K cut" -> whole 1, cut 1
+     Separate rows ("Potatoes whole- 4 kg") also land here.
+     A plain total with no label ("Potatoes- 7.5 kg") goes to Whole with
+     the other parts 0 in the preview, so the total is never double-counted. */
+  const low=" "+normName(line)+" ";
+  let group=null;
+  if(low.includes(" potatoes "))group=SPLIT_GROUPS[0];
+  else if(low.includes(" big tomatoes "))group=SPLIT_GROUPS[1];
+  else return null;
+  const targets={};
+  items.forEach(it=>{targets[String(it.name||"").trim().toLowerCase()]=it});
+  if(!group.parts.some(p=>targets[p[1].toLowerCase()]))return null;
+  const partsMap=parseBreakdownParts(line);
+  if(Object.keys(partsMap).length){
+    return group.parts
+      .filter(p=>partsMap[p[0]]!=null&&targets[p[1].toLowerCase()])
+      .map(p=>({item:targets[p[1].toLowerCase()],qty:partsMap[p[0]],unit:"kg",note:"",raw:raw.trim()}));
+  }
+  if(/\b(whole|cooked|cut)\b/i.test(line))return null; /* e.g. "Whole potatoes 4 kg": normal match */
+  const whole=targets[group.parts[0][1].toLowerCase()];
+  const q=parseQty(line,whole);
+  if(!q)return null;
+  const qtyKg=qtyInUnit(q.qty,q.unit,"kg");
+  if(qtyKg==null)return null;
+  return group.parts
+    .map((p,i)=>({item:targets[p[1].toLowerCase()],qty:i===0?Math.round(qtyKg*100)/100:0,unit:"kg",note:"",raw:raw.trim()}))
+    .filter(u=>u.item);
+}
 function parseComplex(line,it,raw){
   /* Multi-part weight lines, e.g.
      "Potatoes- 4cook ,1.5 cut and 2 kg cooked" -> 7.5 kg + breakdown note
@@ -645,6 +780,9 @@ function parseList(text,items){
       items.filter(it=>normName(it.name).includes("vacuum")).forEach(it=>out.blank.push(it));return}
     /* strip "we have" and parenthetical notes for matching (Eggs line) */
     line=line.replace(/\bwe have\b/gi," ").replace(/\([^)]*\)/g," ").replace(/\s+/g," ").trim();
+    /* split rows first: potatoes / big tomatoes breakdown lines */
+    const split=parseSplit(line,items,raw);
+    if(split&&split.length){split.forEach(u=>out.updates.push(u));return}
     /* name part = before number / dash-number */
     const it=matchItem(line,items);
     if(!it){out.unmatched.push(raw.trim());return}
@@ -915,11 +1053,13 @@ function authMsg(res){
 }
 function shiftNow(){return tab==="morning"?"morning":tab==="night"?"night":(new Date().getHours()<15?"morning":"night")}
 function applyRemote(remote,msg){
+  const migrated=migrateSplitItems(remote.data);
   S=remote.data;M.version=remote.version;M.lastBy=remote.updated_by||"";M.lastAt=remote.updated_at||"";
-  M.dirty=false;saveMeta();
+  M.dirty=migrated;saveMeta();
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
   pendingRemote=null;$("syncChoice").classList.remove("show");
   refreshUI();render();if(msg)toast(msg);
+  if(migrated&&M.connected)setTimeout(push,800);
 }
 function showChoice(remote,mode){
   pendingRemote=remote;choiceMode=mode;
@@ -1045,7 +1185,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&M.connect
 setInterval(()=>{if(M.connected&&!document.hidden){if(M.dirty)push();else pull(false)}},60000);
 refreshUI();
 if(M.connected&&M.code){
-  if(M.dirty)push();else pull(false);
+  if(M.dirty||stockMigrated){M.dirty=true;saveMeta();push()}else pull(false);
 }else if(M.connected&&!M.code){
   M.connected=false;saveMeta();refreshUI();
   setStatus("Code needed","","Type kitchen code to sync — until then this phone only, <b>not synced</b>.");
