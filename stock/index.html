@@ -534,40 +534,92 @@ function matchItem(text,items){
   });
   return bestScore>=25?best:null;
 }
-function parseQty(line){
-  /* returns {qty,unit} or null. Handles "170 grams","3.5 kg","2.7 lt","6 pc","23 portion","*2","9 and 4" first number */
-  let s=line.replace(/\(\s*750\s*ml\s*\)/i," ").replace(/250\s*\*\s*350/g," ").replace(/300\s*\*\s*400/g," ");
+function parseQty(line,it){
+  /* returns {qty,unit} with qty IN that unit, or null.
+     Handles "1K"/"1.5K" (=kg), "700 grams", "2bag", "23 portion", "*2".
+     Plain numbers: weight items >=20 = gram, small decimal = kg
+     (Thyme- 90 -> 90 gram, Carrot- 1.5 -> 1.5 kg); other items keep their unit. */
+  let s=line.replace(/\(\s*750\s*ml\s*\)/i," ").replace(/250\s*[*x×]\s*350/gi," ").replace(/300\s*[*x×]\s*400/gi," ");
   const star=s.match(/\*\s*(\d+(?:\.\d+)?)/);
-  const m=s.match(/(\d+(?:\.\d+)?)\s*(kg|kilos?|grams?|g|ml|lt|litres?|liters?|l|pcs?|pieces?|portions?|box(?:es)?|bags?|bottles?|packs?|packets?|rolls?|cans?)?\b/i);
-  if(!m)return star?{qty:parseFloat(star[1]),unit:""}:null;
+  const m=s.match(/(\d+(?:\.\d+)?)\s*(kg|kilos?|k(?![a-z])|grams?|g(?![a-z])|ml|lt|litres?|liters?|l(?![a-z])|pcs?|pieces?|portions?|box(?:es)?|bags?|bottles?|packs?|packets?|rolls?|cans?)?(?![a-z])/i);
+  if(!m)return star?{qty:parseFloat(star[1]),unit:(it&&it.unit)||"piece"}:null;
+  const v=parseFloat(m[1]);
   let unit=(m[2]||"").toLowerCase();
   if(unit==="gram"||unit==="grams")unit="g";
-  if(unit==="litre"||unit==="litres"||unit==="l")unit="lt";
-  if(unit==="piece"||unit==="pieces")unit="pc";
-  if(unit==="portion"||unit==="portions")unit="portion";
+  if(unit==="k"||unit==="kilo"||unit==="kilos")unit="kg";
+  if(unit==="litre"||unit==="litres"||unit==="liter"||unit==="liters"||unit==="l")unit="lt";
+  if(unit==="piece"||unit==="pieces"||unit==="pc"||unit==="pcs")unit="piece";
+  if(unit==="portions")unit="portion";
   if(unit==="boxes")unit="box";
   if(unit==="bags")unit="bag";
-  if(unit==="kilo"||unit==="kilos")unit="kg";
-  if(unit==="liter"||unit==="liters")unit="lt";
-  if(unit==="pc"||unit==="pcs")unit="piece";
   if(unit==="bottles")unit="bottle";
   if(unit==="packs"||unit==="packet"||unit==="packets")unit="pack";
   if(unit==="rolls")unit="roll";
   if(unit==="cans")unit="can";
-  return {qty:parseFloat(m[1]),unit:unit};
+  if(unit==="ml")return {qty:Math.round(v/10)/100,unit:"lt"};
+  if(unit)return {qty:v,unit:unit};
+  /* plain number, no unit written: infer from the item, preview shows the unit */
+  const iu=(it&&it.unit)||"piece";
+  if(iu==="g"||iu==="kg"){
+    if(v===0)return {qty:0,unit:iu};
+    if(v>=20)return {qty:v,unit:"g"};
+    if(iu==="g"&&Number.isInteger(v))return {qty:v,unit:"g"};
+    return {qty:v,unit:"kg"};
+  }
+  if(iu==="lt"&&v>=50)return {qty:Math.round(v/10)/100,unit:"lt"};
+  return {qty:v,unit:iu};
 }
-function convertQty(q,it){
-  if(!q)return null;let v=q.qty;
-  if(q.unit==="g"&&it.unit==="kg")v=v/1000;
-  else if(q.unit==="kg"&&it.unit==="g")v=v*1000;
-  else if(q.unit==="ml"&&it.unit==="lt")v=v/1000;
-  else if(q.unit==="lt"&&it.unit==="ml")v=v*1000;
-  return Math.round(v*100)/100;
+function qtyInUnit(qty,from,to){
+  if(from===to)return qty;
+  if(from==="g"&&to==="kg")return qty/1000;
+  if(from==="kg"&&to==="g")return qty*1000;
+  if(from==="ml"&&to==="lt")return qty/1000;
+  if(from==="lt"&&to==="ml")return qty*1000;
+  return null;
+}
+function sameQty(old,it,u){
+  if(old==null)return false;
+  const conv=qtyInUnit(u.qty,u.unit||it.unit,it.unit);
+  return conv!=null&&Math.round(conv*100)===Math.round(old*100);
+}
+function parseComplex(line,it,raw){
+  /* Multi-part weight lines, e.g.
+     "Potatoes- 4cook ,1.5 cut and 2 kg cooked" -> 7.5 kg + breakdown note
+     "Big tomatoes ...: 1K whole and 1K cut"    -> 2 kg + breakdown note
+     Total is summed, breakdown kept as the item note, preview shows both. */
+  if(!it||(it.unit!=="kg"&&it.unit!=="g"))return null;
+  if(!/\b(whole|cut|cooked|cook)\b/i.test(line)&&!/\d\s*cook\b/i.test(line))return null;
+  const toks=[...line.matchAll(/(\d+(?:\.\d+)?)\s*(kg|kilos?|k(?![a-z])|grams?|g(?![a-z]))?\s*(whole|cut|cooked|cook)?\b/gi)]
+    .filter(t=>t[2]||t[3]);
+  if(toks.length<2)return null;
+  let totalKg=0;
+  toks.forEach(t=>{
+    const v=parseFloat(t[1]);let u=(t[2]||"").toLowerCase();
+    if(u==="gram"||u==="grams")u="g";
+    if(u==="k"||u==="kilo"||u==="kilos")u="kg";
+    if(u==="g")totalKg+=v/1000;
+    else if(u==="kg")totalKg+=v;
+    else totalKg+=(v>=20?v/1000:v); /* plain part: 4 / 1.5 = kg, 500 = gram */
+  });
+  let note=raw.replace(/^[^:\-]*[:\-]\s*/,"").replace(/\s+/g," ")
+    .replace(/\s*,\s*/g,", ").replace(/(\d)cook\b/gi,"$1 cook")
+    .replace(/(\d+(?:\.\d+)?)\s*K\b/g,"$1 kg").trim();
+  return {item:it,qty:Math.round(totalKg*100)/100,unit:"kg",note:note,raw:raw.trim()};
 }
 function parseList(text,items){
   const out={updates:[],needs:[],unmatched:[],blank:[]};
   let needMode=false;
-  const lines=text.split(/\n+/).map(l=>l.trim()).filter(l=>l.length);
+  const rawLines=text.split(/\n+/).map(l=>l.trim()).filter(l=>l.length);
+  /* "Eggs - 0 (carbonara cream we have 2bag)" -> Eggs line + Carbonara cream line */
+  const lines=[];
+  rawLines.forEach(raw=>{
+    const main=raw.replace(/\([^)]*\)/g," ").replace(/\s+/g," ").trim();
+    if(main)lines.push(main);
+    [...raw.matchAll(/\(([^)]*)\)/g)].forEach(m=>{
+      const inner=m[1].trim();
+      if(/\d/.test(inner)&&!/^\d+(?:\.\d+)?\s*(ml|g|kg|lt)$/i.test(inner))lines.push(inner);
+    });
+  });
   lines.forEach(raw=>{
     let line=raw.replace(/^[•\-*·]+\s*/,"").trim();
     const low=line.toLowerCase();
@@ -596,10 +648,14 @@ function parseList(text,items){
     /* name part = before number / dash-number */
     const it=matchItem(line,items);
     if(!it){out.unmatched.push(raw.trim());return}
-    const q=parseQty(line.replace(normName(it.name)," "));
-    const q2=q||parseQty(line);
+    const cx=parseComplex(line,it,raw);
+    if(cx){out.updates.push(cx);return}
+    let qtyLine=line.replace(normName(it.name)," ");
+    (it.name.match(/\d+(?:\.\d+)?/g)||[]).forEach(n=>{qtyLine=qtyLine.replace(new RegExp("(?<![0-9])"+n.replace(".","\\.")+"(?![0-9])")," ")});
+    const q=parseQty(qtyLine,it);
+    const q2=q||parseQty(line,it);
     if(!q2){out.blank.push(it);return}
-    out.updates.push({item:it,qty:convertQty(q2,it),unit:(q2.unit&&q2.unit!=="ml")?q2.unit:"",raw:raw.trim()});
+    out.updates.push({item:it,qty:q2.qty,unit:q2.unit,raw:raw.trim()});
   });
   /* dedupe updates: last wins */
   const seen={};out.updates.forEach(u=>{seen[u.item.id]=u});out.updates=Object.values(seen);
@@ -700,8 +756,8 @@ function bindFast(){
     const d=day();let rows="";
     res.updates.forEach(u=>{
       const old=fastMode==="a"?(d.a[u.item.id]||0):(d[fastMode][u.item.id]!=null?d[fastMode][u.item.id]:(fastMode==="m"?baseQty(u.item):currentQty(u.item)));
-      const isSame=old!=null&&old===u.qty;
-      rows+='<div class="'+(isSame?"same":"chg")+'">'+(isSame?"= ":"✏️ ")+esc(u.item.name)+": "+fmt(old)+" "+unitLabel(u.item.unit)+" → "+fmt(u.qty)+" "+unitLabel(u.unit||u.item.unit)+"</div>";
+      const isSame=sameQty(old,u.item,u);
+      rows+='<div class="'+(isSame?"same":"chg")+'">'+(isSame?"= ":"✏️ ")+esc(u.item.name)+": "+fmt(old)+" "+unitLabel(u.item.unit)+" → "+fmt(u.qty)+" "+unitLabel(u.unit||u.item.unit)+(u.note?" ("+esc(u.note)+")":"")+"</div>";
     });
     res.blank.forEach(it=>{rows+='<div class="same">? '+esc(it.name)+" — no number, skipped</div>"});
     res.unmatched.forEach(u=>{rows+='<div class="bad">⚠️ Not found: '+esc(u)+"</div>"});
@@ -710,7 +766,7 @@ function bindFast(){
       '<button class="bigbtn" style="background:var(--green);color:#fff" id="applyBtn">✓ Apply '+res.updates.length+" updates"+"</button>";
     $("applyBtn").onclick=()=>{
       if(!res.updates.length){toast("Nothing to apply — list kept");return}
-      res.updates.forEach(u=>{d[fastMode][u.item.id]=u.qty;if(u.unit)u.item.unit=normUnit(u.unit)});
+      res.updates.forEach(u=>{d[fastMode][u.item.id]=u.qty;if(u.unit)u.item.unit=normUnit(u.unit);if(u.note!=null)u.item.note=u.note});
       pasteText="";fastPreview=null;
       save();toast("⚡ Done: "+res.updates.length+" updated");render();
     };
