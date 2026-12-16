@@ -709,7 +709,9 @@ function bindFast(){
     $("fastPrev").innerHTML='<div class="prev">'+rows+"</div>"+
       '<button class="bigbtn" style="background:var(--green);color:#fff" id="applyBtn">✓ Apply '+res.updates.length+" updates"+"</button>";
     $("applyBtn").onclick=()=>{
+      if(!res.updates.length){toast("Nothing to apply — list kept");return}
       res.updates.forEach(u=>{d[fastMode][u.item.id]=u.qty;if(u.unit)u.item.unit=normUnit(u.unit)});
+      pasteText="";fastPreview=null;
       save();toast("⚡ Done: "+res.updates.length+" updated");render();
     };
     $("fastPrev").scrollIntoView({behavior:"smooth",block:"nearest"});
