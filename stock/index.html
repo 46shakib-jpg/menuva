@@ -150,6 +150,13 @@ input[type=date]{padding:8px;font-size:14px;border-radius:10px}
 .step{width:30px;height:38px;border-radius:10px;font-size:19px}
 .qin{width:52px;height:38px;border-radius:10px;font-size:16px;padding:0 2px}
 .unit{font-size:11px;min-width:0;margin-left:-1px}
+.unitbtn{flex:0 0 auto;border:1.5px solid var(--line);background:#fffaf0;color:var(--mut);border-radius:10px;height:38px;padding:0 7px;font-size:11px;font-weight:800;max-width:58px;white-space:nowrap}
+.unitbtn:active{background:#f7ecd7;color:var(--ink)}
+.unitchips{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:6px 0 4px}
+.unitchip{border:1.5px solid var(--line);background:#fffaf0;border-radius:16px;padding:16px 4px;font-size:16px;font-weight:800;color:var(--ink)}
+.unitchip.on{background:var(--green);border-color:var(--green);color:#fff}
+@keyframes unitPop{0%{transform:scale(.8)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.unitbtn.pop{animation:unitPop .35s cubic-bezier(.32,1.6,.5,1)}
 .iconbtn{flex:0 0 auto;width:34px;height:38px;border:0;border-radius:10px;font-size:16px;font-weight:800;background:#f7ecd7;color:var(--ink)}
 .iconbtn.same{background:#dff5e7;color:var(--green)}
 .iconbtn.need{background:#fff;border:1.5px solid #ffb3b3}
@@ -252,7 +259,7 @@ nav button.on{box-shadow:inset 0 0 0 1px #ffd2d2}
   <div class="fld"><label>Item name</label><input id="eName"></div>
   <div class="fldrow">
     <div class="fld"><label id="eQtyLabel">Quantity now</label><input id="eQty" type="number" step="any" min="0" inputmode="decimal" placeholder="?"></div>
-    <div class="fld"><label>Unit</label><select id="eUnit"><option value="">pieces</option><option>kg</option><option>g</option><option>lt</option><option>pc</option><option>portion</option><option>box</option><option>bag</option></select></div>
+    <div class="fld"><label>Unit</label><select id="eUnit"><option value="portion">portion</option><option value="piece">piece</option><option value="box">box</option><option value="kg">kg</option><option value="g">gram</option><option value="bag">bag</option><option value="bottle">bottle</option><option value="pack">pack</option><option value="lt">lt</option><option value="roll">roll</option><option value="can">can</option></select></div>
   </div>
   <div class="fldrow">
     <div class="fld"><label>Category</label><select id="eCat"><option>Vegetables</option><option>Fish</option><option>Pasta</option><option>Other</option><option>Kitchen</option></select></div>
@@ -262,16 +269,21 @@ nav button.on{box-shadow:inset 0 0 0 1px #ffd2d2}
   <button class="bigbtn" id="eCancel" style="background:#f7ecd7;color:var(--ink)">Cancel</button>
   <button class="delbtn" id="eDelete">Delete this item</button>
 </div>
+<div class="sheet" id="unitSheet" role="dialog" aria-label="Choose unit">
+  <h2 id="unitTitle">Unit</h2><div class="hint">Tap the unit. Done.</div>
+  <div class="unitchips" id="unitChips"></div>
+  <button class="bigbtn" id="unitCancel" style="background:#f7ecd7;color:var(--ink)">Cancel</button>
+</div>
 <div class="toast" id="toast"></div>
 <script>
 "use strict";
 /* Seed: [name, category, qty(null=count it), unit, note, needFlag] */
 const SEED=[
-["Rucola","Vegetables",2,"","",""],["Thyme","Vegetables",170,"g","",""],["Mix salad","Vegetables",3,"","",""],["Rosemary","Vegetables",120,"g","",""],["Coriander","Vegetables",120,"g","",""],["Parsley","Vegetables",1,"kg","",""],["Carrot","Vegetables",2,"kg","",""],["Celery","Vegetables",800,"g","",""],["Eggplants","Vegetables",3,"kg","",""],["Lemon","Vegetables",3,"kg","",""],["Cucumber","Vegetables",350,"g","",""],["Orange","Vegetables",1,"kg","",""],["Red onion","Vegetables",3.5,"kg","",""],["Garlic whole","Vegetables",700,"g","",""],["Garlic peeled","Vegetables",0,"","",""],["Garlic paste","Vegetables",300,"g","",""],["Basil","Vegetables",80,"g","",""],["Potatoes","Vegetables",9,"kg","whole",""],["Big tomatoes","Vegetables",3.5,"kg","bruschetta & caprese, whole",""],["Red chilli","Vegetables",30,"g","",""],["Cherry tomatoes","Vegetables",8.5,"kg","whole",""],["Eggs","Vegetables",0,"","",""],["Carbonara cream","Vegetables",1,"bag","",""],["Zucchini","Vegetables",1.7,"kg","",""],["Avocado","Vegetables",1,"","",""],
-["Octopus main","Fish",null,"","",""],["Octopus salad / ceviche","Fish",0,"","",""],["Mussels","Fish",5,"kg","",""],["Clams","Fish",3,"kg","",""],["Calamari","Fish",2,"kg","",""],["Oysters","Fish",null,"","",""],["King prawns frozen","Fish",0,"","",""],["Pescatora cleaned","Fish",null,"portion","",""],["Gamberoni cleaned","Fish",2,"box","portions",""],["Spigola fillets","Fish",10,"","",""],["Spigola whole","Fish",9,"","",""],["Pagello","Fish",3,"","",""],["Ombrina","Fish",5,"","",""],["Tuna","Fish",null,"","",""],["Swordfish","Fish",13,"","",""],["Fish mixed for soup","Fish",0,"","",""],["Salmon for gravalax","Fish",null,"","",""],
-["Tagliatelle","Pasta",30,"","",""],["Spaghetti","Pasta",21,"","",""],["Linguine","Pasta",26,"","",""],["Orecchiette","Pasta",5.5,"kg","",""],
-["Ragù","Other",23,"portion","",""],["Guanciale","Other",2,"kg","cut",""],["Rabbit","Other",9,"","+ 4 whole cooked",""],["Burrata","Other",null,"","",""],["Mozzarella","Other",9,"","",""],["Whipping cream","Other",2.7,"lt","",""],["Mascarpone","Other",3,"kg","",""],["Savoiardi","Other",4.6,"kg","",""],["Ceci","Other",6,"pc","",""],["White wine","Other",null,"","",""],["Sunflower oil","Other",null,"","",""],["Olive oil","Other",null,"","",""],["Sugar","Other",1.5,"kg","",""],["Parmesan","Other",4.7,"kg","",""],["Pecorino","Other",3.4,"kg","",""],["Scamorza","Other",950,"g","",""],["Pasta sfoglia","Other",0,"","",""],["Tomato sauce","Other",0,"","",""],["Coffee","Other",500,"g","",""],
-["Takeaway boxes","Kitchen",null,"","",""],["Nduja","Kitchen",null,"","",""],["Gluten free savoiardi","Kitchen",null,"","",""],["Vacuum bags 250×350","Kitchen",null,"","",""],["Vacuum bags 300×400","Kitchen",null,"","",""],["Small plates for salad","Kitchen",null,"","",""],["Oil dispensers 750ml","Kitchen",null,"","×2",""],["Sesame seeds","Kitchen",null,"","",""],["Black olives","Kitchen",null,"","",""],["Gloves","Kitchen",null,"","",""],["Aluminium foil","Kitchen",null,"","",""],["Cling film","Kitchen",null,"","",""],["Chicken seasoning","Kitchen",null,"","",""]
+["Rucola","Vegetables",2,"bag","",""],["Thyme","Vegetables",170,"g","",""],["Mix salad","Vegetables",3,"bag","",""],["Rosemary","Vegetables",120,"g","",""],["Coriander","Vegetables",120,"g","",""],["Parsley","Vegetables",1,"kg","",""],["Carrot","Vegetables",2,"kg","",""],["Celery","Vegetables",800,"g","",""],["Eggplants","Vegetables",3,"kg","",""],["Lemon","Vegetables",3,"kg","",""],["Cucumber","Vegetables",350,"g","",""],["Orange","Vegetables",1,"kg","",""],["Red onion","Vegetables",3.5,"kg","",""],["Garlic whole","Vegetables",700,"g","",""],["Garlic peeled","Vegetables",0,"kg","",""],["Garlic paste","Vegetables",300,"g","",""],["Basil","Vegetables",80,"g","",""],["Potatoes","Vegetables",9,"kg","whole",""],["Big tomatoes","Vegetables",3.5,"kg","bruschetta & caprese, whole",""],["Red chilli","Vegetables",30,"g","",""],["Cherry tomatoes","Vegetables",8.5,"kg","whole",""],["Eggs","Vegetables",0,"piece","",""],["Carbonara cream","Vegetables",1,"bag","",""],["Zucchini","Vegetables",1.7,"kg","",""],["Avocado","Vegetables",1,"piece","",""],
+["Octopus main","Fish",null,"portion","",""],["Octopus salad / ceviche","Fish",0,"portion","",""],["Mussels","Fish",5,"kg","",""],["Clams","Fish",3,"kg","",""],["Calamari","Fish",2,"kg","",""],["Oysters","Fish",null,"piece","",""],["King prawns frozen","Fish",0,"bag","",""],["Pescatora cleaned","Fish",null,"portion","",""],["Gamberoni cleaned","Fish",2,"box","portions",""],["Spigola fillets","Fish",10,"piece","",""],["Spigola whole","Fish",9,"piece","",""],["Pagello","Fish",3,"piece","",""],["Ombrina","Fish",5,"piece","",""],["Tuna","Fish",null,"kg","",""],["Swordfish","Fish",13,"piece","",""],["Fish mixed for soup","Fish",0,"kg","",""],["Salmon for gravalax","Fish",null,"kg","",""],
+["Tagliatelle","Pasta",30,"portion","",""],["Spaghetti","Pasta",21,"portion","",""],["Linguine","Pasta",26,"portion","",""],["Orecchiette","Pasta",5.5,"kg","",""],
+["Ragù","Other",23,"portion","",""],["Guanciale","Other",2,"kg","cut",""],["Rabbit","Other",9,"piece","+ 4 whole cooked",""],["Burrata","Other",null,"piece","",""],["Mozzarella","Other",9,"piece","",""],["Whipping cream","Other",2.7,"lt","",""],["Mascarpone","Other",3,"kg","",""],["Savoiardi","Other",4.6,"kg","",""],["Ceci","Other",6,"piece","",""],["White wine","Other",null,"bottle","",""],["Sunflower oil","Other",null,"bottle","",""],["Olive oil","Other",null,"bottle","",""],["Sugar","Other",1.5,"kg","",""],["Parmesan","Other",4.7,"kg","",""],["Pecorino","Other",3.4,"kg","",""],["Scamorza","Other",950,"g","",""],["Pasta sfoglia","Other",0,"pack","",""],["Tomato sauce","Other",0,"bag","",""],["Coffee","Other",500,"g","",""],
+["Takeaway boxes","Kitchen",null,"box","",""],["Nduja","Kitchen",null,"pack","",""],["Gluten free savoiardi","Kitchen",null,"pack","",""],["Vacuum bags 250×350","Kitchen",null,"pack","",""],["Vacuum bags 300×400","Kitchen",null,"pack","",""],["Small plates for salad","Kitchen",null,"pack","",""],["Oil dispensers 750ml","Kitchen",null,"piece","×2",""],["Sesame seeds","Kitchen",null,"bag","",""],["Black olives","Kitchen",null,"bag","",""],["Gloves","Kitchen",null,"box","",""],["Aluminium foil","Kitchen",null,"roll","",""],["Cling film","Kitchen",null,"roll","",""],["Chicken seasoning","Kitchen",null,"bag","",""]
 ];
 const CATS=["All","Vegetables","Fish","Pasta","Other","Kitchen"];
 const KEY="da-pablo-stock-v1";
@@ -283,6 +295,15 @@ if(!S||!S.items){
     days:{}};
   save();
 }
+const UNITS=["portion","piece","box","kg","g","bag","bottle","pack","lt","roll","can"];
+function unitLabel(u){return u==="g"?"gram":u==="pc"?"piece":(u||"piece")}
+function normUnit(u){u=(u||"").toLowerCase();if(u==="pc"||u==="pieces")return"piece";if(u==="gram"||u==="grams")return"g";if(u==="litre"||u==="litres"||u==="l")return"lt";return UNITS.includes(u)?u:"piece"}
+/* Fill blank units from seed defaults; never overwrite a unit Shakib chose */
+(function(){const seedUnit={};SEED.forEach(r=>{seedUnit[r[0]]=r[3]});
+  let changed=false;
+  S.items.forEach(it=>{const want=it.unit?normUnit(it.unit):(seedUnit[it.name]||"piece");
+    if(it.unit!==want){it.unit=want;changed=true}});
+  if(changed)save()})();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
 let searchTimer=null;
 let tab="home",cat="All",query="",changedOnly=false,todoOnly=false,fastMode="n",fastPreview=null,pasteText="";
@@ -346,14 +367,15 @@ function badge(it){
 function qtyControl(it,field,val){
   return '<div class="qty"><button class="step minus" data-step="-1" data-id="'+it.id+'" data-field="'+field+'">−</button>'+
   '<input class="qin" inputmode="decimal" type="number" step="any" min="0" placeholder="?" value="'+(val==null?"":val)+'" data-qty data-id="'+it.id+'" data-field="'+field+'">'+
-  '<button class="step plus" data-step="1" data-id="'+it.id+'" data-field="'+field+'">+</button><span class="unit">'+(it.unit==="portion"?"por":it.unit)+"</span></div>";
+  '<button class="step plus" data-step="1" data-id="'+it.id+'" data-field="'+field+'">+</button>'+
+  '<button class="unitbtn" data-unitbtn data-id="'+it.id+'" title="Tap to change unit" aria-label="Unit '+unitLabel(it.unit)+', tap to change">'+unitLabel(it.unit)+"</button></div>";
 }
 function card(it){
   const d=day(),st=status(it);
   let sub="";
   if(tab==="night"&&d.n[it.id]!=null&&morningQty(it)!=null){
     const sold=round(morningQty(it)+(d.a[it.id]||0)-d.n[it.id]);
-    sub='<span class="note sold">Sold '+fmt(sold)+" "+it.unit+(d.a[it.id]?" · arrived "+fmt(d.a[it.id]):"")+"</span>";
+    sub='<span class="note sold">Sold '+fmt(sold)+" "+unitLabel(it.unit)+(d.a[it.id]?" · arrived "+fmt(d.a[it.id]):"")+"</span>";
   }else if(it.note){sub='<span class="note">'+esc(it.note)+"</span>"}
   const counted=countedFor(it);
   let h='<div class="card '+(counted?"counted":"todo")+" "+(st==="out"?"out":st==="low"?"low":"")+'" data-card="'+it.id+'"><div class="row">'+
@@ -365,7 +387,7 @@ function card(it){
     h+=qtyControl(it,field,val)+
       '<button class="iconbtn same" data-same data-id="'+it.id+'" data-field="'+field+'" title="Same quantity" aria-label="Same">✓</button>';
   }else if(tab==="day"){
-    h+='<span class="badge ok">'+fmt(currentQty(it))+" "+it.unit+"</span>";
+    h+='<span class="badge ok">'+fmt(currentQty(it))+" "+unitLabel(it.unit)+"</span>";
   }
   h+='</div>';
   if(tab==="day"){
@@ -380,7 +402,7 @@ function renderHistory(){
   return ds.map(dsDate=>{
     const d=S.days[dsDate],sold=[];
     S.items.forEach(it=>{if(d.n[it.id]!=null){const m=d.m[it.id]!=null?d.m[it.id]:it.seed;
-      if(m!=null){const s=round(m+(d.a[it.id]||0)-d.n[it.id]);if(s>0)sold.push(it.name+" "+fmt(s)+" "+it.unit)}}});
+      if(m!=null){const s=round(m+(d.a[it.id]||0)-d.n[it.id]);if(s>0)sold.push(it.name+" "+fmt(s)+" "+unitLabel(it.unit))}}});
     const dt=new Date(dsDate+"T12:00");
     return '<div class="hist"><b>'+dt.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+'</b><div>'+
       (sold.length?"🍽 Sold: "+esc(sold.join(" · ")):"No night count yet")+"</div></div>";
@@ -390,7 +412,7 @@ function renderAdd(){
   return '<div class="panel"><h2>＋ Add new item</h2><div class="addform">'+
   '<input id="newName" placeholder="Item name"><input id="newQty" type="number" step="any" min="0" placeholder="Qty">'+
   '<select id="newCat">'+CATS.slice(1).map(c=>"<option>"+c+"</option>").join("")+'</select>'+
-  '<input id="newUnit" placeholder="kg / g / pc"></div>'+
+  '<select id="newUnit">'+UNITS.map(u=>'<option value="'+u+'">'+unitLabel(u)+'</option>').join("")+'</select></div>'+
   '<div class="actions"><button class="btn primary" id="addBtn">Add item</button></div></div>';
 }
 function render(){
@@ -423,7 +445,7 @@ function bind(){
   const add=$("addBtn");if(add)add.onclick=()=>{
     const name=$("newName").value.trim();if(!name){toast("Write item name ✏️");return}
     const q=$("newQty").value===""?null:parseFloat($("newQty").value);
-    S.items.push({id:"i"+Date.now(),name:name,cat:$("newCat").value,seed:q,unit:$("newUnit").value.trim(),note:"",need:false,
+    S.items.push({id:"i"+Date.now(),name:name,cat:$("newCat").value,seed:q,unit:normUnit($("newUnit").value),note:"",need:false,
       low:q==null?null:Math.max(1,Math.round(q*0.25*10)/10)});
     save();render();toast("✓ Added "+name);
   };
@@ -477,7 +499,7 @@ function parseQty(line){
   /* returns {qty,unit} or null. Handles "170 grams","3.5 kg","2.7 lt","6 pc","23 portion","*2","9 and 4" first number */
   let s=line.replace(/\(\s*750\s*ml\s*\)/i," ").replace(/250\s*\*\s*350/g," ").replace(/300\s*\*\s*400/g," ");
   const star=s.match(/\*\s*(\d+(?:\.\d+)?)/);
-  const m=s.match(/(\d+(?:\.\d+)?)\s*(kg|grams?|g|lt|litres?|l|pc|pieces?|portions?|box(?:es)?|bags?)?\b/i);
+  const m=s.match(/(\d+(?:\.\d+)?)\s*(kg|kilos?|grams?|g|ml|lt|litres?|liters?|l|pcs?|pieces?|portions?|box(?:es)?|bags?|bottles?|packs?|packets?|rolls?|cans?)?\b/i);
   if(!m)return star?{qty:parseFloat(star[1]),unit:""}:null;
   let unit=(m[2]||"").toLowerCase();
   if(unit==="gram"||unit==="grams")unit="g";
@@ -486,12 +508,21 @@ function parseQty(line){
   if(unit==="portion"||unit==="portions")unit="portion";
   if(unit==="boxes")unit="box";
   if(unit==="bags")unit="bag";
+  if(unit==="kilo"||unit==="kilos")unit="kg";
+  if(unit==="liter"||unit==="liters")unit="lt";
+  if(unit==="pc"||unit==="pcs")unit="piece";
+  if(unit==="bottles")unit="bottle";
+  if(unit==="packs"||unit==="packet"||unit==="packets")unit="pack";
+  if(unit==="rolls")unit="roll";
+  if(unit==="cans")unit="can";
   return {qty:parseFloat(m[1]),unit:unit};
 }
 function convertQty(q,it){
   if(!q)return null;let v=q.qty;
   if(q.unit==="g"&&it.unit==="kg")v=v/1000;
   else if(q.unit==="kg"&&it.unit==="g")v=v*1000;
+  else if(q.unit==="ml"&&it.unit==="lt")v=v/1000;
+  else if(q.unit==="lt"&&it.unit==="ml")v=v*1000;
   return Math.round(v*100)/100;
 }
 function parseList(text,items){
@@ -529,7 +560,7 @@ function parseList(text,items){
     const q=parseQty(line.replace(normName(it.name)," "));
     const q2=q||parseQty(line);
     if(!q2){out.blank.push(it);return}
-    out.updates.push({item:it,qty:convertQty(q2,it),raw:raw.trim()});
+    out.updates.push({item:it,qty:convertQty(q2,it),unit:(q2.unit&&q2.unit!=="ml")?q2.unit:"",raw:raw.trim()});
   });
   /* dedupe updates: last wins */
   const seen={};out.updates.forEach(u=>{seen[u.item.id]=u});out.updates=Object.values(seen);
@@ -540,8 +571,7 @@ function parseList(text,items){
 
 function sendLine(it){
   const v=currentQty(it);
-  const unitWord=u=>u==="g"?"grams":u;
-  return it.name+"-  "+(v==null?"":fmt(v)+(it.unit?" "+unitWord(it.unit):""))+(it.note&&!/^need\b/i.test(it.note)?" "+it.note:"");
+  return it.name+"-  "+(v==null?"":fmt(v)+" "+unitLabel(it.unit))+(it.note&&!/^need\b/i.test(it.note)?" "+it.note:"");
 }
 function sendSections(){
   const byCat=c=>S.items.filter(it=>it.cat===c);
@@ -632,7 +662,7 @@ function bindFast(){
     res.updates.forEach(u=>{
       const old=fastMode==="a"?(d.a[u.item.id]||0):(d[fastMode][u.item.id]!=null?d[fastMode][u.item.id]:(fastMode==="m"?baseQty(u.item):currentQty(u.item)));
       const isSame=old!=null&&old===u.qty;
-      rows+='<div class="'+(isSame?"same":"chg")+'">'+(isSame?"= ":"✏️ ")+esc(u.item.name)+": "+fmt(old)+" → "+fmt(u.qty)+" "+u.item.unit+"</div>";
+      rows+='<div class="'+(isSame?"same":"chg")+'">'+(isSame?"= ":"✏️ ")+esc(u.item.name)+": "+fmt(old)+" "+unitLabel(u.item.unit)+" → "+fmt(u.qty)+" "+unitLabel(u.unit||u.item.unit)+"</div>";
     });
     res.blank.forEach(it=>{rows+='<div class="same">? '+esc(it.name)+" — no number, skipped</div>"});
     res.unmatched.forEach(u=>{rows+='<div class="bad">⚠️ Not found: '+esc(u)+"</div>"});
@@ -640,7 +670,7 @@ function bindFast(){
     $("fastPrev").innerHTML='<div class="prev">'+rows+"</div>"+
       '<button class="bigbtn" style="background:var(--green);color:#fff" id="applyBtn">✓ Apply '+res.updates.length+" updates"+"</button>";
     $("applyBtn").onclick=()=>{
-      res.updates.forEach(u=>{d[fastMode][u.item.id]=u.qty});
+      res.updates.forEach(u=>{d[fastMode][u.item.id]=u.qty;if(u.unit)u.item.unit=normUnit(u.unit)});
       save();toast("⚡ Done: "+res.updates.length+" updated");render();
     };
     $("fastPrev").scrollIntoView({behavior:"smooth",block:"nearest"});
@@ -673,6 +703,8 @@ $("view").addEventListener("click",e=>{
     const v=f==="m"?baseQty(it):currentQty(it);
     if(v==null){toast("Count it first ✏️");return}
     d[f][it.id]=v;save();refreshCard(same,it);toast("✓ "+it.name+" same");return}
+  const ub=e.target.closest("[data-unitbtn]");
+  if(ub){const it=S.items.find(x=>x.id===ub.dataset.id);if(it)openUnit(it);return}
   const ed=e.target.closest("[data-edit]");
   if(ed){const it=S.items.find(x=>x.id===ed.dataset.id);if(it)openEdit(it);return}
 
@@ -683,23 +715,41 @@ $("view").addEventListener("click",e=>{
   }
 });
 
+/* ===== UNIT PICKER: tap unit in row, tap new unit, done ===== */
+let unitId=null;
+function openUnit(it){
+  unitId=it.id;
+  $("unitTitle").textContent=it.name+" — unit";
+  $("unitChips").innerHTML=UNITS.map(u=>'<button class="unitchip'+(u===it.unit?" on":"")+'" data-pickunit="'+u+'">'+unitLabel(u)+"</button>").join("");
+  document.querySelectorAll("[data-pickunit]").forEach(b=>b.onclick=()=>{
+    const item=S.items.find(x=>x.id===unitId);if(!item){closeUnit();return}
+    item.unit=b.dataset.pickunit;save();closeUnit();render();
+    toast("✓ "+item.name+" — "+unitLabel(item.unit));
+    const btn=document.querySelector('[data-unitbtn][data-id="'+item.id+'"]');
+    if(btn)btn.classList.add("pop");
+  });
+  $("sheetBg").classList.add("show");$("unitSheet").classList.add("show");
+}
+function closeUnit(){$("sheetBg").classList.remove("show");$("unitSheet").classList.remove("show");unitId=null}
+$("unitCancel").onclick=closeUnit;
+
 /* ===== EDIT SHEET ===== */
 let editId=null;
 function openEdit(it){
   editId=it.id;
   $("editTitle").textContent="✏️ Edit — "+it.name;
-  $("eName").value=it.name;$("eUnit").value=it.unit||"";$("eCat").value=it.cat;$("eNote").value=it.note||"";
+  $("eName").value=it.name;$("eUnit").value=normUnit(it.unit);$("eCat").value=it.cat;$("eNote").value=it.note||"";
   const q=currentQty(it);$("eQty").value=q==null?"":q;
   $("eQtyLabel").textContent=tab==="morning"?"Morning quantity":"Quantity now";
   $("sheetBg").classList.add("show");$("editSheet").classList.add("show");
 }
 function closeEdit(){$("sheetBg").classList.remove("show");$("editSheet").classList.remove("show");editId=null}
-$("sheetBg").onclick=closeEdit;
+$("sheetBg").onclick=()=>{closeEdit();closeUnit()};
 $("eCancel").onclick=closeEdit;
 $("eSave").onclick=()=>{
   const it=S.items.find(x=>x.id===editId);if(!it){closeEdit();return}
   const name=$("eName").value.trim();if(!name){toast("Write item name ✏️");return}
-  it.name=name;it.unit=$("eUnit").value;it.cat=$("eCat").value;it.note=$("eNote").value.trim();
+  it.name=name;it.unit=normUnit($("eUnit").value);it.cat=$("eCat").value;it.note=$("eNote").value.trim();
   const d=day(),field=tab==="morning"?"m":"n",v=$("eQty").value===""?null:parseFloat($("eQty").value);
   if(v==null||isNaN(v))delete d[field][it.id];else d[field][it.id]=Math.max(0,v);
   if(it.seed==null&&v!=null)it.seed=v;
